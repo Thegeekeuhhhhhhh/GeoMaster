@@ -1,5 +1,5 @@
-import 'package:supabase_flutter/supabase_flutter.dart';
 import 'auth_service.dart';
+import 'database.dart';
 
 class ScoreEntry {
   final String quizType;
@@ -46,7 +46,7 @@ class BestScore {
 }
 
 class ScoreService {
-  static final _client = Supabase.instance.client;
+  static final _client = Database.client;
 
   static Future<void> saveScore({
     required String quizType, // 'flags' / 'states' / 'capitals'
@@ -64,20 +64,6 @@ class ScoreService {
       'score': score,
       'total': total,
     });
-
-    await _client
-        .from('best_scores')
-        .upsert(
-          {
-            'user_id': userId,
-            'quiz_type': quizType,
-            'best_score': score,
-            'total': total,
-            'updated_at': DateTime.now().toIso8601String(),
-          },
-          onConflict: 'user_id, quiz_type',
-          ignoreDuplicates: false,
-        );
 
     await _saveBestIfBetter(userId, quizType, score, total);
   }

@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:geo_master/models/country.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:geo_master/services/database.dart';
 
 class CountryService {
   static const _cacheKey = 'countries_cache';
@@ -32,7 +32,7 @@ class CountryService {
       }
     }
 
-    final data = await Supabase.instance.client
+    final data = await Database.client
         .from("countries_data")
         .select("*")
         .withConverter((list) {

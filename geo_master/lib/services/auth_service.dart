@@ -1,40 +1,259 @@
-import 'package:supabase_flutter/supabase_flutter.dart';
+import 'dart:async';
+import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../config.dart';
+import 'http_client_factory.dart';
+
+/// The signed-in user, as returned by Neon Auth.
+class AuthUser {
+  final String id;
+  final String email;
+  final String? name;
+
+  const AuthUser({required this.id, required this.email, this.name});
+
+  factory AuthUser.fromJson(Map<String, dynamic> json) => AuthUser(
+    id: json['id'] as String,
+    email: (json['email'] as String?) ?? '',
+    name: json['name'] as String?,
+  );
+}
+
+class AuthException implements Exception {
+  final String message;
+  const AuthException(this.message);
+
+  @override
+  String toString() => message;
+}
+
+/// Sign-in with Neon Auth (managed Better Auth) over its REST API.
+///
+/// Flow:
+///  1. sign-in / sign-up returns an opaque session token, kept on the device.
+///  2. That token is sent as `Authorization: Bearer` to Neon Auth.
+///  3. GET /token exchanges it for a short-lived JWT (about 15 min), which the
+///     Data API checks; RLS policies read the user id from it (auth.uid()).
+///  4. Signed-out visitors get an anonymous JWT from GET /token/anonymous,
+///     which can only read the public reference tables.
 class AuthService {
-  static final _client = Supabase.instance.client;
+  static const _sessionKey = 'neon_auth_session_token';
 
-  static User? get currentUser => _client.auth.currentUser;
-  static bool get isLoggedIn => currentUser != null;
+  static final http.Client _http = createAuthHttpClient();
+  static final _controller = StreamController<AuthUser?>.broadcast();
 
-  static Stream<AuthState> get authStateStream =>
-      _client.auth.onAuthStateChange;
+  static AuthUser? _user;
+  static String? _sessionToken;
+  static String? _jwt;
+  static DateTime? _jwtExpiry;
+  static Future<String?>? _pendingToken;
+  static String? _anonJwt;
+  static DateTime? _anonJwtExpiry;
+  static Future<String?>? _pendingAnonToken;
 
-  static Future<void> signUpWithEmail(String email, String password) async {
-    final res = await _client.auth.signUp(email: email, password: password);
-    if (res.user == null) {
-      throw Exception('Sign up failed check email.');
+  static AuthUser? get currentUser => _user;
+  static bool get isLoggedIn => _user != null;
+
+  /// Emits the current user (or null) whenever the auth state changes.
+  static Stream<AuthUser?> get authStateStream => _controller.stream;
+
+  /// Restores the previous session, if any. Call once before runApp.
+  static Future<void> initialize() async {
+    final prefs = await SharedPreferences.getInstance();
+    _sessionToken = prefs.getString(_sessionKey);
+    try {
+      await _restoreSession();
+    } catch (e) {
+      // Offline or Neon Auth unreachable: start signed out, keep the token
+      // so the next launch can try again.
+      debugPrint('Neon Auth: could not restore session: $e');
     }
   }
 
-  static Future<void> signInWithEmail(String email, String password) async {
-    await _client.auth.signInWithPassword(email: email, password: password);
+  static Future<void> signUpWithEmail(String email, String password) async {
+    final res = await _http.post(
+      _uri('/sign-up/email'),
+      headers: _headers,
+      body: jsonEncode({
+        // Better Auth requires a display name; default to the e-mail prefix.
+        'name': email.split('@').first,
+        'email': email,
+        'password': password,
+      }),
+    );
+    final body = _decodeOrThrow(res);
+    final token = body['token'] as String?;
+    if (token == null) {
+      throw const AuthException('Account created. Check your e-mail to confirm it, then sign in.');
+    }
+    await _setSignedIn(AuthUser.fromJson(body['user']), token);
   }
 
-  static Future<void> signInWithGoogle() async {
-    await _client.auth.signInWithOAuth(
-      OAuthProvider.google,
-      redirectTo: 'io.supabase.geomaster://login-callback',
+  static Future<void> signInWithEmail(String email, String password) async {
+    final res = await _http.post(
+      _uri('/sign-in/email'),
+      headers: _headers,
+      body: jsonEncode({'email': email, 'password': password}),
     );
+    final body = _decodeOrThrow(res);
+    await _setSignedIn(AuthUser.fromJson(body['user']), body['token'] as String?);
+  }
+
+  /// Redirects the browser to Google. When Google sends the user back to the
+  /// app, [initialize] picks up the new session.
+  static Future<void> signInWithGoogle() async {
+    if (!kIsWeb) {
+      throw const AuthException('Google sign-in is only available in the web version for now.');
+    }
+    final res = await _http.post(
+      _uri('/sign-in/social'),
+      headers: _headers,
+      body: jsonEncode({
+        'provider': 'google',
+        'callbackURL': Uri.base.removeFragment().toString(),
+      }),
+    );
+    final body = _decodeOrThrow(res);
+    final url = body['url'] as String?;
+    if (url == null) {
+      throw const AuthException('Google sign-in failed.');
+    }
+    await launchUrl(Uri.parse(url), webOnlyWindowName: '_self');
   }
 
   static Future<void> signInWithApple() async {
-    await _client.auth.signInWithOAuth(
-      OAuthProvider.apple,
-      redirectTo: 'io.supabase.geomaster://login-callback',
-    );
+    throw const AuthException('Apple sign-in is not set up on Neon Auth yet.');
   }
 
   static Future<void> signOut() async {
-    await _client.auth.signOut();
+    try {
+      await _http.post(_uri('/sign-out'), headers: _headers, body: '{}');
+    } catch (_) {
+      // Sign out locally even if the server can't be reached.
+    }
+    await _setSignedOut();
+  }
+
+  /// A valid JWT for the Data API.
+  ///
+  /// Signed in: a user token (role `authenticated`, RLS sees the user id).
+  /// Signed out: an anonymous token (role `anonymous`), which only lets the
+  /// app read the public reference tables. The Data API rejects requests
+  /// without any token, so one is always needed.
+  static Future<String?> accessToken() {
+    final anonymous = _user == null;
+    final expiry = anonymous ? _anonJwtExpiry : _jwtExpiry;
+    final cached = anonymous ? _anonJwt : _jwt;
+    if (cached != null &&
+        expiry != null &&
+        DateTime.now().isBefore(expiry.subtract(const Duration(seconds: 30)))) {
+      return Future.value(cached);
+    }
+    // Share one refresh between concurrent requests.
+    if (anonymous) {
+      return _pendingAnonToken ??= _fetchAnonymousToken().whenComplete(() => _pendingAnonToken = null);
+    }
+    return _pendingToken ??= _fetchToken().whenComplete(() => _pendingToken = null);
+  }
+
+  static Future<String?> _fetchToken() async {
+    final res = await _http.get(_uri('/token'), headers: _headers);
+    if (res.statusCode == 401) {
+      await _setSignedOut();
+      return _fetchAnonymousToken();
+    }
+    final body = _decodeOrThrow(res);
+    final jwt = body['token'] as String;
+    _jwt = jwt;
+    _jwtExpiry = _readExpiry(jwt);
+    return jwt;
+  }
+
+  static Future<String?> _fetchAnonymousToken() async {
+    final res = await _http.get(_uri('/token/anonymous'));
+    final body = _decodeOrThrow(res);
+    final jwt = body['token'] as String;
+    _anonJwt = jwt;
+    _anonJwtExpiry = _readExpiry(jwt);
+    return jwt;
+  }
+
+  static Future<void> _restoreSession() async {
+    final res = await _http.get(_uri('/get-session'), headers: _headers);
+    if (res.statusCode != 200 || res.body.isEmpty || res.body == 'null') {
+      await _setSignedOut();
+      return;
+    }
+    final body = jsonDecode(res.body);
+    if (body is! Map<String, dynamic> || body['user'] == null) {
+      await _setSignedOut();
+      return;
+    }
+    final session = body['session'];
+    final token = session is Map<String, dynamic> ? session['token'] as String? : null;
+    await _setSignedIn(AuthUser.fromJson(body['user']), token ?? _sessionToken);
+  }
+
+  static Future<void> _setSignedIn(AuthUser user, String? sessionToken) async {
+    _user = user;
+    _jwt = null;
+    _jwtExpiry = null;
+    if (sessionToken != null) {
+      _sessionToken = sessionToken;
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_sessionKey, sessionToken);
+    }
+    _controller.add(_user);
+  }
+
+  static Future<void> _setSignedOut() async {
+    final wasSignedIn = _user != null;
+    _user = null;
+    _sessionToken = null;
+    _jwt = null;
+    _jwtExpiry = null;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_sessionKey);
+    if (wasSignedIn) _controller.add(null);
+  }
+
+  static Uri _uri(String path) => Uri.parse('${NeonConfig.authUrl}$path');
+
+  static Map<String, String> get _headers => {
+    'Content-Type': 'application/json',
+    if (_sessionToken != null) 'Authorization': 'Bearer $_sessionToken',
+  };
+
+  static Map<String, dynamic> _decodeOrThrow(http.Response res) {
+    Object? body;
+    try {
+      body = res.body.isEmpty ? null : jsonDecode(res.body);
+    } catch (_) {
+      body = null;
+    }
+    if (res.statusCode < 200 || res.statusCode >= 300) {
+      final message = body is Map<String, dynamic> ? body['message'] as String? : null;
+      throw AuthException(message ?? 'Authentication failed (HTTP ${res.statusCode}).');
+    }
+    if (body is! Map<String, dynamic>) {
+      throw const AuthException('Unexpected response from Neon Auth.');
+    }
+    return body;
+  }
+
+  static DateTime? _readExpiry(String jwt) {
+    try {
+      final payload = jwt.split('.')[1];
+      final json = jsonDecode(utf8.decode(base64Url.decode(base64Url.normalize(payload))));
+      final exp = json['exp'] as int;
+      return DateTime.fromMillisecondsSinceEpoch(exp * 1000);
+    } catch (_) {
+      return null;
+    }
   }
 }

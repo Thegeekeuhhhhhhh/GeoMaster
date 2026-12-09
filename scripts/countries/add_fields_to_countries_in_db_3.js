@@ -1,7 +1,6 @@
-import { createClient } from '@supabase/supabase-js'
+import { db } from '../db.js';
 import { loadEnvFile } from 'node:process';
 loadEnvFile('../.env');
-const supabase = createClient(process.env.CLIENT_URL, process.env.SERVICE_ROLE)
 
 const BATCH_SIZE = 40;
 const promises = [];
@@ -62,7 +61,7 @@ for (let i = 0; i < newAliases.length; i++) {
         shortName: newAliases[i]['shortName'],
     };
 
-    promises.push(() => supabase.from('countries_data').update(country).eq("cca2", newAliases[i]["cca2"]).then(({data, error}) => {
+    promises.push(() => db.from('countries_data').update(country).eq("cca2", newAliases[i]["cca2"]).then(({data, error}) => {
         if (error) {
             console.log({
                 data: data,

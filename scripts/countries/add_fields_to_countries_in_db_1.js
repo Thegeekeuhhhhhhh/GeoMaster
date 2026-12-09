@@ -1,7 +1,6 @@
-import { createClient } from '@supabase/supabase-js'
+import { db } from '../db.js';
 import { loadEnvFile } from 'node:process';
 loadEnvFile('../.env');
-const supabase = createClient(process.env.CLIENT_URL, process.env.SERVICE_ROLE)
 
 const DEBUG=false
 const DEBUG2=false
@@ -23,7 +22,7 @@ for (let i = 0; i < json.length; i++) {
         population: json[i]["population"],
     };
 
-    promises.push(() => supabase.from('countries_data').update(country).eq("cca3", json[i]["cca3"]).then(({data, error}) => {
+    promises.push(() => db.from('countries_data').update(country).eq("cca3", json[i]["cca3"]).then(({data, error}) => {
         if (error) {
             console.log({
                 data: data,

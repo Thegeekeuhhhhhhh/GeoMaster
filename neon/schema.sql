@@ -1,0 +1,79 @@
+-- GeoMaster schema on Neon (database: geomaster).
+-- Migrated from the Supabase backup of 21-11-2026: public schema only.
+-- Reference data (countries_data, us_states_data) was copied as-is.
+-- User data (accounts, scores) was not migrated: users live in neon_auth.
+--
+-- Prerequisites (already done on the Neon project):
+--   * Neon Auth enabled on the branch  -> creates neon_auth.* and auth.uid()
+--   * Data API enabled on "geomaster"  -> creates roles anonymous / authenticated
+
+CREATE TABLE public.countries_data (
+    "flagLink" text,
+    "countryName" text,
+    "internetExtensions" text[] NOT NULL,
+    cca3 text NOT NULL PRIMARY KEY,
+    "unMember" boolean NOT NULL,
+    capital text[] NOT NULL,
+    borders text[] NOT NULL,
+    area numeric NOT NULL,
+    "iddRoot" text NOT NULL,
+    "iddSuffixes" text[] NOT NULL,
+    translations jsonb,
+    "emblemLink" text,
+    currencies text[],
+    languages text[],
+    population numeric,
+    cca2 text,
+    "shortName" text
+);
+COMMENT ON TABLE public.countries_data IS 'This table contains everything you need to know about a country';
+
+CREATE TABLE public.us_states_data (
+    id text NOT NULL PRIMARY KEY,
+    name text NOT NULL,
+    capital text NOT NULL,
+    population numeric NOT NULL
+);
+COMMENT ON TABLE public.us_states_data IS 'This table contains all the data about US States used in Geo Master';
+
+CREATE TABLE public.best_scores (
+    id uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,
+    user_id uuid NOT NULL DEFAULT auth.uid()
+        REFERENCES neon_auth."user"(id) ON DELETE CASCADE,
+    quiz_type text NOT NULL,
+    best_score integer NOT NULL,
+    total integer NOT NULL,
+    updated_at timestamp with time zone DEFAULT now(),
+    CONSTRAINT best_scores_user_id_quiz_type_key UNIQUE (user_id, quiz_type)
+);
+
+CREATE TABLE public.score_history (
+    id uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,
+    user_id uuid NOT NULL DEFAULT auth.uid()
+        REFERENCES neon_auth."user"(id) ON DELETE CASCADE,
+    quiz_type text NOT NULL,
+    score integer NOT NULL,
+    total integer NOT NULL,
+    played_at timestamp with time zone DEFAULT now()
+);
+CREATE INDEX score_history_user_played_idx ON public.score_history (user_id, played_at DESC);
+
+-- Access control for the Data API ------------------------------------------
+ALTER TABLE public.countries_data ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.us_states_data ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.best_scores    ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.score_history  ENABLE ROW LEVEL SECURITY;
+
+GRANT USAGE ON SCHEMA public TO anonymous, authenticated;
+GRANT SELECT ON public.countries_data, public.us_states_data TO anonymous, authenticated;
+GRANT SELECT, INSERT, UPDATE ON public.best_scores TO authenticated;
+GRANT SELECT, INSERT ON public.score_history TO authenticated;
+
+CREATE POLICY "Enable read access for all users" ON public.countries_data
+    FOR SELECT TO anonymous, authenticated USING (true);
+CREATE POLICY "Enable read access for all users" ON public.us_states_data
+    FOR SELECT TO anonymous, authenticated USING (true);
+CREATE POLICY "own best scores" ON public.best_scores
+    FOR ALL TO authenticated USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+CREATE POLICY "own history" ON public.score_history
+    FOR ALL TO authenticated USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);

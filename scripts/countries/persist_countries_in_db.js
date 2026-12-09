@@ -1,7 +1,6 @@
-import { createClient } from '@supabase/supabase-js'
+import { db } from '../db.js';
 import { loadEnvFile } from 'node:process';
 loadEnvFile('../.env');
-const supabase = createClient(process.env.CLIENT_URL, process.env.SERVICE_ROLE)
 
 // countries_table_api = `${process.env.CLIENT_URL}/countries_data`
 const DEBUG=false
@@ -38,7 +37,7 @@ for (let i = 0; i < json.length; i++) {
     countriesList.push(country);
 }
 
-const { data, error } = await supabase.from('countries_data').insert(countriesList);
+const { data, error } = await db.from('countries_data').insert(countriesList);
 console.log({
     data: data,
     error: error,
