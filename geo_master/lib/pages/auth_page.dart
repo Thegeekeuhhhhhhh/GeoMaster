@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
 
@@ -217,27 +216,6 @@ class _AuthPageState extends State<AuthPage> {
               ),
             ),
           ),
-
-          // Apple button only on iOS/macOS
-          if (defaultTargetPlatform == TargetPlatform.iOS ||
-              defaultTargetPlatform == TargetPlatform.macOS) ...[
-            const SizedBox(height: 10),
-            OutlinedButton.icon(
-              onPressed: _loading
-                  ? null
-                  : () => _submitOAuth(AuthService.signInWithApple),
-              icon: Icon(Icons.apple, color: colorScheme.onSurface),
-              label: const Text('Continue with Apple'),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: colorScheme.onSurface,
-                side: BorderSide(color: colorScheme.outlineVariant),
-                padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
-            ),
-          ],
 
           const SizedBox(height: 24),
 

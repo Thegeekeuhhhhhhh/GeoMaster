@@ -2,9 +2,9 @@ name: Flutter fine shyyyy
 
 on:
   push:
-    branches: [ "main", "dev", "ci_cd_development", "connect_with_supabase" ]
+    branches: [ "main" ]
   pull_request:
-    branches: [ "main", "dev", "ci_cd_development", "connect_with_supabase" ]
+    branches: [ "main" ]
 
 jobs:
   build-web:
@@ -27,37 +27,4 @@ jobs:
 
       - name: Build web
         working-directory: ./geo_master
-        run: flutter build web --release --base-href "/GeoMaster/" --dart-define=NEON_AUTH_URL=${{ secrets.NEON_AUTH_URL }} --dart-define=NEON_DATA_API_URL=${{ secrets.NEON_DATA_API_URL }}
-
-      - name: Upload web build
-        uses: actions/upload-artifact@v4
-        with:
-          name: web-build
-          path: geo_master/build/web/
-
-      - name: Commit built version
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "build(update): Update flutter web build"
-
-  deploy-web:
-    runs-on: ubuntu-latest
-    needs: build-web
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Download web build
-        uses: actions/download-artifact@v4
-        with:
-          name: web-build
-          path: web-build
-
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: web-build
+        run: flutter build web --release --dart-define=NEON_AUTH_URL=${{ secrets.NEON_AUTH_URL }} --dart-define=NEON_DATA_API_URL=${{ secrets.NEON_DATA_API_URL }}

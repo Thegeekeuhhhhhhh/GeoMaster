@@ -126,9 +126,6 @@ class AuthService {
     await launchUrl(Uri.parse(url), webOnlyWindowName: '_self');
   }
 
-  static Future<void> signInWithApple() async {
-    throw const AuthException('Apple sign-in is not set up on Neon Auth yet.');
-  }
 
   static Future<void> signOut() async {
     try {

@@ -152,8 +152,6 @@ Future<bool> saveScoreWithAuthGate({
                     );
                     if (context.mounted) Navigator.pop(context);
                   }
-
-                  // _submitOAuth(AuthService.signInWithGoogle);
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: scs.primary,
