@@ -34,6 +34,13 @@ class AppStrings {
   final String backHome;
   final String playAgain;
 
+  // Accessibility
+  final String language;
+  final String lightTheme;
+  final String profile;
+  final String correct;
+  final String incorrect;
+
   const AppStrings({
     required this.soon,
     required this.tagline,
@@ -64,6 +71,12 @@ class AppStrings {
     required this.outOf,
     required this.backHome,
     required this.playAgain,
+
+    required this.language,
+    required this.lightTheme,
+    required this.profile,
+    required this.correct,
+    required this.incorrect,
   });
 
   factory AppStrings.of(AppLanguage lang) {
@@ -115,6 +128,12 @@ class AppStrings {
     outOf: 'out of',
     backHome: 'Back to Home',
     playAgain: 'Play Again',
+
+    language: 'Language',
+    lightTheme: 'Light theme',
+    profile: 'Profile',
+    correct: 'Correct!',
+    incorrect: 'Wrong. The answer was:',
   );
 
   static const _fr = AppStrings(
@@ -147,6 +166,12 @@ class AppStrings {
     outOf: 'sur',
     backHome: 'Retour à l\'accueil',
     playAgain: 'Rejouer',
+
+    language: 'Langue',
+    lightTheme: 'Thème clair',
+    profile: 'Profil',
+    correct: 'Bonne réponse !',
+    incorrect: 'Mauvaise réponse. Il fallait choisir :',
   );
 
   static const _es = AppStrings(
@@ -179,6 +204,12 @@ class AppStrings {
     outOf: 'de',
     backHome: 'Volver al inicio',
     playAgain: 'Jugar de nuevo',
+
+    language: 'Idioma',
+    lightTheme: 'Tema claro',
+    profile: 'Perfil',
+    correct: '¡Correcto!',
+    incorrect: 'Incorrecto. La respuesta era:',
   );
 
   static const _de = AppStrings(
@@ -211,6 +242,12 @@ class AppStrings {
     outOf: 'von',
     backHome: 'Zur Startseite',
     playAgain: 'Nochmal spielen',
+
+    language: 'Sprache',
+    lightTheme: 'Helles Design',
+    profile: 'Profil',
+    correct: 'Richtig!',
+    incorrect: 'Falsch. Die richtige Antwort ist:',
   );
 
   static const _pt = AppStrings(
@@ -243,6 +280,12 @@ class AppStrings {
     outOf: 'de',
     backHome: 'Voltar ao início',
     playAgain: 'Jogar novamente',
+
+    language: 'Idioma',
+    lightTheme: 'Tema claro',
+    profile: 'Perfil',
+    correct: 'Correto!',
+    incorrect: 'Errado. A resposta era:',
   );
 
   static const _ru = AppStrings(
@@ -275,6 +318,12 @@ class AppStrings {
     outOf: 'из',
     backHome: 'На главную',
     playAgain: 'Играть снова',
+
+    language: 'Язык',
+    lightTheme: 'Светлая тема',
+    profile: 'Профиль',
+    correct: 'Правильно!',
+    incorrect: 'Неправильно. Верный ответ:',
   );
 
   static const _ja = AppStrings(
@@ -307,5 +356,11 @@ class AppStrings {
     outOf: '/',
     backHome: 'ホームに戻る',
     playAgain: 'もう一度プレイ',
+
+    language: '言語',
+    lightTheme: 'ライトテーマ',
+    profile: 'プロフィール',
+    correct: '正解！',
+    incorrect: '不正解。正解は：',
   );
 }
