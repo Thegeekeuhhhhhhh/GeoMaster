@@ -34,24 +34,35 @@ class _AuthPageState extends State<AuthPage> {
       if (_isLogin) {
         await AuthService.signInWithEmail(
           _emailController.text.trim(),
-          _passwordController.text.trim(),
+          _passwordController.text,
         );
       } else {
         await AuthService.signUpWithEmail(
           _emailController.text.trim(),
-          _passwordController.text.trim(),
+          _passwordController.text,
         );
       }
       if (mounted) {
         Navigator.pop(context, true);
       }
     } catch (e) {
-      setState(() => _error = e.toString());
+      _showError(e);
     } finally {
       if (mounted) {
         setState(() => _loading = false);
       }
     }
+  }
+
+  /// Network errors contain internal URLs, so only show messages meant for users.
+  void _showError(Object e) {
+    debugPrint('Authentication failed: $e');
+    if (!mounted) return;
+    setState(
+      () => _error = e is AuthException
+          ? e.message
+          : 'Something went wrong. Check your connection and try again.',
+    );
   }
 
   Future<void> _submitOAuth(Future<void> Function() method) async {
@@ -65,7 +76,7 @@ class _AuthPageState extends State<AuthPage> {
         Navigator.pop(context, true);
       }
     } catch (e) {
-      setState(() => _error = e.toString());
+      _showError(e);
     } finally {
       if (mounted) {
         setState(() => _loading = false);

@@ -165,14 +165,12 @@ class ProfilePageState extends State<ProfilePage> {
                       ),
                     )
                   else
-                    ..._history
-                        .take(20)
-                        .map(
-                          (e) => _HistoryTile(
-                            entry: e,
-                            label: _quizLabels[e.quizType] ?? e.quizType,
-                          ),
-                        ),
+                    ..._history.map(
+                      (e) => _HistoryTile(
+                        entry: e,
+                        label: _quizLabels[e.quizType] ?? e.quizType,
+                      ),
+                    ),
                 ],
               ),
             ),
