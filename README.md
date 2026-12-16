@@ -1,5 +1,7 @@
 # GeoMaster
 
+[![CI](https://github.com/Thegeekeuhhhhhhh/GeoMaster/actions/workflows/dart.yml/badge.svg)](https://github.com/Thegeekeuhhhhhhh/GeoMaster/actions/workflows/dart.yml)
+
 Learn geography one quiz at a time. GeoMaster is a Flutter app backed by [Neon](https://neon.com) (Postgres, Auth and Data API).
 
 ## Features
@@ -40,6 +42,14 @@ flutter test
 flutter build web --release \
   --dart-define=NEON_AUTH_URL=<auth url> \
   --dart-define=NEON_DATA_API_URL=<data api url>
+```
+
+CI runs on every pull request and push to `main`. To run the same checks before pushing:
+
+```bash
+dart format lib test
+flutter analyze --no-fatal-infos
+flutter test
 ```
 
 Only the `web` platform folder is in git. For another platform:

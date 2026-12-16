@@ -45,9 +45,7 @@ void main() {
   ) async {
     CountryService.memory = countries;
     await tester.pumpWidget(
-      const MaterialApp(
-        home: CountriesMapPage(language: AppLanguage.japanese),
-      ),
+      const MaterialApp(home: CountriesMapPage(language: AppLanguage.japanese)),
     );
     Future<void> type(String text, int expectedScore) async {
       await tester.enterText(find.byType(TextField), text);

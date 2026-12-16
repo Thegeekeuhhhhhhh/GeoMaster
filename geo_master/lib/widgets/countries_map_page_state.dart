@@ -22,7 +22,6 @@ class CountriesMapPageState extends State<CountriesMapPage>
   late AnimationController _pulseController;
   late Animation<double> _pulseAnim;
 
-  String? _svgRaw;
   String? _cachedSvg;
 
   final Random _random = Random();
@@ -99,7 +98,6 @@ class CountriesMapPageState extends State<CountriesMapPage>
     final initialSvg = _buildSvgFromScratch(raw);
 
     setState(() {
-      _svgRaw = raw;
       _cachedSvg = initialSvg;
       _smallCountryDots = dots;
     });
