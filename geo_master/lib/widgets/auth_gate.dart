@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../pages/auth_page.dart';
 import '../services/auth_service.dart';
 import '../services/score_service.dart';
+import 'game_icon.dart';
+import 'status_colors.dart';
 
 Future<bool> saveScoreWithAuthGate({
   required BuildContext context,
@@ -16,12 +18,6 @@ Future<bool> saveScoreWithAuthGate({
   final cs = Theme.of(context).colorScheme;
   final ratio = score / total;
 
-  final scoreColor = ratio >= 0.8
-      ? const Color(0xFF22c55e)
-      : ratio >= 0.5
-      ? const Color(0xFFf59e0b)
-      : cs.error;
-
   await showDialog(
     context: context,
     barrierDismissible: false,
@@ -29,12 +25,16 @@ Future<bool> saveScoreWithAuthGate({
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       backgroundColor: cs.surface,
       title: Text(
-        score == total ? 'Perfect score! 🎉' : 'Quiz Over!',
+        score == total ? 'Perfect score!' : 'Quiz Over!',
         style: TextStyle(fontWeight: FontWeight.bold, color: cs.onSurface),
       ),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          if (score == total) ...[
+            const GameIcon('trophy', height: 72),
+            const SizedBox(height: 16),
+          ],
           Text(
             'You got $score out of $total.',
             style: TextStyle(fontSize: 16, color: cs.onSurface),
@@ -44,8 +44,8 @@ Future<bool> saveScoreWithAuthGate({
             value: ratio,
             minHeight: 8,
             borderRadius: BorderRadius.circular(4),
-            backgroundColor: cs.onSurface.withOpacity(0.1),
-            valueColor: AlwaysStoppedAnimation(scoreColor),
+            backgroundColor: cs.surfaceContainerHighest,
+            valueColor: AlwaysStoppedAnimation(cs.forScore(ratio)),
           ),
         ],
       ),
@@ -120,10 +120,7 @@ Future<bool> saveScoreWithAuthGate({
             Text(
               'You scored $score out of $total.\nSign in to save your progress.',
               textAlign: TextAlign.center,
-              style: TextStyle(
-                color: scs.onSurface.withOpacity(0.6),
-                fontSize: 14,
-              ),
+              style: TextStyle(color: scs.onSurfaceVariant, fontSize: 14),
             ),
             const SizedBox(height: 24),
             Padding(
@@ -175,7 +172,7 @@ Future<bool> saveScoreWithAuthGate({
               },
               child: Text(
                 'Skip for now',
-                style: TextStyle(color: scs.onSurface.withOpacity(0.4)),
+                style: TextStyle(color: scs.onSurfaceVariant),
               ),
             ),
             const SizedBox(height: 16),

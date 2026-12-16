@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'game_icon.dart';
 
 class TopicCard extends StatelessWidget {
   final String icon;
@@ -24,10 +25,10 @@ class TopicCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return GestureDetector(
-      onTap: comingSoon ? null : onTap,
+    return Semantics(
+      button: true,
+      enabled: !comingSoon,
       child: Container(
-        padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
           color: colorScheme.surface,
           borderRadius: BorderRadius.circular(16),
@@ -40,62 +41,78 @@ class TopicCard extends StatelessWidget {
             ),
           ],
         ),
-        child: Row(
-          children: [
-            Text(icon, style: const TextStyle(fontSize: 32)),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            onTap: comingSoon ? null : onTap,
+            focusColor: colorScheme.primary.withValues(alpha: 0.25),
+            borderRadius: BorderRadius.circular(16),
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Row(
                 children: [
-                  Row(
-                    children: [
-                      Text(
-                        label,
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: comingSoon
-                              ? colorScheme.onSurface.withOpacity(0.4)
-                              : colorScheme.onSurface,
-                        ),
-                      ),
-                      if (comingSoon) ...[
-                        const SizedBox(width: 8),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 7,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: colorScheme.surfaceVariant,
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: Text(
-                            comingSoonLabel,
-                            style: TextStyle(
-                              fontSize: 11,
-                              color: colorScheme.onSurfaceVariant,
+                  GameIcon(icon, height: 44),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Wrap(
+                          spacing: 8,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            Text(
+                              label,
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                                color: comingSoon
+                                    ? colorScheme.onSurfaceVariant
+                                    : colorScheme.onSurface,
+                              ),
                             ),
+                            if (comingSoon) ...[
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 7,
+                                  vertical: 2,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: colorScheme.surfaceContainerHighest,
+                                  borderRadius: BorderRadius.circular(6),
+                                ),
+                                child: Text(
+                                  comingSoonLabel,
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    color: colorScheme.onSurfaceVariant,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          description,
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: colorScheme.onSurfaceVariant,
                           ),
                         ),
                       ],
-                    ],
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
-                    description,
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: colorScheme.onSurface.withOpacity(0.55),
                     ),
                   ),
+                  if (!comingSoon)
+                    Icon(
+                      Icons.arrow_forward_ios,
+                      size: 14,
+                      color: colorScheme.onSurfaceVariant,
+                    ),
                 ],
               ),
             ),
-            if (!comingSoon)
-              Icon(Icons.arrow_forward_ios, size: 14, color: accentColor),
-          ],
+          ),
         ),
       ),
     );

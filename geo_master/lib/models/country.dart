@@ -15,6 +15,8 @@ class Country {
   final String trimmedName;
   final String cca2;
   final String shortName;
+  final Map<String, List<String>> capitalTranslations;
+  final List<String> aliases;
 
   Country({
     required this.flagLink,
@@ -31,6 +33,8 @@ class Country {
     required this.trimmedName,
     required this.cca2,
     required this.shortName,
+    required this.capitalTranslations,
+    required this.aliases,
   });
 
   String nameIn(AppLanguage lang) {
@@ -39,6 +43,9 @@ class Country {
     }
     return translations[lang.translationKey] ?? countryName;
   }
+
+  List<String> capitalIn(AppLanguage lang) =>
+      capitalTranslations[lang.translationKey] ?? capital;
 
   factory Country.fromJson(Map<String, dynamic> json) {
     final translationsMap = (json['translations'] as Map<String, dynamic>).map(
@@ -63,13 +70,16 @@ class Country {
       unMember: json['unMember'] as bool,
       capital: List<String>.from(json['capital']),
       borders: List<String>.from(json['borders']),
-      area: json['area'] as double,
+      area: (json['area'] as num).toDouble(),
       iddRoot: json['iddRoot'] as String,
       iddSuffixes: List<String>.from(json['iddSuffixes']),
       translations: translationsMap,
       trimmedName: Country.normalize(json['countryName'] as String),
       cca2: json['cca2'] as String,
       shortName: Country.normalize((json['shortName'] ?? '') as String),
+      capitalTranslations: (json['capitalTranslations'] as Map<String, dynamic>)
+          .map((key, value) => MapEntry(key, List<String>.from(value))),
+      aliases: List<String>.from(json['aliases']),
     );
   }
 
@@ -87,17 +97,19 @@ class Country {
     'translations': translations,
     'cca2': cca2,
     'shortName': shortName,
+    'capitalTranslations': capitalTranslations,
+    'aliases': aliases,
   };
 
   static String normalize(String input) {
-    const accents = 'àáâãäåèéêëìíîïòóôõöùúûüýÿñç';
-    const replacements = 'aaaaaaeeeeiiiiooooouuuuyync';
+    const accents = 'àáâãäåèéêëìíîïòóôõöùúûüýÿñçё';
+    const replacements = 'aaaaaaeeeeiiiiooooouuuuyyncе';
     var result = input.toLowerCase();
 
     for (var i = 0; i < accents.length; i++) {
       result = result.replaceAll(accents[i], replacements[i]);
     }
 
-    return result.replaceAll(RegExp(r'[^a-z]'), '');
+    return result.replaceAll(RegExp(r'[^\p{L}]', unicode: true), '');
   }
 }

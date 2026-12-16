@@ -117,9 +117,10 @@ class ScoreService {
         .select()
         .eq('user_id', AuthService.currentUser!.id);
 
-    final data = await (quizType != null
-        ? query.eq('quiz_type', quizType).order('played_at', ascending: false)
-        : query.order('played_at', ascending: false));
+    final data =
+        await (quizType != null ? query.eq('quiz_type', quizType) : query)
+            .order('played_at', ascending: false)
+            .limit(20);
 
     return (data as List)
         .map((json) => ScoreEntry.fromJson(json as Map<String, dynamic>))

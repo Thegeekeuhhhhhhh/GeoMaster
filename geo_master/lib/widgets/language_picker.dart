@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:geo_master/enums/app_language.dart';
+import 'package:geo_master/l10n/app_strings.dart';
+import './game_icon.dart';
 import './language_sheet.dart';
 
 class LanguagePicker extends StatelessWidget {
@@ -16,38 +18,43 @@ class LanguagePicker extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return GestureDetector(
-      onTap: () => showModalBottomSheet(
-        context: context,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+    return Semantics(
+      label: AppStrings.of(current).language,
+      child: OutlinedButton(
+        onPressed: () => showModalBottomSheet(
+          context: context,
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+          ),
+          builder: (_) => LanguageSheet(
+            current: current,
+            onChanged: (lang) {
+              onChanged(lang);
+              Navigator.pop(context);
+            },
+          ),
         ),
-        builder: (_) => LanguageSheet(
-          current: current,
-          onChanged: (lang) {
-            onChanged(lang);
-            Navigator.pop(context);
-          },
-        ),
-      ),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        decoration: BoxDecoration(
-          color: colorScheme.surface,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: colorScheme.outlineVariant),
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size(0, 48),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          side: BorderSide(color: colorScheme.outline),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(current.flag, style: const TextStyle(fontSize: 20)),
-            const SizedBox(width: 6),
-            Text(
-              current.label,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: colorScheme.onSurface,
+            GameIcon(current.flagIcon, height: 18),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Text(
+                current.label,
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: colorScheme.onSurface,
+                ),
               ),
             ),
             const SizedBox(width: 4),

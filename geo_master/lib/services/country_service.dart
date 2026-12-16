@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:geo_master/services/database.dart';
 
 class CountryService {
-  static const _cacheKey = 'countries_cache';
+  static const _cacheKey = 'countries_cache_v2';
   static const _cacheTtl = Duration(days: 2);
   static const _tsKey = 'countries_cache_timestamp';
 
@@ -51,14 +51,19 @@ class CountryService {
     );
     await prefs.setInt(_tsKey, DateTime.now().millisecondsSinceEpoch);
 
-    memory = data;
+    memory = _indexNames(data);
     return memory!;
   }
 
   static List<Country> _parse(List<dynamic> data) {
-    final countries = data
-        .map((json) => Country.fromJson(json as Map<String, dynamic>))
-        .toList();
+    return _indexNames(
+      data
+          .map((json) => Country.fromJson(json as Map<String, dynamic>))
+          .toList(),
+    );
+  }
+
+  static List<Country> _indexNames(List<Country> countries) {
     // countries.sort((a, b) => a.countryName.compareTo(b.countryName));
     countries.forEach((country) {
       country.translations.entries

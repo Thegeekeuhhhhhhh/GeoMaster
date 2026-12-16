@@ -1,6 +1,7 @@
 -- GeoMaster schema on Neon (database: geomaster).
 -- Migrated from the Supabase backup of 21-11-2026: public schema only.
--- Reference data (countries_data, us_states_data) was copied as-is.
+-- Reference data (countries_data, us_states_data) was copied as-is, then
+-- countries_data was enriched: current exports in data/<table>.json.
 -- User data (accounts, scores) was not migrated: users live in neon_auth.
 --
 -- Prerequisites (already done on the Neon project):
@@ -24,7 +25,11 @@ CREATE TABLE public.countries_data (
     languages text[],
     population numeric,
     cca2 text,
-    "shortName" text
+    "shortName" text,
+    -- {"fra": ["Paris"], ...}: same order as capital; keys match AppLanguage.translationKey
+    "capitalTranslations" jsonb DEFAULT '{}' NOT NULL,
+    -- Other accepted answers: USA, RDC, ...
+    aliases text[] DEFAULT '{}' NOT NULL
 );
 COMMENT ON TABLE public.countries_data IS 'This table contains everything you need to know about a country';
 
@@ -44,7 +49,10 @@ CREATE TABLE public.best_scores (
     best_score integer NOT NULL,
     total integer NOT NULL,
     updated_at timestamp with time zone DEFAULT now(),
-    CONSTRAINT best_scores_user_id_quiz_type_key UNIQUE (user_id, quiz_type)
+    CONSTRAINT best_scores_user_id_quiz_type_key UNIQUE (user_id, quiz_type),
+    CONSTRAINT best_scores_valid CHECK (
+        quiz_type IN ('flags', 'capitals', 'states', 'countries')
+        AND total BETWEEN 1 AND 300 AND best_score BETWEEN 0 AND total)
 );
 
 CREATE TABLE public.score_history (
@@ -54,7 +62,10 @@ CREATE TABLE public.score_history (
     quiz_type text NOT NULL,
     score integer NOT NULL,
     total integer NOT NULL,
-    played_at timestamp with time zone DEFAULT now()
+    played_at timestamp with time zone DEFAULT now(),
+    CONSTRAINT score_history_valid CHECK (
+        quiz_type IN ('flags', 'capitals', 'states', 'countries')
+        AND total BETWEEN 1 AND 300 AND score BETWEEN 0 AND total)
 );
 CREATE INDEX score_history_user_played_idx ON public.score_history (user_id, played_at DESC);
 
@@ -66,8 +77,13 @@ ALTER TABLE public.score_history  ENABLE ROW LEVEL SECURITY;
 
 GRANT USAGE ON SCHEMA public TO anonymous, authenticated;
 GRANT SELECT ON public.countries_data, public.us_states_data TO anonymous, authenticated;
-GRANT SELECT, INSERT, UPDATE ON public.best_scores TO authenticated;
-GRANT SELECT, INSERT ON public.score_history TO authenticated;
+-- Column grants: clients can't choose row ids or played_at.
+GRANT SELECT,
+    INSERT (user_id, quiz_type, best_score, total, updated_at),
+    UPDATE (user_id, quiz_type, best_score, total, updated_at)
+    ON public.best_scores TO authenticated;
+GRANT SELECT, INSERT (user_id, quiz_type, score, total)
+    ON public.score_history TO authenticated;
 
 CREATE POLICY "Enable read access for all users" ON public.countries_data
     FOR SELECT TO anonymous, authenticated USING (true);

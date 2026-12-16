@@ -1,0 +1,120 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:geo_master/enums/app_language.dart';
+import 'package:geo_master/l10n/app_strings.dart';
+import 'package:geo_master/models/country.dart';
+import 'package:geo_master/models/us_state.dart';
+import 'package:geo_master/pages/auth_page.dart';
+import 'package:geo_master/pages/capitals_quiz_page.dart';
+import 'package:geo_master/pages/countries_map_page.dart';
+import 'package:geo_master/pages/flags_quiz_page.dart';
+import 'package:geo_master/pages/home_page.dart';
+import 'package:geo_master/pages/profile_page.dart';
+import 'package:geo_master/pages/us_states_quiz_page.dart';
+import 'package:geo_master/services/country_service.dart';
+import 'package:geo_master/services/us_states_service.dart';
+import 'package:geo_master/widgets/answer_choices.dart';
+
+void main() {
+  List<dynamic> load(String table) =>
+      jsonDecode(File('../data/$table.json').readAsStringSync()) as List;
+
+  setUpAll(() {
+    CountryService.memory = [
+      for (final json in load('countries_data')) Country.fromJson(json),
+    ];
+    USStatesService.memory = [
+      for (final json in load('us_states_data'))
+        USState.fromJson({
+          ...json,
+          'population': (json['population'] as num).toDouble(),
+        }),
+    ];
+  });
+
+  const lang = AppLanguage.french;
+  final pages = <String, Widget>{
+    'home': HomePage(
+      currentLanguage: lang,
+      onLanguageChanged: (_) {},
+      currentTheme: true,
+      onThemeChanged: (_) {},
+      l10n: AppStrings.of(lang),
+    ),
+    'sign-in': const AuthPage(),
+    'profile': const ProfilePage(),
+    'flags': const FlagsQuizPage(language: lang),
+    'capitals': const CapitalsQuizPage(language: lang),
+    'countries': const CountriesMapPage(language: lang),
+    'states': const USStatesQuizPage(language: lang),
+  };
+
+  Widget app(Widget page, Brightness brightness, [double textScale = 1]) =>
+      MaterialApp(
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(
+            seedColor: const Color(0xFF1A73E8),
+            brightness: brightness,
+          ),
+        ),
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(
+            textScaler: TextScaler.linear(textScale),
+            disableAnimations: true,
+          ),
+          child: child!,
+        ),
+        home: page,
+      );
+
+  for (final MapEntry(key: name, value: page) in pages.entries) {
+    for (final brightness in Brightness.values) {
+      testWidgets('$name meets the guidelines (${brightness.name})', (
+        tester,
+      ) async {
+        final handle = tester.ensureSemantics();
+        await tester.pumpWidget(app(page, brightness));
+        await tester.pump(const Duration(seconds: 1));
+        await expectLater(tester, meetsGuideline(textContrastGuideline));
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+        handle.dispose();
+      });
+    }
+
+    testWidgets('$name fits a small phone with text at 200%', (tester) async {
+      tester.view.physicalSize = const Size(360, 740);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(app(page, Brightness.light, 2));
+      await tester.pump(const Duration(seconds: 1));
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('a quiz can be answered with the keyboard', (tester) async {
+    var selected = -1;
+    await tester.pumpWidget(
+      app(
+        Scaffold(
+          body: AnswerChoices(
+            labels: const ['Paris', 'Rome'],
+            correctIndex: 0,
+            selectedIndex: null,
+            onSelected: (i) => selected = i,
+            l10n: AppStrings.of(AppLanguage.english),
+          ),
+        ),
+        Brightness.light,
+      ),
+    );
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    expect(selected, 1);
+  });
+}

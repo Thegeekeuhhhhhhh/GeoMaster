@@ -1,13 +1,17 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:geo_master/enums/app_language.dart';
 import 'package:geo_master/l10n/app_strings.dart';
 import 'package:geo_master/pages/home_page.dart';
 import 'package:geo_master/services/auth_service.dart';
 
 Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+  final binding = WidgetsFlutterBinding.ensureInitialized();
+  // Flutter web hides the app from screen readers until this is on.
+  if (kIsWeb) binding.ensureSemantics();
 
   await AuthService.initialize();
 
@@ -48,6 +52,11 @@ class _GeoMasterAppState extends State<GeoMasterApp> {
     return MaterialApp(
       title: 'GeoMaster',
       debugShowCheckedModeBanner: false,
+      locale: Locale(_language.localeCode),
+      supportedLocales: [
+        for (final lang in AppLanguage.values) Locale(lang.localeCode),
+      ],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
           seedColor: const Color(0xFF1A73E8),

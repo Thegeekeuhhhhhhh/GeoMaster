@@ -9,6 +9,7 @@ import 'package:geo_master/pages/us_states_quiz_page.dart';
 import 'package:geo_master/services/auth_service.dart';
 import 'package:geo_master/services/country_service.dart';
 import 'package:geo_master/services/us_states_service.dart';
+import 'package:geo_master/widgets/game_icon.dart';
 import 'package:geo_master/widgets/language_picker.dart';
 import 'package:geo_master/widgets/topic_card.dart';
 import '../enums/app_language.dart';
@@ -66,74 +67,87 @@ class _HomePageState extends State<HomePage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Text(
-                        'GeoMaster',
-                        style: TextStyle(
-                          fontSize: 38,
-                          fontWeight: FontWeight.w900,
-                          color: colorScheme.primary,
-                          letterSpacing: -1,
-                        ),
-                      ),
-                      Row(
-                        children: [
-                          Switch(
-                            value: widget.currentTheme,
-                            onChanged: widget.onThemeChanged,
-                            thumbIcon: WidgetStateProperty.resolveWith((
-                              states,
-                            ) {
-                              if (states.contains(WidgetState.selected)) {
-                                return const Icon(
-                                  Icons.light_mode,
-                                  size: 16,
-                                  color: Colors.orange,
-                                );
-                              }
-                              return const Icon(
-                                Icons.dark_mode,
-                                size: 16,
-                                color: Colors.indigo,
-                              );
-                            }),
-                          ),
-                          LanguagePicker(
-                            current: widget.currentLanguage,
-                            onChanged: widget.onLanguageChanged,
-                          ),
-                          IconButton(
-                            icon: Icon(
-                              AuthService.isLoggedIn
-                                  ? Icons.person
-                                  : Icons.person_outline,
+                  SizedBox(
+                    width: double.infinity,
+                    child: Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Semantics(
+                          header: true,
+                          child: Text(
+                            'GeoMaster',
+                            style: TextStyle(
+                              fontSize: 38,
+                              fontWeight: FontWeight.w900,
                               color: colorScheme.primary,
+                              letterSpacing: -1,
                             ),
-                            onPressed: () async {
-                              await Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) => AuthService.isLoggedIn
-                                      ? const ProfilePage()
-                                      : const AuthPage(),
-                                ),
-                              );
-                              setState(() {});
-                            },
                           ),
-                        ],
-                      ),
-                    ],
+                        ),
+                        Wrap(
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            MergeSemantics(
+                              child: Semantics(
+                                label: widget.l10n.lightTheme,
+                                child: Switch(
+                                  value: widget.currentTheme,
+                                  onChanged: widget.onThemeChanged,
+                                  thumbIcon: WidgetStateProperty.resolveWith((
+                                    states,
+                                  ) {
+                                    if (states.contains(WidgetState.selected)) {
+                                      return const Icon(
+                                        Icons.light_mode,
+                                        size: 16,
+                                        color: Colors.orange,
+                                      );
+                                    }
+                                    return const Icon(
+                                      Icons.dark_mode,
+                                      size: 16,
+                                      color: Colors.indigo,
+                                    );
+                                  }),
+                                ),
+                              ),
+                            ),
+                            LanguagePicker(
+                              current: widget.currentLanguage,
+                              onChanged: widget.onLanguageChanged,
+                            ),
+                            IconButton(
+                              tooltip: widget.l10n.profile,
+                              icon: Icon(
+                                AuthService.isLoggedIn
+                                    ? Icons.person
+                                    : Icons.person_outline,
+                                color: colorScheme.primary,
+                              ),
+                              onPressed: () async {
+                                await Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => AuthService.isLoggedIn
+                                        ? const ProfilePage()
+                                        : const AuthPage(),
+                                  ),
+                                );
+                                setState(() {});
+                              },
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
 
                   Text(
                     widget.l10n.tagline,
                     style: TextStyle(
                       fontSize: 15,
-                      color: colorScheme.onSurface.withOpacity(0.55),
+                      color: colorScheme.onSurfaceVariant,
                       fontStyle: FontStyle.italic,
                     ),
                   ),
@@ -147,7 +161,7 @@ class _HomePageState extends State<HomePage> {
                     ),
                     child: Row(
                       children: [
-                        const Text('🌍', style: TextStyle(fontSize: 36)),
+                        const GameIcon('logo', height: 48),
                         const SizedBox(width: 16),
                         Expanded(
                           child: Column(
@@ -165,7 +179,7 @@ class _HomePageState extends State<HomePage> {
                               Text(
                                 widget.l10n.welcomeSubtitle,
                                 style: TextStyle(
-                                  color: colorScheme.onPrimary.withOpacity(0.7),
+                                  color: colorScheme.onPrimary,
                                   fontSize: 13,
                                 ),
                               ),
@@ -177,22 +191,25 @@ class _HomePageState extends State<HomePage> {
                   ),
                   const SizedBox(height: 36),
 
-                  Text(
-                    widget.l10n.topicsHeader,
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 1.5,
-                      color: colorScheme.onSurface,
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      widget.l10n.topicsHeader,
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 1.5,
+                        color: colorScheme.onSurface,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 16),
 
                   TopicCard(
-                    icon: '🏳️',
+                    icon: 'flags',
                     label: widget.l10n.flagsTitle,
                     description: widget.l10n.flagsDesc,
-                    accentColor: const Color.fromRGBO(26, 115, 232, 1),
+                    accentColor: const Color(0xFF1A5FD0),
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -204,7 +221,7 @@ class _HomePageState extends State<HomePage> {
 
                   const SizedBox(height: 14),
                   TopicCard(
-                    icon: '🗺️',
+                    icon: 'capitals',
                     label: widget.l10n.capitalsTitle,
                     description: widget.l10n.capitalsDesc,
                     accentColor: const Color.fromRGBO(46, 125, 50, 1),
@@ -219,7 +236,7 @@ class _HomePageState extends State<HomePage> {
 
                   const SizedBox(height: 14),
                   TopicCard(
-                    icon: '🇺🇸',
+                    icon: 'states',
                     label: widget.l10n.usTitle,
                     description: widget.l10n.usDescription,
                     accentColor: const Color.fromARGB(255, 165, 6, 32),
@@ -234,10 +251,10 @@ class _HomePageState extends State<HomePage> {
 
                   const SizedBox(height: 14),
                   TopicCard(
-                    icon: '🌍',
+                    icon: 'countries',
                     label: widget.l10n.mapGuessTitle,
                     description: widget.l10n.mapGuessDescription,
-                    accentColor: const Color.fromARGB(255, 47, 179, 20),
+                    accentColor: const Color(0xFF0B7A75),
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -249,10 +266,10 @@ class _HomePageState extends State<HomePage> {
 
                   const SizedBox(height: 14),
                   TopicCard(
-                    icon: '😈',
+                    icon: 'soon',
                     label: widget.l10n.soon,
                     description: widget.l10n.soon,
-                    accentColor: const Color(0xFF000000),
+                    accentColor: const Color(0xFF44546E),
                     comingSoon: true,
                     comingSoonLabel: widget.l10n.soon,
                     onTap: () {},

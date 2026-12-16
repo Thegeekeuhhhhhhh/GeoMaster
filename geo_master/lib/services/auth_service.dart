@@ -44,6 +44,10 @@ class AuthException implements Exception {
 class AuthService {
   static const _sessionKey = 'neon_auth_session_token';
 
+  /// Added to the URL by Neon Auth after an OAuth redirect; sending it back
+  /// with get-session is what opens the session.
+  static const _verifierParam = 'neon_auth_session_verifier';
+
   static final http.Client _http = createAuthHttpClient();
   static final _controller = StreamController<AuthUser?>.broadcast();
 
@@ -89,7 +93,9 @@ class AuthService {
     final body = _decodeOrThrow(res);
     final token = body['token'] as String?;
     if (token == null) {
-      throw const AuthException('Account created. Check your e-mail to confirm it, then sign in.');
+      throw const AuthException(
+        'Account created. Check your e-mail to confirm it, then sign in.',
+      );
     }
     await _setSignedIn(AuthUser.fromJson(body['user']), token);
   }
@@ -101,31 +107,35 @@ class AuthService {
       body: jsonEncode({'email': email, 'password': password}),
     );
     final body = _decodeOrThrow(res);
-    await _setSignedIn(AuthUser.fromJson(body['user']), body['token'] as String?);
+    await _setSignedIn(
+      AuthUser.fromJson(body['user']),
+      body['token'] as String?,
+    );
   }
 
-  /// Redirects the browser to Google. When Google sends the user back to the
-  /// app, [initialize] picks up the new session.
-  static Future<void> signInWithGoogle() async {
+  /// Redirects the browser to [provider] (`google`, `github` or `discord`). When it sends
+  /// the user back to the app, [initialize] picks up the new session.
+  static Future<void> signInWithProvider(String provider) async {
     if (!kIsWeb) {
-      throw const AuthException('Google sign-in is only available in the web version for now.');
+      throw const AuthException(
+        'This sign-in method is only available in the web version for now.',
+      );
     }
     final res = await _http.post(
       _uri('/sign-in/social'),
       headers: _headers,
       body: jsonEncode({
-        'provider': 'google',
-        'callbackURL': Uri.base.removeFragment().toString(),
+        'provider': provider,
+        'callbackURL': Uri.base.resolve(Uri.base.path).toString(),
       }),
     );
     final body = _decodeOrThrow(res);
     final url = body['url'] as String?;
     if (url == null) {
-      throw const AuthException('Google sign-in failed.');
+      throw const AuthException('Sign-in failed. Please try again.');
     }
     await launchUrl(Uri.parse(url), webOnlyWindowName: '_self');
   }
-
 
   static Future<void> signOut() async {
     try {
@@ -153,9 +163,13 @@ class AuthService {
     }
     // Share one refresh between concurrent requests.
     if (anonymous) {
-      return _pendingAnonToken ??= _fetchAnonymousToken().whenComplete(() => _pendingAnonToken = null);
+      return _pendingAnonToken ??= _fetchAnonymousToken().whenComplete(
+        () => _pendingAnonToken = null,
+      );
     }
-    return _pendingToken ??= _fetchToken().whenComplete(() => _pendingToken = null);
+    return _pendingToken ??= _fetchToken().whenComplete(
+      () => _pendingToken = null,
+    );
   }
 
   static Future<String?> _fetchToken() async {
@@ -181,7 +195,21 @@ class AuthService {
   }
 
   static Future<void> _restoreSession() async {
-    final res = await _http.get(_uri('/get-session'), headers: _headers);
+    final verifier = kIsWeb ? Uri.base.queryParameters[_verifierParam] : null;
+    var res = await _http.get(
+      _uri('/get-session').replace(
+        queryParameters: verifier == null ? null : {_verifierParam: verifier},
+      ),
+      headers: _headers,
+    );
+    // Single use, and it must not stay in the address bar or history.
+    if (verifier != null) {
+      clearUrlQuery();
+      // A bad or reused verifier must not end an existing session.
+      if (res.statusCode != 200) {
+        res = await _http.get(_uri('/get-session'), headers: _headers);
+      }
+    }
     if (res.statusCode != 200 || res.body.isEmpty || res.body == 'null') {
       await _setSignedOut();
       return;
@@ -192,7 +220,9 @@ class AuthService {
       return;
     }
     final session = body['session'];
-    final token = session is Map<String, dynamic> ? session['token'] as String? : null;
+    final token = session is Map<String, dynamic>
+        ? session['token'] as String?
+        : null;
     await _setSignedIn(AuthUser.fromJson(body['user']), token ?? _sessionToken);
   }
 
@@ -234,8 +264,12 @@ class AuthService {
       body = null;
     }
     if (res.statusCode < 200 || res.statusCode >= 300) {
-      final message = body is Map<String, dynamic> ? body['message'] as String? : null;
-      throw AuthException(message ?? 'Authentication failed (HTTP ${res.statusCode}).');
+      final message = body is Map<String, dynamic>
+          ? (body['message'] ?? body['error']) as String?
+          : null;
+      throw AuthException(
+        message ?? 'Authentication failed (HTTP ${res.statusCode}).',
+      );
     }
     if (body is! Map<String, dynamic>) {
       throw const AuthException('Unexpected response from Neon Auth.');
@@ -246,7 +280,9 @@ class AuthService {
   static DateTime? _readExpiry(String jwt) {
     try {
       final payload = jwt.split('.')[1];
-      final json = jsonDecode(utf8.decode(base64Url.decode(base64Url.normalize(payload))));
+      final json = jsonDecode(
+        utf8.decode(base64Url.decode(base64Url.normalize(payload))),
+      );
       final exp = json['exp'] as int;
       return DateTime.fromMillisecondsSinceEpoch(exp * 1000);
     } catch (_) {

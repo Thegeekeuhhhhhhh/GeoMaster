@@ -22,7 +22,6 @@ class CountriesMapPageState extends State<CountriesMapPage>
   late AnimationController _pulseController;
   late Animation<double> _pulseAnim;
 
-  String? _svgRaw;
   String? _cachedSvg;
 
   final Random _random = Random();
@@ -33,10 +32,15 @@ class CountriesMapPageState extends State<CountriesMapPage>
 
   final Map<String, Country> _byTrimmedName = {};
   final Map<String, Country> _byShortName = {};
+  final Map<String, Country> _byAlias = {};
 
   void _buildLookups() {
     for (final c in _countries) {
       _byTrimmedName[c.trimmedName] = c;
+      _byTrimmedName[Country.normalize(c.nameIn(widget.language))] = c;
+      for (final alias in c.aliases) {
+        _byAlias[Country.normalize(alias)] = c;
+      }
       if (c.shortName.isNotEmpty) {
         _byShortName[c.shortName] = c;
       }
@@ -62,7 +66,7 @@ class CountriesMapPageState extends State<CountriesMapPage>
     _pulseController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 900),
-    )..repeat(reverse: true);
+    );
 
     _pulseAnim = Tween<double>(begin: 0.55, end: 1.0).animate(
       CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
@@ -70,6 +74,16 @@ class CountriesMapPageState extends State<CountriesMapPage>
 
     _shuffled = List.from(_countries)..shuffle(_random);
     _loadSvg();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _pulseController.value = 1;
+    } else if (!_pulseController.isAnimating) {
+      _pulseController.repeat(reverse: true);
+    }
   }
 
   @override
@@ -94,7 +108,6 @@ class CountriesMapPageState extends State<CountriesMapPage>
     final initialSvg = _buildSvgFromScratch(raw);
 
     setState(() {
-      _svgRaw = raw;
       _cachedSvg = initialSvg;
       _smallCountryDots = dots;
     });
@@ -262,13 +275,29 @@ class CountriesMapPageState extends State<CountriesMapPage>
     _cachedSvg = svg;
   }
 
-  Future<void> _onTextChanged(String value) async {
+  /// "uk" also starts "ukraine": such an alias only counts once submitted.
+  bool _startsAnotherCountry(String input, Country match) =>
+      _byTrimmedName.entries.any(
+        (e) =>
+            e.key.startsWith(input) &&
+            e.value.cca2 != match.cca2 &&
+            !_correctCodes.contains(e.value.cca2.toLowerCase()),
+      );
+
+  Future<void> _onTextChanged(String value, {bool submitted = false}) async {
     if (_quizFinished) return;
 
     final normalized = Country.normalize(value);
 
-    final Country? match =
-        _byTrimmedName[normalized] ?? _byShortName[normalized];
+    Country? match = _byTrimmedName[normalized] ?? _byShortName[normalized];
+    if (match == null) {
+      match = _byAlias[normalized];
+      if (match != null &&
+          !submitted &&
+          _startsAnotherCountry(normalized, match)) {
+        return;
+      }
+    }
 
     if (match == null || _correctCodes.contains(match.cca2.toLowerCase()))
       return;
@@ -295,10 +324,23 @@ class CountriesMapPageState extends State<CountriesMapPage>
     }
   }
 
-  Widget _legendDot(Color color) => Container(
-    width: 10,
-    height: 10,
-    decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+  Widget _legend(Color color, String label) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Container(
+        width: 10,
+        height: 10,
+        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+      ),
+      const SizedBox(width: 4),
+      Text(
+        label,
+        style: TextStyle(
+          fontSize: 11,
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
+        ),
+      ),
+    ],
   );
 
   @override
@@ -314,10 +356,7 @@ class CountriesMapPageState extends State<CountriesMapPage>
       appBar: AppBar(
         backgroundColor: colorScheme.surface,
         elevation: 0,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: colorScheme.primary),
-          onPressed: () => Navigator.pop(context),
-        ),
+        leading: BackButton(color: colorScheme.primary),
         title: Text(
           'Countries of the world',
           style: TextStyle(
@@ -326,18 +365,6 @@ class CountriesMapPageState extends State<CountriesMapPage>
           ),
         ),
         actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 16),
-            child: Center(
-              child: Text(
-                '$_score / ${_countries.length}',
-                style: TextStyle(
-                  color: colorScheme.onSurface.withOpacity(0.6),
-                  fontSize: 14,
-                ),
-              ),
-            ),
-          ),
           Padding(
             padding: const EdgeInsets.only(right: 12),
             child: TextButton(
@@ -353,7 +380,9 @@ class CountriesMapPageState extends State<CountriesMapPage>
                               )
                               .toList()
                             ..sort(
-                              (a, b) => a.countryName.compareTo(b.countryName),
+                              (a, b) => a
+                                  .nameIn(widget.language)
+                                  .compareTo(b.nameIn(widget.language)),
                             );
 
                       await showDialog(
@@ -370,7 +399,9 @@ class CountriesMapPageState extends State<CountriesMapPage>
                                     itemBuilder: (context, index) => ListTile(
                                       dense: true,
                                       title: Text(
-                                        missedCountries[index].countryName,
+                                        missedCountries[index].nameIn(
+                                          widget.language,
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -422,37 +453,20 @@ class CountriesMapPageState extends State<CountriesMapPage>
                   ),
                 ),
                 const SizedBox(height: 6),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  spacing: 12,
                   children: [
-                    Row(
-                      children: [
-                        _legendDot(colorScheme.tertiary),
-                        const SizedBox(width: 4),
-                        Text(
-                          'Next target',
-                          style: TextStyle(
-                            fontSize: 11,
-                            color: colorScheme.onSurface.withOpacity(0.6),
-                          ),
+                    _legend(colorScheme.tertiary, 'Next target'),
+                    _legend(Colors.green.shade500, 'Guessed'),
+                    Semantics(
+                      liveRegion: true,
+                      child: Text(
+                        'Score: $_score / ${_countries.length}',
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: colorScheme.onSurfaceVariant,
                         ),
-                        const SizedBox(width: 12),
-                        _legendDot(Colors.green.shade500),
-                        const SizedBox(width: 4),
-                        Text(
-                          'Guessed',
-                          style: TextStyle(
-                            fontSize: 11,
-                            color: colorScheme.onSurface.withOpacity(0.6),
-                          ),
-                        ),
-                      ],
-                    ),
-                    Text(
-                      'Score: $_score',
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: colorScheme.onSurface.withOpacity(0.6),
                       ),
                     ),
                   ],
@@ -495,6 +509,7 @@ class CountriesMapPageState extends State<CountriesMapPage>
                               height: renderedH,
                               child: SvgPicture.string(
                                 _cachedSvg!,
+                                semanticsLabel: 'World map',
                                 fit: BoxFit.fill,
                                 alignment: Alignment.topLeft,
                               ),
@@ -557,6 +572,7 @@ class CountriesMapPageState extends State<CountriesMapPage>
                   enabled: !_quizFinished,
                   textCapitalization: TextCapitalization.words,
                   decoration: InputDecoration(
+                    labelText: 'Country name',
                     hintText: 'e.g. France',
                     filled: true,
                     fillColor: colorScheme.surfaceContainerLow,
@@ -581,10 +597,14 @@ class CountriesMapPageState extends State<CountriesMapPage>
                     ),
                     suffixIcon: Icon(
                       Icons.edit,
-                      color: colorScheme.onSurface.withOpacity(0.4),
+                      color: colorScheme.onSurfaceVariant,
                     ),
                   ),
                   onChanged: _onTextChanged,
+                  onSubmitted: (value) {
+                    _onTextChanged(value, submitted: true);
+                    _focusNode.requestFocus();
+                  },
                 ),
               ],
             ),

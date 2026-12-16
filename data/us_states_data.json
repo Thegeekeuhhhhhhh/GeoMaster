@@ -1,0 +1,338 @@
+[
+  {
+    "id": "AK",
+    "name": "Alaska",
+    "capital": "Juneau",
+    "population": 733391
+  },
+  {
+    "id": "AL",
+    "name": "Alabama",
+    "capital": "Montgomery",
+    "population": 5024279
+  },
+  {
+    "id": "AR",
+    "name": "Arkansas",
+    "capital": "Little Rock",
+    "population": 3011524
+  },
+  {
+    "id": "AS",
+    "name": "American Samoa",
+    "capital": "Pago Pago",
+    "population": 49710
+  },
+  {
+    "id": "AZ",
+    "name": "Arizona",
+    "capital": "Phoenix",
+    "population": 7151502
+  },
+  {
+    "id": "CA",
+    "name": "California",
+    "capital": "Sacramento",
+    "population": 39538223
+  },
+  {
+    "id": "CO",
+    "name": "Colorado",
+    "capital": "Denver",
+    "population": 5773714
+  },
+  {
+    "id": "CT",
+    "name": "Connecticut",
+    "capital": "Hartford",
+    "population": 3605944
+  },
+  {
+    "id": "DC",
+    "name": "Washington, D.C.",
+    "capital": "Washington, D.C.",
+    "population": 689545
+  },
+  {
+    "id": "DE",
+    "name": "Delaware",
+    "capital": "Dover",
+    "population": 989948
+  },
+  {
+    "id": "FL",
+    "name": "Florida",
+    "capital": "Tallahassee",
+    "population": 21538187
+  },
+  {
+    "id": "GA",
+    "name": "Georgia",
+    "capital": "Atlanta",
+    "population": 10711908
+  },
+  {
+    "id": "GU",
+    "name": "Guam",
+    "capital": "Hagåtña",
+    "population": 153836
+  },
+  {
+    "id": "HI",
+    "name": "Hawaii",
+    "capital": "Honolulu",
+    "population": 1455271
+  },
+  {
+    "id": "IA",
+    "name": "Iowa",
+    "capital": "Des Moines",
+    "population": 3190369
+  },
+  {
+    "id": "ID",
+    "name": "Idaho",
+    "capital": "Boise",
+    "population": 1839106
+  },
+  {
+    "id": "IL",
+    "name": "Illinois",
+    "capital": "Springfield",
+    "population": 12812508
+  },
+  {
+    "id": "IN",
+    "name": "Indiana",
+    "capital": "Indianapolis",
+    "population": 6785528
+  },
+  {
+    "id": "KS",
+    "name": "Kansas",
+    "capital": "Topeka",
+    "population": 2937880
+  },
+  {
+    "id": "KY",
+    "name": "Kentucky",
+    "capital": "Frankfort",
+    "population": 4505836
+  },
+  {
+    "id": "LA",
+    "name": "Louisiana",
+    "capital": "Baton Rouge",
+    "population": 4657757
+  },
+  {
+    "id": "MA",
+    "name": "Massachusetts",
+    "capital": "Boston",
+    "population": 7029917
+  },
+  {
+    "id": "MD",
+    "name": "Maryland",
+    "capital": "Annapolis",
+    "population": 6177224
+  },
+  {
+    "id": "ME",
+    "name": "Maine",
+    "capital": "Augusta",
+    "population": 1362359
+  },
+  {
+    "id": "MI",
+    "name": "Michigan",
+    "capital": "Lansing",
+    "population": 10077331
+  },
+  {
+    "id": "MN",
+    "name": "Minnesota",
+    "capital": "St. Paul",
+    "population": 5706494
+  },
+  {
+    "id": "MO",
+    "name": "Missouri",
+    "capital": "Jefferson City",
+    "population": 6154913
+  },
+  {
+    "id": "MP",
+    "name": "Northern Mariana Islands",
+    "capital": "Saipan",
+    "population": 47329
+  },
+  {
+    "id": "MS",
+    "name": "Mississippi",
+    "capital": "Jackson",
+    "population": 2961279
+  },
+  {
+    "id": "MT",
+    "name": "Montana",
+    "capital": "Helena",
+    "population": 1084225
+  },
+  {
+    "id": "NC",
+    "name": "North Carolina",
+    "capital": "Raleigh",
+    "population": 10439388
+  },
+  {
+    "id": "ND",
+    "name": "North Dakota",
+    "capital": "Bismarck",
+    "population": 779094
+  },
+  {
+    "id": "NE",
+    "name": "Nebraska",
+    "capital": "Lincoln",
+    "population": 1961504
+  },
+  {
+    "id": "NH",
+    "name": "New Hampshire",
+    "capital": "Concord",
+    "population": 1377529
+  },
+  {
+    "id": "NJ",
+    "name": "New Jersey",
+    "capital": "Trenton",
+    "population": 9288994
+  },
+  {
+    "id": "NM",
+    "name": "New Mexico",
+    "capital": "Santa Fe",
+    "population": 2117522
+  },
+  {
+    "id": "NV",
+    "name": "Nevada",
+    "capital": "Carson City",
+    "population": 3104614
+  },
+  {
+    "id": "NY",
+    "name": "New York",
+    "capital": "Albany",
+    "population": 20201249
+  },
+  {
+    "id": "OH",
+    "name": "Ohio",
+    "capital": "Columbus",
+    "population": 11799448
+  },
+  {
+    "id": "OK",
+    "name": "Oklahoma",
+    "capital": "Oklahoma City",
+    "population": 3959353
+  },
+  {
+    "id": "OR",
+    "name": "Oregon",
+    "capital": "Salem",
+    "population": 4237256
+  },
+  {
+    "id": "PA",
+    "name": "Pennsylvania",
+    "capital": "Harrisburg",
+    "population": 13002700
+  },
+  {
+    "id": "PR",
+    "name": "Puerto Rico",
+    "capital": "San Juan",
+    "population": 3285874
+  },
+  {
+    "id": "RI",
+    "name": "Rhode Island",
+    "capital": "Providence",
+    "population": 1097379
+  },
+  {
+    "id": "SC",
+    "name": "South Carolina",
+    "capital": "Columbia",
+    "population": 5118425
+  },
+  {
+    "id": "SD",
+    "name": "South Dakota",
+    "capital": "Pierre",
+    "population": 886667
+  },
+  {
+    "id": "TN",
+    "name": "Tennessee",
+    "capital": "Nashville",
+    "population": 6910840
+  },
+  {
+    "id": "TX",
+    "name": "Texas",
+    "capital": "Austin",
+    "population": 29145505
+  },
+  {
+    "id": "UT",
+    "name": "Utah",
+    "capital": "Salt Lake City",
+    "population": 3271616
+  },
+  {
+    "id": "VA",
+    "name": "Virginia",
+    "capital": "Richmond",
+    "population": 8631393
+  },
+  {
+    "id": "VI",
+    "name": "U.S. Virgin Islands",
+    "capital": "Charlotte Amalie",
+    "population": 87146
+  },
+  {
+    "id": "VT",
+    "name": "Vermont",
+    "capital": "Montpelier",
+    "population": 643077
+  },
+  {
+    "id": "WA",
+    "name": "Washington",
+    "capital": "Olympia",
+    "population": 7705281
+  },
+  {
+    "id": "WI",
+    "name": "Wisconsin",
+    "capital": "Madison",
+    "population": 5893718
+  },
+  {
+    "id": "WV",
+    "name": "West Virginia",
+    "capital": "Charleston",
+    "population": 1793716
+  },
+  {
+    "id": "WY",
+    "name": "Wyoming",
+    "capital": "Cheyenne",
+    "population": 576851
+  }
+]

@@ -2,18 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:geo_master/pages/profile_page.dart';
 import 'package:geo_master/services/score_service.dart';
 import '../services/auth_service.dart';
+import 'game_icon.dart';
+import 'status_colors.dart';
+
+const _quizLabels = {
+  'flags': 'Flags of the World',
+  'capitals': 'World Capitals',
+  'states': 'US States',
+  'countries': 'Countries game',
+};
 
 class ProfilePageState extends State<ProfilePage> {
   List<BestScore> _bestScores = [];
   List<ScoreEntry> _history = [];
   bool _loading = true;
-
-  static const Map<String, String> _quizLabels = {
-    'flags': '🏳️  Flags of the World',
-    'capitals': '🏛️  World Capitals',
-    'states': '🗺️  US States',
-    'countries': '🌍  Countries game',
-  };
 
   @override
   void initState() {
@@ -55,10 +57,7 @@ class ProfilePageState extends State<ProfilePage> {
             fontWeight: FontWeight.bold,
           ),
         ),
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: colorScheme.primary),
-          onPressed: () => Navigator.pop(context),
-        ),
+        leading: BackButton(color: colorScheme.primary),
         actions: [
           TextButton(
             onPressed: _logout,
@@ -110,7 +109,7 @@ class ProfilePageState extends State<ProfilePage> {
                               Text(
                                 AuthService.currentUser?.email ?? '',
                                 style: TextStyle(
-                                  color: colorScheme.onPrimary.withOpacity(0.7),
+                                  color: colorScheme.onPrimary,
                                   fontSize: 13,
                                 ),
                               ),
@@ -124,12 +123,15 @@ class ProfilePageState extends State<ProfilePage> {
                   const SizedBox(height: 28),
 
                   // Best scores
-                  Text(
-                    'Best Scores',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: colorScheme.onSurface,
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      'Best Scores',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: colorScheme.onSurface,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -137,9 +139,7 @@ class ProfilePageState extends State<ProfilePage> {
                   if (_bestScores.isEmpty)
                     Text(
                       'No scores yet, complete a quiz first !',
-                      style: TextStyle(
-                        color: colorScheme.onSurface.withOpacity(0.5),
-                      ),
+                      style: TextStyle(color: colorScheme.onSurfaceVariant),
                     )
                   else
                     ..._bestScores.map((s) => _BestScoreCard(score: s)),
@@ -147,12 +147,15 @@ class ProfilePageState extends State<ProfilePage> {
                   const SizedBox(height: 28),
 
                   // History
-                  Text(
-                    'Recent Attempts',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: colorScheme.onSurface,
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      'Recent Attempts',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: colorScheme.onSurface,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -160,19 +163,10 @@ class ProfilePageState extends State<ProfilePage> {
                   if (_history.isEmpty)
                     Text(
                       'No attempts yet.',
-                      style: TextStyle(
-                        color: colorScheme.onSurface.withOpacity(0.5),
-                      ),
+                      style: TextStyle(color: colorScheme.onSurfaceVariant),
                     )
                   else
-                    ..._history
-                        .take(20)
-                        .map(
-                          (e) => _HistoryTile(
-                            entry: e,
-                            label: _quizLabels[e.quizType] ?? e.quizType,
-                          ),
-                        ),
+                    ..._history.map((e) => _HistoryTile(entry: e)),
                 ],
               ),
             ),
@@ -182,12 +176,6 @@ class ProfilePageState extends State<ProfilePage> {
 
 class _BestScoreCard extends StatelessWidget {
   final BestScore score;
-
-  static const Map<String, String> _labels = {
-    'flags': '🏳️  Flags of the World',
-    'states': '🗺️  US States',
-    'capitals': '🏛️  World Capitals',
-  };
 
   const _BestScoreCard({required this.score});
 
@@ -212,12 +200,14 @@ class _BestScoreCard extends StatelessWidget {
       ),
       child: Row(
         children: [
+          GameIcon(score.quizType, height: 40),
+          const SizedBox(width: 16),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  _labels[score.quizType] ?? score.quizType,
+                  _quizLabels[score.quizType] ?? score.quizType,
                   style: TextStyle(
                     fontWeight: FontWeight.w600,
                     fontSize: 15,
@@ -232,11 +222,7 @@ class _BestScoreCard extends StatelessWidget {
                     minHeight: 6,
                     backgroundColor: colorScheme.surfaceContainerHighest,
                     valueColor: AlwaysStoppedAnimation(
-                      pct >= 0.8
-                          ? const Color(0xFF22c55e)
-                          : pct >= 0.5
-                          ? const Color(0xFFf59e0b)
-                          : const Color(0xFFef4444),
+                      colorScheme.forScore(pct),
                     ),
                   ),
                 ),
@@ -260,9 +246,8 @@ class _BestScoreCard extends StatelessWidget {
 
 class _HistoryTile extends StatelessWidget {
   final ScoreEntry entry;
-  final String label;
 
-  const _HistoryTile({required this.entry, required this.label});
+  const _HistoryTile({required this.entry});
 
   @override
   Widget build(BuildContext context) {
@@ -280,22 +265,24 @@ class _HistoryTile extends StatelessWidget {
       ),
       child: Row(
         children: [
+          GameIcon(entry.quizType, height: 28),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  label,
+                  _quizLabels[entry.quizType] ?? entry.quizType,
                   style: TextStyle(
                     fontSize: 13,
-                    color: colorScheme.onSurface.withOpacity(0.7),
+                    color: colorScheme.onSurfaceVariant,
                   ),
                 ),
                 Text(
                   date,
                   style: TextStyle(
                     fontSize: 11,
-                    color: colorScheme.onSurface.withOpacity(0.4),
+                    color: colorScheme.onSurfaceVariant,
                   ),
                 ),
               ],
@@ -306,11 +293,7 @@ class _HistoryTile extends StatelessWidget {
             style: TextStyle(
               fontWeight: FontWeight.w600,
               fontSize: 14,
-              color: pct >= 80
-                  ? const Color(0xFF22c55e)
-                  : pct >= 50
-                  ? const Color(0xFFf59e0b)
-                  : const Color(0xFFef4444),
+              color: colorScheme.forScore(pct / 100),
             ),
           ),
         ],

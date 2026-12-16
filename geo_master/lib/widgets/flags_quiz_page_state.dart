@@ -5,6 +5,8 @@ import 'package:geo_master/l10n/app_strings.dart';
 import 'package:geo_master/models/country.dart';
 import 'package:geo_master/pages/flags_quiz_page.dart';
 import 'package:geo_master/services/country_service.dart';
+import 'package:geo_master/widgets/answer_choices.dart';
+import 'package:geo_master/widgets/game_icon.dart';
 import 'package:geo_master/widgets/auth_gate.dart';
 
 class FlagsQuizPageState extends State<FlagsQuizPage> {
@@ -102,31 +104,6 @@ class FlagsQuizPageState extends State<FlagsQuizPage> {
     }
   }
 
-  Color _choiceColor(int index, ColorScheme colorScheme) {
-    if (!_answered) {
-      return colorScheme.surface;
-    }
-    if (_choices[index].cca3 == _current.cca3)
-      return Colors.green.withOpacity(0.15);
-    if (index == _selectedAnswer) {
-      return Colors.red.withOpacity(0.1);
-    }
-    return colorScheme.surface;
-  }
-
-  Color _choiceBorderColor(int index, ColorScheme colorScheme) {
-    if (!_answered) {
-      return colorScheme.outlineVariant;
-    }
-    if (_choices[index].cca3 == _current.cca3) {
-      return Colors.green.shade700;
-    }
-    if (index == _selectedAnswer) {
-      return Colors.red.shade700;
-    }
-    return colorScheme.outlineVariant;
-  }
-
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -136,10 +113,7 @@ class FlagsQuizPageState extends State<FlagsQuizPage> {
       appBar: AppBar(
         backgroundColor: colorScheme.surface,
         elevation: 0,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: colorScheme.primary),
-          onPressed: () => Navigator.pop(context),
-        ),
+        leading: BackButton(color: colorScheme.primary),
         title: Text(
           l10n.quizTitle,
           style: TextStyle(
@@ -155,7 +129,7 @@ class FlagsQuizPageState extends State<FlagsQuizPage> {
                 child: Text(
                   '${_currentIndex + 1} / ${_quizPool.length}',
                   style: TextStyle(
-                    color: colorScheme.onSurface.withOpacity(0.6),
+                    color: colorScheme.onSurfaceVariant,
                     fontSize: 14,
                   ),
                 ),
@@ -179,10 +153,7 @@ class FlagsQuizPageState extends State<FlagsQuizPage> {
         const SizedBox(height: 16),
         Text(
           l10n.loading,
-          style: TextStyle(
-            color: colorScheme.onSurface.withOpacity(0.6),
-            fontSize: 15,
-          ),
+          style: TextStyle(color: colorScheme.onSurfaceVariant, fontSize: 15),
         ),
       ],
     ),
@@ -192,12 +163,12 @@ class FlagsQuizPageState extends State<FlagsQuizPage> {
     child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Text('⚠️', style: TextStyle(fontSize: 48)),
+        const GameIcon('warning', height: 56),
         const SizedBox(height: 12),
         Text(
           _error!,
           textAlign: TextAlign.center,
-          style: TextStyle(color: colorScheme.onSurface.withOpacity(0.6)),
+          style: TextStyle(color: colorScheme.onSurfaceVariant),
         ),
         const SizedBox(height: 20),
         ElevatedButton(onPressed: _loadCountries, child: Text(l10n.retry)),
@@ -207,7 +178,7 @@ class FlagsQuizPageState extends State<FlagsQuizPage> {
 
   Widget _buildQuiz(ColorScheme colorScheme) {
     final progress = (_currentIndex + 1) / _quizPool.length;
-    return Padding(
+    return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -225,10 +196,7 @@ class FlagsQuizPageState extends State<FlagsQuizPage> {
           Text(
             '${l10n.score}: $_score',
             textAlign: TextAlign.right,
-            style: TextStyle(
-              color: colorScheme.onSurface.withOpacity(0.6),
-              fontSize: 13,
-            ),
+            style: TextStyle(color: colorScheme.onSurfaceVariant, fontSize: 13),
           ),
           const SizedBox(height: 24),
 
@@ -250,6 +218,7 @@ class FlagsQuizPageState extends State<FlagsQuizPage> {
               borderRadius: BorderRadius.circular(20),
               child: Image.network(
                 _current.flagLink,
+                semanticLabel: l10n.quizQuestion,
                 fit: BoxFit.contain,
                 loadingBuilder: (_, child, progress) {
                   if (progress == null) {
@@ -261,9 +230,8 @@ class FlagsQuizPageState extends State<FlagsQuizPage> {
                     ),
                   );
                 },
-                errorBuilder: (_, _, _) => const Center(
-                  child: Text('🏳️', style: TextStyle(fontSize: 64)),
-                ),
+                errorBuilder: (_, _, _) =>
+                    const Center(child: GameIcon('flags', height: 72)),
               ),
             ),
           ),
@@ -274,69 +242,24 @@ class FlagsQuizPageState extends State<FlagsQuizPage> {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 16,
-              color: colorScheme.onSurface.withOpacity(0.7),
+              color: colorScheme.onSurfaceVariant,
               fontStyle: FontStyle.italic,
             ),
           ),
           const SizedBox(height: 16),
 
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final itemHeight = 60.0;
-              final rows = (_choices.length / 2).ceil();
-              final totalHeight = rows * itemHeight + (rows - 1) * 12;
-
-              return SizedBox(
-                height: totalHeight,
-                child: GridView.count(
-                  crossAxisCount: 2,
-                  crossAxisSpacing: 12,
-                  mainAxisSpacing: 12,
-                  childAspectRatio: constraints.maxWidth / 2 / itemHeight,
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  children: _choices.asMap().entries.map((entry) {
-                    final i = entry.key;
-                    final country = entry.value;
-                    final isCorrect = country.cca3 == _current.cca3;
-                    return GestureDetector(
-                      onTap: () => _selectAnswer(i),
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 200),
-                        padding: const EdgeInsets.symmetric(
-                          vertical: 16,
-                          horizontal: 20,
-                        ),
-                        decoration: BoxDecoration(
-                          color: _choiceColor(i, colorScheme),
-                          borderRadius: BorderRadius.circular(14),
-                          border: Border.all(
-                            color: _choiceBorderColor(i, colorScheme),
-                            width: 2,
-                          ),
-                        ),
-                        child: Text(
-                          country.nameIn(widget.language),
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                            color: _answered && isCorrect
-                                ? Colors.green.shade700
-                                : colorScheme.onSurface,
-                          ),
-                        ),
-                      ),
-                    );
-                  }).toList(),
-                ),
-              );
-            },
+          AnswerChoices(
+            labels: [for (final c in _choices) c.nameIn(widget.language)],
+            correctIndex: _choices.indexOf(_current),
+            selectedIndex: _selectedAnswer,
+            onSelected: _selectAnswer,
+            l10n: l10n,
           ),
-
-          const Spacer(),
+          const SizedBox(height: 16),
 
           if (_answered)
             ElevatedButton(
+              autofocus: true,
               onPressed: _next,
               style: ElevatedButton.styleFrom(
                 backgroundColor: colorScheme.primary,
