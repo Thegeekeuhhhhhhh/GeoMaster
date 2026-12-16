@@ -1,12 +1,12 @@
 {
-    "name": "geo_master",
-    "short_name": "geo_master",
+    "name": "GeoMaster",
+    "short_name": "GeoMaster",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "description": "Learn flags, capitals, countries and US states with quizzes.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {
