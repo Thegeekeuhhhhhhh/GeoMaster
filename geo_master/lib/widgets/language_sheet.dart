@@ -20,19 +20,17 @@ class LanguageSheet extends StatelessWidget {
         children: AppLanguage.values.map((lang) {
           final selected = lang == current;
           return ListTile(
-            leading: Text(lang.flag, style: const TextStyle(fontSize: 24)),
+            selected: selected,
+            leading: ExcludeSemantics(
+              child: Text(lang.flag, style: const TextStyle(fontSize: 24)),
+            ),
             title: Text(
               lang.label,
               style: TextStyle(
                 fontWeight: selected ? FontWeight.bold : FontWeight.normal,
-                color: selected
-                    ? const Color(0xFF1A237E)
-                    : const Color(0xFF333333),
               ),
             ),
-            trailing: selected
-                ? const Icon(Icons.check, color: Color(0xFF1A237E))
-                : null,
+            trailing: selected ? const Icon(Icons.check) : null,
             onTap: () => onChanged(lang),
           );
         }).toList(),
