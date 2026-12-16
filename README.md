@@ -58,7 +58,7 @@ Only the `web` platform folder is in git. For another platform:
 2. Delete the `test/widget_test.dart` template it adds, which fails with this app.
 3. Run the build command with `apk`, `appbundle`, `ios`, `macos`, `windows` or `linux` instead of `web`, and the same `--dart-define` values.
 
-Google sign-in only works on the web for now.
+Google and GitHub sign-in only work on the web for now.
 
 ## Database
 
@@ -81,6 +81,17 @@ INSERT INTO us_states_data SELECT * FROM jsonb_populate_recordset(NULL::us_state
 | `best_scores`, `score_history` | Player scores, readable only by their owner | Not exported |
 
 The exports are snapshots: update them when the database changes. The app caches countries for two days, so data changes can take that long to reach players.
+
+### Sign-in providers
+
+Players can sign in with email, Google or GitHub. GitHub needs its own OAuth app:
+
+1. In GitHub, go to Settings > Developer settings > OAuth Apps > New OAuth App.
+2. Set the homepage to your site, and the authorization callback URL to `<NEON_AUTH_URL>/callback/github`.
+3. In the Neon Console, go to Settings > Auth > OAuth providers, add GitHub, and paste the client ID and secret. Never put the secret in this repository.
+4. On the same page, add your site (for example `https://example.com`) to the trusted domains. Without it, Neon Auth rejects sign-ins from that site.
+
+Google works out of the box with Neon's shared keys, which are for development only. Add your own Google client before going live.
 
 ### Adding a language
 

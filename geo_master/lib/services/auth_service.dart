@@ -44,6 +44,10 @@ class AuthException implements Exception {
 class AuthService {
   static const _sessionKey = 'neon_auth_session_token';
 
+  /// Added to the URL by Neon Auth after an OAuth redirect; sending it back
+  /// with get-session is what opens the session.
+  static const _verifierParam = 'neon_auth_session_verifier';
+
   static final http.Client _http = createAuthHttpClient();
   static final _controller = StreamController<AuthUser?>.broadcast();
 
@@ -109,26 +113,26 @@ class AuthService {
     );
   }
 
-  /// Redirects the browser to Google. When Google sends the user back to the
-  /// app, [initialize] picks up the new session.
-  static Future<void> signInWithGoogle() async {
+  /// Redirects the browser to [provider] (`google` or `github`). When it sends
+  /// the user back to the app, [initialize] picks up the new session.
+  static Future<void> signInWithProvider(String provider) async {
     if (!kIsWeb) {
       throw const AuthException(
-        'Google sign-in is only available in the web version for now.',
+        'This sign-in method is only available in the web version for now.',
       );
     }
     final res = await _http.post(
       _uri('/sign-in/social'),
       headers: _headers,
       body: jsonEncode({
-        'provider': 'google',
-        'callbackURL': Uri.base.removeFragment().toString(),
+        'provider': provider,
+        'callbackURL': Uri.base.resolve(Uri.base.path).toString(),
       }),
     );
     final body = _decodeOrThrow(res);
     final url = body['url'] as String?;
     if (url == null) {
-      throw const AuthException('Google sign-in failed.');
+      throw const AuthException('Sign-in failed. Please try again.');
     }
     await launchUrl(Uri.parse(url), webOnlyWindowName: '_self');
   }
@@ -191,7 +195,15 @@ class AuthService {
   }
 
   static Future<void> _restoreSession() async {
-    final res = await _http.get(_uri('/get-session'), headers: _headers);
+    final verifier = kIsWeb ? Uri.base.queryParameters[_verifierParam] : null;
+    final res = await _http.get(
+      _uri('/get-session').replace(
+        queryParameters: verifier == null ? null : {_verifierParam: verifier},
+      ),
+      headers: _headers,
+    );
+    // Single use, and it must not stay in the address bar or history.
+    if (verifier != null) clearUrlQuery();
     if (res.statusCode != 200 || res.body.isEmpty || res.body == 'null') {
       await _setSignedOut();
       return;
