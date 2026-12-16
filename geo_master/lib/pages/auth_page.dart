@@ -113,186 +113,199 @@ class _AuthPageState extends State<AuthPage> {
 
     final content = SingleChildScrollView(
       padding: const EdgeInsets.all(28),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          // Title
-          Text(
-            _isLogin ? 'Welcome back' : 'Create account',
-            style: TextStyle(
-              fontSize: 26,
-              fontWeight: FontWeight.bold,
-              color: colorScheme.primary,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            _isLogin
-                ? 'Sign in to save your scores.'
-                : 'Sign up to track your progress.',
-            style: TextStyle(
-              color: colorScheme.onSurface.withOpacity(0.6),
-              fontSize: 14,
-            ),
-          ),
-          const SizedBox(height: 28),
-
-          // Email field
-          TextField(
-            controller: _emailController,
-            keyboardType: TextInputType.emailAddress,
-            decoration: InputDecoration(
-              labelText: 'Email',
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-              prefixIcon: const Icon(Icons.email_outlined),
-            ),
-          ),
-          const SizedBox(height: 14),
-
-          // Password field
-          TextField(
-            controller: _passwordController,
-            obscureText: true,
-            decoration: InputDecoration(
-              labelText: 'Password',
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-              prefixIcon: const Icon(Icons.lock_outline),
-            ),
-            onSubmitted: (_) => _submitEmailPassword(),
-          ),
-          const SizedBox(height: 6),
-
-          // Error message
-          if (_error != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
+      child: AutofillGroup(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Title
+            Semantics(
+              header: true,
               child: Text(
-                _error!,
-                style: TextStyle(color: colorScheme.error, fontSize: 13),
-              ),
-            ),
-
-          const SizedBox(height: 20),
-
-          // Submit button
-          ElevatedButton(
-            onPressed: _loading ? null : _submitEmailPassword,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: colorScheme.primary,
-              foregroundColor: colorScheme.onPrimary,
-              padding: const EdgeInsets.symmetric(vertical: 16),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-            ),
-            child: _loading
-                ? SizedBox(
-                    height: 20,
-                    width: 20,
-                    child: CircularProgressIndicator(
-                      color: colorScheme.onPrimary,
-                      strokeWidth: 2,
-                    ),
-                  )
-                : Text(
-                    _isLogin ? 'Sign In' : 'Sign Up',
-                    style: const TextStyle(fontSize: 16),
-                  ),
-          ),
-
-          const SizedBox(height: 20),
-
-          // Divider
-          Row(
-            children: [
-              const Expanded(child: Divider()),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                child: Text(
-                  'or',
-                  style: TextStyle(
-                    color: colorScheme.onSurface.withOpacity(0.4),
-                  ),
+                _isLogin ? 'Welcome back' : 'Create account',
+                style: TextStyle(
+                  fontSize: 26,
+                  fontWeight: FontWeight.bold,
+                  color: colorScheme.primary,
                 ),
               ),
-              const Expanded(child: Divider()),
-            ],
-          ),
-
-          const SizedBox(height: 20),
-
-          _oauthButton(
-            provider: 'google',
-            name: 'Google',
-            icon: const Text(
-              'G',
-              semanticsLabel: '',
+            ),
+            const SizedBox(height: 6),
+            Text(
+              _isLogin
+                  ? 'Sign in to save your scores.'
+                  : 'Sign up to track your progress.',
               style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: Color(
-                  0xFF4285F4,
-                ), // Google brand intentionally hardcoded
+                color: colorScheme.onSurfaceVariant,
+                fontSize: 14,
               ),
             ),
-          ),
-          const SizedBox(height: 12),
-          _oauthButton(
-            provider: 'github',
-            name: 'GitHub',
-            icon: SvgPicture.string(
-              _githubMark,
-              width: 18,
-              excludeFromSemantics: true,
-              colorFilter: ColorFilter.mode(
-                colorScheme.onSurface,
-                BlendMode.srcIn,
+            const SizedBox(height: 28),
+
+            // Email field
+            TextField(
+              controller: _emailController,
+              keyboardType: TextInputType.emailAddress,
+              textInputAction: TextInputAction.next,
+              autofillHints: const [AutofillHints.email],
+              decoration: InputDecoration(
+                labelText: 'Email',
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                prefixIcon: const Icon(Icons.email_outlined),
               ),
             ),
-          ),
+            const SizedBox(height: 14),
 
-          const SizedBox(height: 24),
-
-          // Toggle login / signup
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                _isLogin ? "Don't have an account? " : 'Already have one? ',
-                style: TextStyle(color: colorScheme.onSurface.withOpacity(0.6)),
+            // Password field
+            TextField(
+              controller: _passwordController,
+              obscureText: true,
+              autofillHints: [
+                _isLogin ? AutofillHints.password : AutofillHints.newPassword,
+              ],
+              decoration: InputDecoration(
+                labelText: 'Password',
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                prefixIcon: const Icon(Icons.lock_outline),
               ),
-              GestureDetector(
-                onTap: () => setState(() {
-                  _isLogin = !_isLogin;
-                  _error = null;
-                }),
-                child: Text(
-                  _isLogin ? 'Sign Up' : 'Sign In',
-                  style: TextStyle(
-                    color: colorScheme.primary,
-                    fontWeight: FontWeight.bold,
+              onSubmitted: (_) => _submitEmailPassword(),
+            ),
+            const SizedBox(height: 6),
+
+            // Error message
+            if (_error != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    _error!,
+                    style: TextStyle(color: colorScheme.error, fontSize: 14),
                   ),
                 ),
               ),
-            ],
-          ),
 
-          // Skip option when shown as modal
-          if (widget.isModal) ...[
-            const SizedBox(height: 12),
-            TextButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: Text(
-                'Continue as guest',
-                style: TextStyle(color: colorScheme.onSurface.withOpacity(0.4)),
+            const SizedBox(height: 20),
+
+            // Submit button
+            ElevatedButton(
+              onPressed: _loading ? null : _submitEmailPassword,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: colorScheme.primary,
+                foregroundColor: colorScheme.onPrimary,
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              child: _loading
+                  ? SizedBox(
+                      height: 20,
+                      width: 20,
+                      child: CircularProgressIndicator(
+                        semanticsLabel: 'Signing in',
+                        color: colorScheme.onPrimary,
+                        strokeWidth: 2,
+                      ),
+                    )
+                  : Text(
+                      _isLogin ? 'Sign In' : 'Sign Up',
+                      style: const TextStyle(fontSize: 16),
+                    ),
+            ),
+
+            const SizedBox(height: 20),
+
+            // Divider
+            Row(
+              children: [
+                const Expanded(child: Divider()),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: Text(
+                    'or',
+                    style: TextStyle(color: colorScheme.onSurfaceVariant),
+                  ),
+                ),
+                const Expanded(child: Divider()),
+              ],
+            ),
+
+            const SizedBox(height: 20),
+
+            _oauthButton(
+              provider: 'google',
+              name: 'Google',
+              icon: const Text(
+                'G',
+                semanticsLabel: '',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: Color(
+                    0xFF4285F4,
+                  ), // Google brand intentionally hardcoded
+                ),
               ),
             ),
+            const SizedBox(height: 12),
+            _oauthButton(
+              provider: 'github',
+              name: 'GitHub',
+              icon: SvgPicture.string(
+                _githubMark,
+                width: 18,
+                excludeFromSemantics: true,
+                colorFilter: ColorFilter.mode(
+                  colorScheme.onSurface,
+                  BlendMode.srcIn,
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 24),
+
+            // Toggle login / signup
+            Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(
+                  _isLogin ? "Don't have an account? " : 'Already have one? ',
+                  style: TextStyle(color: colorScheme.onSurfaceVariant),
+                ),
+                TextButton(
+                  onPressed: () => setState(() {
+                    _isLogin = !_isLogin;
+                    _error = null;
+                  }),
+                  child: Text(
+                    _isLogin ? 'Sign Up' : 'Sign In',
+                    style: TextStyle(
+                      color: colorScheme.primary,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+
+            // Skip option when shown as modal
+            if (widget.isModal) ...[
+              const SizedBox(height: 12),
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: Text(
+                  'Continue as guest',
+                  style: TextStyle(color: colorScheme.onSurfaceVariant),
+                ),
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
 
@@ -302,6 +315,10 @@ class _AuthPageState extends State<AuthPage> {
 
     return Scaffold(
       backgroundColor: colorScheme.surface,
+      appBar: AppBar(
+        backgroundColor: colorScheme.surface,
+        leading: BackButton(color: colorScheme.primary),
+      ),
       body: SafeArea(child: content),
     );
   }

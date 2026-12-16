@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:geo_master/pages/profile_page.dart';
 import 'package:geo_master/services/score_service.dart';
 import '../services/auth_service.dart';
+import 'status_colors.dart';
 
 class ProfilePageState extends State<ProfilePage> {
   List<BestScore> _bestScores = [];
@@ -55,10 +56,7 @@ class ProfilePageState extends State<ProfilePage> {
             fontWeight: FontWeight.bold,
           ),
         ),
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: colorScheme.primary),
-          onPressed: () => Navigator.pop(context),
-        ),
+        leading: BackButton(color: colorScheme.primary),
         actions: [
           TextButton(
             onPressed: _logout,
@@ -110,7 +108,7 @@ class ProfilePageState extends State<ProfilePage> {
                               Text(
                                 AuthService.currentUser?.email ?? '',
                                 style: TextStyle(
-                                  color: colorScheme.onPrimary.withOpacity(0.7),
+                                  color: colorScheme.onPrimary,
                                   fontSize: 13,
                                 ),
                               ),
@@ -124,12 +122,15 @@ class ProfilePageState extends State<ProfilePage> {
                   const SizedBox(height: 28),
 
                   // Best scores
-                  Text(
-                    'Best Scores',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: colorScheme.onSurface,
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      'Best Scores',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: colorScheme.onSurface,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -137,9 +138,7 @@ class ProfilePageState extends State<ProfilePage> {
                   if (_bestScores.isEmpty)
                     Text(
                       'No scores yet, complete a quiz first !',
-                      style: TextStyle(
-                        color: colorScheme.onSurface.withOpacity(0.5),
-                      ),
+                      style: TextStyle(color: colorScheme.onSurfaceVariant),
                     )
                   else
                     ..._bestScores.map((s) => _BestScoreCard(score: s)),
@@ -147,12 +146,15 @@ class ProfilePageState extends State<ProfilePage> {
                   const SizedBox(height: 28),
 
                   // History
-                  Text(
-                    'Recent Attempts',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: colorScheme.onSurface,
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      'Recent Attempts',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: colorScheme.onSurface,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -160,9 +162,7 @@ class ProfilePageState extends State<ProfilePage> {
                   if (_history.isEmpty)
                     Text(
                       'No attempts yet.',
-                      style: TextStyle(
-                        color: colorScheme.onSurface.withOpacity(0.5),
-                      ),
+                      style: TextStyle(color: colorScheme.onSurfaceVariant),
                     )
                   else
                     ..._history.map(
@@ -185,6 +185,7 @@ class _BestScoreCard extends StatelessWidget {
     'flags': '🏳️  Flags of the World',
     'states': '🗺️  US States',
     'capitals': '🏛️  World Capitals',
+    'countries': '🌍  Countries game',
   };
 
   const _BestScoreCard({required this.score});
@@ -230,11 +231,7 @@ class _BestScoreCard extends StatelessWidget {
                     minHeight: 6,
                     backgroundColor: colorScheme.surfaceContainerHighest,
                     valueColor: AlwaysStoppedAnimation(
-                      pct >= 0.8
-                          ? const Color(0xFF22c55e)
-                          : pct >= 0.5
-                          ? const Color(0xFFf59e0b)
-                          : const Color(0xFFef4444),
+                      colorScheme.forScore(pct),
                     ),
                   ),
                 ),
@@ -286,14 +283,14 @@ class _HistoryTile extends StatelessWidget {
                   label,
                   style: TextStyle(
                     fontSize: 13,
-                    color: colorScheme.onSurface.withOpacity(0.7),
+                    color: colorScheme.onSurfaceVariant,
                   ),
                 ),
                 Text(
                   date,
                   style: TextStyle(
                     fontSize: 11,
-                    color: colorScheme.onSurface.withOpacity(0.4),
+                    color: colorScheme.onSurfaceVariant,
                   ),
                 ),
               ],
@@ -304,11 +301,7 @@ class _HistoryTile extends StatelessWidget {
             style: TextStyle(
               fontWeight: FontWeight.w600,
               fontSize: 14,
-              color: pct >= 80
-                  ? const Color(0xFF22c55e)
-                  : pct >= 50
-                  ? const Color(0xFFf59e0b)
-                  : const Color(0xFFef4444),
+              color: colorScheme.forScore(pct / 100),
             ),
           ),
         ],
