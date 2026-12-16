@@ -6,6 +6,7 @@ import 'package:geo_master/models/country.dart';
 import 'package:geo_master/pages/flags_quiz_page.dart';
 import 'package:geo_master/services/country_service.dart';
 import 'package:geo_master/widgets/answer_choices.dart';
+import 'package:geo_master/widgets/game_icon.dart';
 import 'package:geo_master/widgets/auth_gate.dart';
 
 class FlagsQuizPageState extends State<FlagsQuizPage> {
@@ -162,7 +163,7 @@ class FlagsQuizPageState extends State<FlagsQuizPage> {
     child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Text('⚠️', style: TextStyle(fontSize: 48)),
+        const GameIcon('warning', height: 56),
         const SizedBox(height: 12),
         Text(
           _error!,
@@ -229,9 +230,8 @@ class FlagsQuizPageState extends State<FlagsQuizPage> {
                     ),
                   );
                 },
-                errorBuilder: (_, _, _) => const Center(
-                  child: Text('🏳️', style: TextStyle(fontSize: 64)),
-                ),
+                errorBuilder: (_, _, _) =>
+                    const Center(child: GameIcon('flags', height: 72)),
               ),
             ),
           ),

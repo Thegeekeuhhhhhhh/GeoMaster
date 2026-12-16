@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:geo_master/enums/app_language.dart';
 import 'package:geo_master/l10n/app_strings.dart';
+import './game_icon.dart';
 import './language_sheet.dart';
 
 class LanguagePicker extends StatelessWidget {
@@ -44,10 +45,8 @@ class LanguagePicker extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            ExcludeSemantics(
-              child: Text(current.flag, style: const TextStyle(fontSize: 20)),
-            ),
-            const SizedBox(width: 6),
+            GameIcon(current.flagIcon, height: 18),
+            const SizedBox(width: 8),
             Flexible(
               child: Text(
                 current.label,

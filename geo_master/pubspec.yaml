@@ -31,3 +31,4 @@ flutter:
   assets:
     - assets/us_map.svg
     - assets/world_map.svg
+    - assets/icons/

@@ -2,19 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:geo_master/pages/profile_page.dart';
 import 'package:geo_master/services/score_service.dart';
 import '../services/auth_service.dart';
+import 'game_icon.dart';
 import 'status_colors.dart';
+
+const _quizLabels = {
+  'flags': 'Flags of the World',
+  'capitals': 'World Capitals',
+  'states': 'US States',
+  'countries': 'Countries game',
+};
 
 class ProfilePageState extends State<ProfilePage> {
   List<BestScore> _bestScores = [];
   List<ScoreEntry> _history = [];
   bool _loading = true;
-
-  static const Map<String, String> _quizLabels = {
-    'flags': '🏳️  Flags of the World',
-    'capitals': '🏛️  World Capitals',
-    'states': '🗺️  US States',
-    'countries': '🌍  Countries game',
-  };
 
   @override
   void initState() {
@@ -165,12 +166,7 @@ class ProfilePageState extends State<ProfilePage> {
                       style: TextStyle(color: colorScheme.onSurfaceVariant),
                     )
                   else
-                    ..._history.map(
-                      (e) => _HistoryTile(
-                        entry: e,
-                        label: _quizLabels[e.quizType] ?? e.quizType,
-                      ),
-                    ),
+                    ..._history.map((e) => _HistoryTile(entry: e)),
                 ],
               ),
             ),
@@ -180,13 +176,6 @@ class ProfilePageState extends State<ProfilePage> {
 
 class _BestScoreCard extends StatelessWidget {
   final BestScore score;
-
-  static const Map<String, String> _labels = {
-    'flags': '🏳️  Flags of the World',
-    'states': '🗺️  US States',
-    'capitals': '🏛️  World Capitals',
-    'countries': '🌍  Countries game',
-  };
 
   const _BestScoreCard({required this.score});
 
@@ -211,12 +200,14 @@ class _BestScoreCard extends StatelessWidget {
       ),
       child: Row(
         children: [
+          GameIcon(score.quizType, height: 40),
+          const SizedBox(width: 16),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  _labels[score.quizType] ?? score.quizType,
+                  _quizLabels[score.quizType] ?? score.quizType,
                   style: TextStyle(
                     fontWeight: FontWeight.w600,
                     fontSize: 15,
@@ -255,9 +246,8 @@ class _BestScoreCard extends StatelessWidget {
 
 class _HistoryTile extends StatelessWidget {
   final ScoreEntry entry;
-  final String label;
 
-  const _HistoryTile({required this.entry, required this.label});
+  const _HistoryTile({required this.entry});
 
   @override
   Widget build(BuildContext context) {
@@ -275,12 +265,14 @@ class _HistoryTile extends StatelessWidget {
       ),
       child: Row(
         children: [
+          GameIcon(entry.quizType, height: 28),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  label,
+                  _quizLabels[entry.quizType] ?? entry.quizType,
                   style: TextStyle(
                     fontSize: 13,
                     color: colorScheme.onSurfaceVariant,

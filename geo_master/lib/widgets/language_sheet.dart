@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:geo_master/enums/app_language.dart';
+import 'game_icon.dart';
 
 class LanguageSheet extends StatelessWidget {
   final AppLanguage current;
@@ -21,9 +22,7 @@ class LanguageSheet extends StatelessWidget {
           final selected = lang == current;
           return ListTile(
             selected: selected,
-            leading: ExcludeSemantics(
-              child: Text(lang.flag, style: const TextStyle(fontSize: 24)),
-            ),
+            leading: GameIcon(lang.flagIcon, height: 24),
             title: Text(
               lang.label,
               style: TextStyle(

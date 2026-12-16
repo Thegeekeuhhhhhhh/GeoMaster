@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'game_icon.dart';
 
 class TopicCard extends StatelessWidget {
   final String icon;
@@ -50,9 +51,7 @@ class TopicCard extends StatelessWidget {
               padding: const EdgeInsets.all(18),
               child: Row(
                 children: [
-                  ExcludeSemantics(
-                    child: Text(icon, style: const TextStyle(fontSize: 32)),
-                  ),
+                  GameIcon(icon, height: 44),
                   const SizedBox(width: 16),
                   Expanded(
                     child: Column(

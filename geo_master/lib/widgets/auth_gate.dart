@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../pages/auth_page.dart';
 import '../services/auth_service.dart';
 import '../services/score_service.dart';
+import 'game_icon.dart';
 import 'status_colors.dart';
 
 Future<bool> saveScoreWithAuthGate({
@@ -24,12 +25,16 @@ Future<bool> saveScoreWithAuthGate({
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       backgroundColor: cs.surface,
       title: Text(
-        score == total ? 'Perfect score! 🎉' : 'Quiz Over!',
+        score == total ? 'Perfect score!' : 'Quiz Over!',
         style: TextStyle(fontWeight: FontWeight.bold, color: cs.onSurface),
       ),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          if (score == total) ...[
+            const GameIcon('trophy', height: 72),
+            const SizedBox(height: 16),
+          ],
           Text(
             'You got $score out of $total.',
             style: TextStyle(fontSize: 16, color: cs.onSurface),
