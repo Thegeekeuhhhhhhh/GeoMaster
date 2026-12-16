@@ -113,7 +113,7 @@ class AuthService {
     );
   }
 
-  /// Redirects the browser to [provider] (`google` or `github`). When it sends
+  /// Redirects the browser to [provider] (`google`, `github` or `discord`). When it sends
   /// the user back to the app, [initialize] picks up the new session.
   static Future<void> signInWithProvider(String provider) async {
     if (!kIsWeb) {

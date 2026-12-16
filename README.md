@@ -58,7 +58,7 @@ Only the `web` platform folder is in git. For another platform:
 2. Delete the `test/widget_test.dart` template it adds, which fails with this app.
 3. Run the build command with `apk`, `appbundle`, `ios`, `macos`, `windows` or `linux` instead of `web`, and the same `--dart-define` values.
 
-Google and GitHub sign-in only work on the web for now.
+Google, GitHub and Discord sign-in only work on the web for now.
 
 ## Database
 
@@ -84,12 +84,13 @@ The exports are snapshots: update them when the database changes. The app caches
 
 ### Sign-in providers
 
-Players can sign in with email, Google or GitHub. GitHub needs its own OAuth app:
+Players can sign in with email, Google, GitHub or Discord. GitHub and Discord each need their own OAuth app:
 
-1. In GitHub, go to Settings > Developer settings > OAuth Apps > New OAuth App.
-2. Set the homepage to your site, and the authorization callback URL to `<NEON_AUTH_URL>/callback/github`.
-3. In the Neon Console, go to Settings > Auth > OAuth providers, add GitHub, and paste the client ID and secret. Never put the secret in this repository.
-4. On the same page, add your site (for example `https://example.com`) to the trusted domains. Without it, Neon Auth rejects sign-ins from that site.
+1. Create the app:
+   - **GitHub:** go to Settings > Developer settings > OAuth Apps > New OAuth App. Set the homepage to your site, and the authorization callback URL to `<NEON_AUTH_URL>/callback/github`.
+   - **Discord:** create an application in the [Developer Portal](https://discord.com/developers/applications). Under OAuth2, add the redirect `<NEON_AUTH_URL>/callback/discord`.
+2. In the Neon Console, go to Settings > Auth > OAuth providers, add the provider, and paste the client ID and secret. Never put the secret in this repository.
+3. On the same page, add your site (for example `https://example.com`) to the trusted domains. Without it, Neon Auth rejects sign-ins from that site.
 
 Google works out of the box with Neon's shared keys, which are for development only. Add your own Google client before going live.
 
