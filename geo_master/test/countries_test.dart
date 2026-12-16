@@ -50,7 +50,11 @@ void main() {
     Future<void> type(String text, int expectedScore) async {
       await tester.enterText(find.byType(TextField), text);
       await tester.pump();
-      expect(find.text('Score: $expectedScore'), findsOneWidget, reason: text);
+      expect(
+        find.text('Score: $expectedScore / 192'),
+        findsOneWidget,
+        reason: text,
+      );
     }
 
     await type('', 0);
@@ -60,7 +64,7 @@ void main() {
     await type('uk', 3); // could still become "ukraine"
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pump();
-    expect(find.text('Score: 4'), findsOneWidget);
+    expect(find.text('Score: 4 / 192'), findsOneWidget);
     await type('Ukraine', 5);
   });
 }

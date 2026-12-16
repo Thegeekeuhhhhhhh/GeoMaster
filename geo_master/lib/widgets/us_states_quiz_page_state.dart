@@ -8,16 +8,12 @@ import 'package:geo_master/pages/us_states_quiz_page.dart';
 import 'package:geo_master/services/us_states_service.dart';
 import 'package:geo_master/widgets/auth_gate.dart';
 
-class USStatesQuizPageState extends State<USStatesQuizPage>
-    with SingleTickerProviderStateMixin {
+class USStatesQuizPageState extends State<USStatesQuizPage> {
   late List<USState> _shuffled;
   int _score = 0;
   List<USState> _usStates = [];
 
   final Set<String> _correctCodes = {};
-
-  late AnimationController _pulseController;
-  late Animation<double> _pulseAnim;
 
   String? _svgRaw;
 
@@ -34,22 +30,12 @@ class USStatesQuizPageState extends State<USStatesQuizPage>
     super.initState();
     _usStates = USStatesService.memory ?? [];
 
-    _pulseController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 900),
-    )..repeat(reverse: true);
-
-    _pulseAnim = Tween<double>(begin: 0.55, end: 1.0).animate(
-      CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
-    );
-
     _shuffled = List.from(_usStates)..shuffle(_random);
     _loadSvg();
   }
 
   @override
   void dispose() {
-    _pulseController.dispose();
     _textController.dispose();
     _focusNode.dispose();
     super.dispose();
@@ -154,7 +140,7 @@ class USStatesQuizPageState extends State<USStatesQuizPage>
     }
   }
 
-  String _buildPulsingSvg() {
+  String _buildMapSvg() {
     if (_svgRaw == null) return '';
     var svg = _svgRaw!;
 
@@ -191,10 +177,23 @@ class USStatesQuizPageState extends State<USStatesQuizPage>
     return svg;
   }
 
-  Widget _legendDot(Color color) => Container(
-    width: 10,
-    height: 10,
-    decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+  Widget _legend(Color color, String label) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Container(
+        width: 10,
+        height: 10,
+        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+      ),
+      const SizedBox(width: 4),
+      Text(
+        label,
+        style: TextStyle(
+          fontSize: 11,
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
+        ),
+      ),
+    ],
   );
 
   @override
@@ -211,10 +210,7 @@ class USStatesQuizPageState extends State<USStatesQuizPage>
       appBar: AppBar(
         backgroundColor: colorScheme.surface,
         elevation: 0,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: colorScheme.primary),
-          onPressed: () => Navigator.pop(context),
-        ),
+        leading: BackButton(color: colorScheme.primary),
         title: Text(
           'US States',
           style: TextStyle(
@@ -223,18 +219,6 @@ class USStatesQuizPageState extends State<USStatesQuizPage>
           ),
         ),
         actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 16),
-            child: Center(
-              child: Text(
-                '$_score / ${_usStates.length}',
-                style: TextStyle(
-                  color: colorScheme.onSurface.withOpacity(0.6),
-                  fontSize: 14,
-                ),
-              ),
-            ),
-          ),
           Padding(
             padding: const EdgeInsets.only(right: 12),
             child: TextButton(
@@ -254,7 +238,7 @@ class USStatesQuizPageState extends State<USStatesQuizPage>
                       await showDialog(
                         context: context,
                         builder: (context) => AlertDialog(
-                          title: const Text('Countries you missed'),
+                          title: const Text('States you missed'),
                           content: SizedBox(
                             width: double.maxFinite,
                             child: missedStates.isEmpty
@@ -322,37 +306,20 @@ class USStatesQuizPageState extends State<USStatesQuizPage>
                   ),
                 ),
                 const SizedBox(height: 6),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  spacing: 12,
                   children: [
-                    Row(
-                      children: [
-                        _legendDot(colorScheme.tertiary),
-                        const SizedBox(width: 4),
-                        Text(
-                          'Next target',
-                          style: TextStyle(
-                            fontSize: 11,
-                            color: colorScheme.onSurface.withOpacity(0.6),
-                          ),
+                    _legend(colorScheme.tertiary, 'Next target'),
+                    _legend(Colors.green.shade500, 'Guessed'),
+                    Semantics(
+                      liveRegion: true,
+                      child: Text(
+                        'Score: $_score / ${_usStates.length}',
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: colorScheme.onSurfaceVariant,
                         ),
-                        const SizedBox(width: 12),
-                        _legendDot(Colors.green.shade500),
-                        const SizedBox(width: 4),
-                        Text(
-                          'Guessed',
-                          style: TextStyle(
-                            fontSize: 11,
-                            color: colorScheme.onSurface.withOpacity(0.6),
-                          ),
-                        ),
-                      ],
-                    ),
-                    Text(
-                      'Score: $_score',
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: colorScheme.onSurface.withOpacity(0.6),
                       ),
                     ),
                   ],
@@ -371,15 +338,13 @@ class USStatesQuizPageState extends State<USStatesQuizPage>
                       color: colorScheme.primary,
                     ),
                   )
-                : AnimatedBuilder(
-                    animation: _pulseAnim,
-                    builder: (_, _) {
-                      final svg = _buildPulsingSvg();
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        child: SvgPicture.string(svg, fit: BoxFit.contain),
-                      );
-                    },
+                : Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: SvgPicture.string(
+                      _buildMapSvg(),
+                      fit: BoxFit.contain,
+                      semanticsLabel: 'Map of the US states',
+                    ),
                   ),
           ),
 
@@ -418,6 +383,7 @@ class USStatesQuizPageState extends State<USStatesQuizPage>
                   enabled: !_quizFinished,
                   textCapitalization: TextCapitalization.words,
                   decoration: InputDecoration(
+                    labelText: 'State name',
                     hintText: 'e.g. California',
                     filled: true,
                     fillColor: colorScheme.surfaceContainerLow,
@@ -442,7 +408,7 @@ class USStatesQuizPageState extends State<USStatesQuizPage>
                     ),
                     suffixIcon: Icon(
                       Icons.edit,
-                      color: colorScheme.onSurface.withOpacity(0.4),
+                      color: colorScheme.onSurfaceVariant,
                     ),
                   ),
                   onChanged: _onTextChanged,
