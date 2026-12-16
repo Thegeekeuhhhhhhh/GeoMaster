@@ -76,6 +76,10 @@ class AppStrings {
         return _de;
       case AppLanguage.portuguese:
         return _pt;
+      case AppLanguage.russian:
+        return _ru;
+      case AppLanguage.japanese:
+        return _ja;
       case AppLanguage.english:
         return _en;
     }
@@ -239,5 +243,69 @@ class AppStrings {
     outOf: 'de',
     backHome: 'Voltar ao início',
     playAgain: 'Jogar novamente',
+  );
+
+  static const _ru = AppStrings(
+    soon: 'Скоро',
+    tagline: 'Исследуй мир, викторина за викториной.',
+    welcomeTitle: 'Добро пожаловать, путешественник!',
+    welcomeSubtitle: 'Выбери тему ниже, чтобы начать путешествие.',
+
+    topicsHeader: 'Темы',
+    flagsTitle: 'Флаги мира',
+    flagsDesc: 'Сможешь узнать страну по флагу?',
+    capitalsTitle: 'Столицы мира',
+    capitalsDesc: 'Проверь, как хорошо ты знаешь столицы.',
+    continentsTitle: 'Континенты и океаны',
+    continentsDesc: 'Изучи основные части суши и моря.',
+    usTitle: 'Штаты США',
+    usDescription: 'Найди все штаты США',
+    mapGuessTitle: 'Страны',
+    mapGuessDescription: 'Найди все страны на карте',
+
+    quizTitle: 'Флаги мира',
+    quizQuestion: 'Какой стране принадлежит этот флаг?',
+    score: 'Счёт',
+    next: 'Следующий флаг →',
+    seeResults: 'Результаты 🎉',
+    loading: 'Загрузка стран…',
+    retry: 'Повторить',
+    doneTitle: 'Викторина завершена! 🎉',
+    scored: 'Твой результат:',
+    outOf: 'из',
+    backHome: 'На главную',
+    playAgain: 'Играть снова',
+  );
+
+  static const _ja = AppStrings(
+    soon: '近日公開',
+    tagline: 'クイズで世界を探検しよう。',
+    welcomeTitle: 'ようこそ、探検家さん！',
+    welcomeSubtitle: '下のトピックを選んで旅を始めましょう。',
+
+    topicsHeader: 'トピック',
+    flagsTitle: '世界の国旗',
+    flagsDesc: '国旗からどの国か当てられますか？',
+    capitalsTitle: '世界の首都',
+    capitalsDesc: '首都の知識を試しましょう。',
+    continentsTitle: '大陸と海洋',
+    continentsDesc: '主な大陸と海を学びましょう。',
+    usTitle: 'アメリカの州',
+    usDescription: 'アメリカのすべての州を見つけよう',
+    mapGuessTitle: '世界の国々',
+    mapGuessDescription: '地図上のすべての国を見つけよう',
+
+    quizTitle: '世界の国旗',
+    quizQuestion: 'この国旗はどの国のものですか？',
+    score: 'スコア',
+    next: '次の国旗 →',
+    seeResults: '結果を見る 🎉',
+    loading: '国データを読み込み中…',
+    retry: '再試行',
+    doneTitle: 'クイズ終了！ 🎉',
+    scored: 'スコア：',
+    outOf: '/',
+    backHome: 'ホームに戻る',
+    playAgain: 'もう一度プレイ',
   );
 }

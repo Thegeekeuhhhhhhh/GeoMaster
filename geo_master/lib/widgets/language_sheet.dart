@@ -13,7 +13,7 @@ class LanguageSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
+    return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 20),
       child: Column(
         mainAxisSize: MainAxisSize.min,

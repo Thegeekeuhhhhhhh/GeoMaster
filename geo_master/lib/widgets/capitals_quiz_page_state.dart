@@ -313,7 +313,7 @@ class CapitalsQuizPageState extends State<CapitalsQuizPage> {
                           ),
                         ),
                         child: Text(
-                          country.capital.join(", "),
+                          country.capitalIn(widget.language).join(", "),
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w600,

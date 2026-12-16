@@ -33,10 +33,15 @@ class CountriesMapPageState extends State<CountriesMapPage>
 
   final Map<String, Country> _byTrimmedName = {};
   final Map<String, Country> _byShortName = {};
+  final Map<String, Country> _byAlias = {};
 
   void _buildLookups() {
     for (final c in _countries) {
       _byTrimmedName[c.trimmedName] = c;
+      _byTrimmedName[Country.normalize(c.nameIn(widget.language))] = c;
+      for (final alias in c.aliases) {
+        _byAlias[Country.normalize(alias)] = c;
+      }
       if (c.shortName.isNotEmpty) {
         _byShortName[c.shortName] = c;
       }
@@ -262,13 +267,29 @@ class CountriesMapPageState extends State<CountriesMapPage>
     _cachedSvg = svg;
   }
 
-  Future<void> _onTextChanged(String value) async {
+  /// "uk" also starts "ukraine": such an alias only counts once submitted.
+  bool _startsAnotherCountry(String input, Country match) =>
+      _byTrimmedName.entries.any(
+        (e) =>
+            e.key.startsWith(input) &&
+            e.value.cca2 != match.cca2 &&
+            !_correctCodes.contains(e.value.cca2.toLowerCase()),
+      );
+
+  Future<void> _onTextChanged(String value, {bool submitted = false}) async {
     if (_quizFinished) return;
 
     final normalized = Country.normalize(value);
 
-    final Country? match =
-        _byTrimmedName[normalized] ?? _byShortName[normalized];
+    Country? match = _byTrimmedName[normalized] ?? _byShortName[normalized];
+    if (match == null) {
+      match = _byAlias[normalized];
+      if (match != null &&
+          !submitted &&
+          _startsAnotherCountry(normalized, match)) {
+        return;
+      }
+    }
 
     if (match == null || _correctCodes.contains(match.cca2.toLowerCase()))
       return;
@@ -353,7 +374,9 @@ class CountriesMapPageState extends State<CountriesMapPage>
                               )
                               .toList()
                             ..sort(
-                              (a, b) => a.countryName.compareTo(b.countryName),
+                              (a, b) => a
+                                  .nameIn(widget.language)
+                                  .compareTo(b.nameIn(widget.language)),
                             );
 
                       await showDialog(
@@ -370,7 +393,9 @@ class CountriesMapPageState extends State<CountriesMapPage>
                                     itemBuilder: (context, index) => ListTile(
                                       dense: true,
                                       title: Text(
-                                        missedCountries[index].countryName,
+                                        missedCountries[index].nameIn(
+                                          widget.language,
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -585,6 +610,10 @@ class CountriesMapPageState extends State<CountriesMapPage>
                     ),
                   ),
                   onChanged: _onTextChanged,
+                  onSubmitted: (value) {
+                    _onTextChanged(value, submitted: true);
+                    _focusNode.requestFocus();
+                  },
                 ),
               ],
             ),
