@@ -1,6 +1,7 @@
 # Miscellaneous
 *.class
 *.lock
+!geo_master/pubspec.lock
 *.log
 *.pyc
 *.swp
