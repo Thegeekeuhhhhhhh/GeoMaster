@@ -196,14 +196,20 @@ class AuthService {
 
   static Future<void> _restoreSession() async {
     final verifier = kIsWeb ? Uri.base.queryParameters[_verifierParam] : null;
-    final res = await _http.get(
+    var res = await _http.get(
       _uri('/get-session').replace(
         queryParameters: verifier == null ? null : {_verifierParam: verifier},
       ),
       headers: _headers,
     );
     // Single use, and it must not stay in the address bar or history.
-    if (verifier != null) clearUrlQuery();
+    if (verifier != null) {
+      clearUrlQuery();
+      // A bad or reused verifier must not end an existing session.
+      if (res.statusCode != 200) {
+        res = await _http.get(_uri('/get-session'), headers: _headers);
+      }
+    }
     if (res.statusCode != 200 || res.body.isEmpty || res.body == 'null') {
       await _setSignedOut();
       return;
@@ -259,7 +265,7 @@ class AuthService {
     }
     if (res.statusCode < 200 || res.statusCode >= 300) {
       final message = body is Map<String, dynamic>
-          ? body['message'] as String?
+          ? (body['message'] ?? body['error']) as String?
           : null;
       throw AuthException(
         message ?? 'Authentication failed (HTTP ${res.statusCode}).',
