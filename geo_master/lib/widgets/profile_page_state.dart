@@ -1,21 +1,28 @@
 import 'package:flutter/material.dart';
+import 'package:geo_master/l10n/app_strings.dart';
 import 'package:geo_master/pages/profile_page.dart';
 import 'package:geo_master/services/score_service.dart';
 import '../services/auth_service.dart';
 import 'game_icon.dart';
 import 'status_colors.dart';
 
-const _quizLabels = {
-  'flags': 'Flags of the World',
-  'capitals': 'World Capitals',
-  'states': 'US States',
-  'countries': 'Countries game',
-};
+String _quizLabel(String quizType) {
+  final l10n = AppStrings.current;
+  return switch (quizType) {
+    'flags' => l10n.flagsTitle,
+    'capitals' => l10n.capitalsTitle,
+    'states' => l10n.usTitle,
+    'countries' => l10n.mapGuessTitle,
+    _ => quizType,
+  };
+}
 
 class ProfilePageState extends State<ProfilePage> {
   List<BestScore> _bestScores = [];
   List<ScoreEntry> _history = [];
   bool _loading = true;
+
+  final l10n = AppStrings.current;
 
   @override
   void initState() {
@@ -51,7 +58,7 @@ class ProfilePageState extends State<ProfilePage> {
         backgroundColor: colorScheme.surface,
         elevation: 0,
         title: Text(
-          'My Profile',
+          l10n.myProfile,
           style: TextStyle(
             color: colorScheme.primary,
             fontWeight: FontWeight.bold,
@@ -59,9 +66,11 @@ class ProfilePageState extends State<ProfilePage> {
         ),
         leading: BackButton(color: colorScheme.primary),
         actions: [
-          TextButton(
+          // An icon: the translated text is too wide for a phone at 200%.
+          IconButton(
             onPressed: _logout,
-            child: Text('Sign out', style: TextStyle(color: colorScheme.error)),
+            tooltip: l10n.signOut,
+            icon: Icon(Icons.logout, color: colorScheme.error),
           ),
         ],
       ),
@@ -98,7 +107,7 @@ class ProfilePageState extends State<ProfilePage> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Explorer',
+                                l10n.explorer,
                                 style: TextStyle(
                                   color: colorScheme.onPrimary,
                                   fontSize: 18,
@@ -126,7 +135,7 @@ class ProfilePageState extends State<ProfilePage> {
                   Semantics(
                     header: true,
                     child: Text(
-                      'Best Scores',
+                      l10n.bestScores,
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -138,7 +147,7 @@ class ProfilePageState extends State<ProfilePage> {
 
                   if (_bestScores.isEmpty)
                     Text(
-                      'No scores yet, complete a quiz first !',
+                      l10n.noScores,
                       style: TextStyle(color: colorScheme.onSurfaceVariant),
                     )
                   else
@@ -150,7 +159,7 @@ class ProfilePageState extends State<ProfilePage> {
                   Semantics(
                     header: true,
                     child: Text(
-                      'Recent Attempts',
+                      l10n.recentAttempts,
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -162,7 +171,7 @@ class ProfilePageState extends State<ProfilePage> {
 
                   if (_history.isEmpty)
                     Text(
-                      'No attempts yet.',
+                      l10n.noAttempts,
                       style: TextStyle(color: colorScheme.onSurfaceVariant),
                     )
                   else
@@ -207,7 +216,7 @@ class _BestScoreCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  _quizLabels[score.quizType] ?? score.quizType,
+                  _quizLabel(score.quizType),
                   style: TextStyle(
                     fontWeight: FontWeight.w600,
                     fontSize: 15,
@@ -253,8 +262,9 @@ class _HistoryTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final pct = (entry.score / entry.total * 100).round();
-    final date =
-        '${entry.playedAt.day}/${entry.playedAt.month}/${entry.playedAt.year}';
+    final date = MaterialLocalizations.of(
+      context,
+    ).formatShortDate(entry.playedAt);
 
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
@@ -272,7 +282,7 @@ class _HistoryTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  _quizLabels[entry.quizType] ?? entry.quizType,
+                  _quizLabel(entry.quizType),
                   style: TextStyle(
                     fontSize: 13,
                     color: colorScheme.onSurfaceVariant,

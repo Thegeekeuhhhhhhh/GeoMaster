@@ -16,6 +16,7 @@ import 'package:geo_master/pages/home_page.dart';
 import 'package:geo_master/pages/profile_page.dart';
 import 'package:geo_master/pages/us_states_quiz_page.dart';
 import 'package:geo_master/services/country_service.dart';
+import 'package:geo_master/services/settings_service.dart';
 import 'package:geo_master/services/us_states_service.dart';
 import 'package:geo_master/widgets/answer_choices.dart';
 
@@ -37,6 +38,7 @@ void main() {
   });
 
   const lang = AppLanguage.french;
+  setUpAll(() => SettingsService.language = lang);
   final pages = <String, Widget>{
     'home': HomePage(
       currentLanguage: lang,

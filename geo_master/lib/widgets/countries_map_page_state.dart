@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:geo_master/l10n/app_strings.dart';
 import 'package:geo_master/models/country.dart';
 import 'package:geo_master/pages/countries_map_page.dart';
 import 'package:geo_master/services/country_service.dart';
@@ -29,6 +30,8 @@ class CountriesMapPageState extends State<CountriesMapPage>
   final FocusNode _focusNode = FocusNode();
 
   bool _quizFinished = false;
+
+  late final l10n = AppStrings.of(widget.language);
 
   final Map<String, Country> _byTrimmedName = {};
   final Map<String, Country> _byShortName = {};
@@ -359,7 +362,7 @@ class CountriesMapPageState extends State<CountriesMapPage>
         elevation: 0,
         leading: BackButton(color: colorScheme.primary),
         title: Text(
-          'Countries of the world',
+          l10n.mapGuessTitle,
           style: TextStyle(
             color: colorScheme.primary,
             fontWeight: FontWeight.bold,
@@ -389,11 +392,11 @@ class CountriesMapPageState extends State<CountriesMapPage>
                       await showDialog(
                         context: context,
                         builder: (context) => AlertDialog(
-                          title: const Text('Countries you missed'),
+                          title: Text(l10n.countriesMissed),
                           content: SizedBox(
                             width: double.maxFinite,
                             child: missedCountries.isEmpty
-                                ? const Text('You guessed them all!')
+                                ? Text(l10n.guessedAll)
                                 : ListView.builder(
                                     shrinkWrap: true,
                                     itemCount: missedCountries.length,
@@ -410,7 +413,7 @@ class CountriesMapPageState extends State<CountriesMapPage>
                           actions: [
                             TextButton(
                               onPressed: () => Navigator.pop(context),
-                              child: const Text('Close'),
+                              child: Text(l10n.close),
                             ),
                           ],
                         ),
@@ -427,7 +430,7 @@ class CountriesMapPageState extends State<CountriesMapPage>
                       setState(() => _quizFinished = true);
                     },
               child: Text(
-                'Give Up',
+                l10n.giveUp,
                 style: TextStyle(
                   color: colorScheme.error,
                   fontWeight: FontWeight.bold,
@@ -457,12 +460,11 @@ class CountriesMapPageState extends State<CountriesMapPage>
                   alignment: WrapAlignment.spaceBetween,
                   spacing: 12,
                   children: [
-                    _legend(colorScheme.tertiary, 'Next target'),
-                    _legend(Colors.green.shade500, 'Guessed'),
+                    _legend(Colors.green.shade500, l10n.guessed),
                     Semantics(
                       liveRegion: true,
                       child: Text(
-                        'Score: $_score / ${_countries.length}',
+                        '${l10n.score}: $_score / ${_countries.length}',
                         style: TextStyle(
                           fontSize: 13,
                           color: colorScheme.onSurfaceVariant,
@@ -509,7 +511,7 @@ class CountriesMapPageState extends State<CountriesMapPage>
                               height: renderedH,
                               child: SvgPicture.string(
                                 _cachedSvg!,
-                                semanticsLabel: 'World map',
+                                semanticsLabel: l10n.worldMap,
                                 fit: BoxFit.fill,
                                 alignment: Alignment.topLeft,
                               ),
@@ -555,7 +557,7 @@ class CountriesMapPageState extends State<CountriesMapPage>
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
-                        'Type the name of any country',
+                        l10n.countryHint,
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: colorScheme.onPrimary,
@@ -572,8 +574,8 @@ class CountriesMapPageState extends State<CountriesMapPage>
                   enabled: !_quizFinished,
                   textCapitalization: TextCapitalization.words,
                   decoration: InputDecoration(
-                    labelText: 'Country name',
-                    hintText: 'e.g. France',
+                    labelText: l10n.countryName,
+                    hintText: l10n.countryExample,
                     filled: true,
                     fillColor: colorScheme.surfaceContainerLow,
                     contentPadding: const EdgeInsets.symmetric(

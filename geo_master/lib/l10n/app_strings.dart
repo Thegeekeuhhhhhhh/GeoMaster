@@ -1,4 +1,5 @@
 import '../enums/app_language.dart';
+import '../services/settings_service.dart';
 
 class AppStrings {
   // Common
@@ -42,6 +43,63 @@ class AppStrings {
   final String correct;
   final String incorrect;
 
+  // End of a quiz
+  final String perfectScore;
+  final String continueButton;
+  final String saveScoreTitle;
+  final String skipForNow;
+
+  // Map quizzes
+  final String giveUp;
+  final String close;
+  final String guessed;
+  final String guessedAll;
+  final String worldMap;
+  final String countriesMissed;
+  final String countryHint;
+  final String countryName;
+  final String countryExample;
+  final String usMap;
+  final String statesMissed;
+  final String stateHint;
+  final String stateName;
+  final String stateExample;
+
+  // Sign-in
+  final String signIn;
+  final String signUp;
+  final String signInTitle;
+  final String signInSubtitle;
+  final String signUpTitle;
+  final String signUpSubtitle;
+  final String email;
+  final String password;
+  final String signingIn;
+  final String or;
+  final String continueWith;
+  final String noAccount;
+  final String hasAccount;
+  final String continueAsGuest;
+
+  // Errors
+  final String genericError;
+  final String signInFailed;
+  final String wrongCredentials;
+  final String accountExists;
+  final String passwordTooShort;
+  final String invalidEmail;
+  final String confirmEmail;
+  final String webOnly;
+
+  // Profile
+  final String myProfile;
+  final String signOut;
+  final String explorer;
+  final String bestScores;
+  final String noScores;
+  final String recentAttempts;
+  final String noAttempts;
+
   const AppStrings({
     required this.soon,
     required this.tagline,
@@ -79,7 +137,62 @@ class AppStrings {
     required this.profile,
     required this.correct,
     required this.incorrect,
+
+    required this.perfectScore,
+    required this.continueButton,
+    required this.saveScoreTitle,
+    required this.skipForNow,
+
+    required this.giveUp,
+    required this.close,
+    required this.guessed,
+    required this.guessedAll,
+    required this.worldMap,
+    required this.countriesMissed,
+    required this.countryHint,
+    required this.countryName,
+    required this.countryExample,
+    required this.usMap,
+    required this.statesMissed,
+    required this.stateHint,
+    required this.stateName,
+    required this.stateExample,
+
+    required this.signIn,
+    required this.signUp,
+    required this.signInTitle,
+    required this.signInSubtitle,
+    required this.signUpTitle,
+    required this.signUpSubtitle,
+    required this.email,
+    required this.password,
+    required this.signingIn,
+    required this.or,
+    required this.continueWith,
+    required this.noAccount,
+    required this.hasAccount,
+    required this.continueAsGuest,
+
+    required this.genericError,
+    required this.signInFailed,
+    required this.wrongCredentials,
+    required this.accountExists,
+    required this.passwordTooShort,
+    required this.invalidEmail,
+    required this.confirmEmail,
+    required this.webOnly,
+
+    required this.myProfile,
+    required this.signOut,
+    required this.explorer,
+    required this.bestScores,
+    required this.noScores,
+    required this.recentAttempts,
+    required this.noAttempts,
   });
+
+  /// For the code that is not given a language.
+  static AppStrings get current => AppStrings.of(SettingsService.language);
 
   factory AppStrings.of(AppLanguage lang) {
     switch (lang) {
@@ -114,9 +227,9 @@ class AppStrings {
     continentsTitle: 'Continents & Oceans',
     continentsDesc: 'Learn the major landmasses and seas.',
     usTitle: 'US States',
-    usDescription: 'Find every states of the USA',
+    usDescription: 'Find every state of the USA',
     mapGuessTitle: 'Countries',
-    mapGuessDescription: 'Find every countries on the map',
+    mapGuessDescription: 'Find every country on the map',
 
     quizTitle: 'Flags of the World',
     quizQuestion: 'Which country does this flag belong to?',
@@ -137,6 +250,60 @@ class AppStrings {
     profile: 'Profile',
     correct: 'Correct!',
     incorrect: 'Wrong. The answer was:',
+
+    perfectScore: 'Perfect score!',
+    continueButton: 'Continue',
+    saveScoreTitle: 'Save your score?',
+    skipForNow: 'Skip for now',
+
+    giveUp: 'Give Up',
+    close: 'Close',
+    guessed: 'Guessed',
+    guessedAll: 'You guessed them all!',
+    worldMap: 'World map',
+    countriesMissed: 'Countries you missed',
+    countryHint: 'Type the name of any country',
+    countryName: 'Country name',
+    countryExample: 'e.g. France',
+    usMap: 'Map of the US states',
+    statesMissed: 'States you missed',
+    stateHint: 'Type the name of any US state',
+    stateName: 'State name',
+    stateExample: 'e.g. California',
+
+    signIn: 'Sign In',
+    signUp: 'Sign Up',
+    signInTitle: 'Welcome back',
+    signInSubtitle: 'Sign in to save your scores.',
+    signUpTitle: 'Create account',
+    signUpSubtitle: 'Sign up to track your progress.',
+    email: 'Email',
+    password: 'Password',
+    signingIn: 'Signing in',
+    or: 'or',
+    continueWith: 'Continue with {name}',
+    noAccount: 'Don\'t have an account?',
+    hasAccount: 'Already have one?',
+    continueAsGuest: 'Continue as guest',
+
+    genericError: 'Something went wrong. Check your connection and try again.',
+    signInFailed: 'Sign-in failed. Please try again.',
+    wrongCredentials: 'Wrong email or password.',
+    accountExists:
+        'An account with this email already exists. Sign in instead.',
+    passwordTooShort: 'This password is too short. Choose a longer one.',
+    invalidEmail: 'This email address is not valid.',
+    confirmEmail: 'Check your email to confirm your account, then sign in.',
+    webOnly:
+        'This sign-in method is only available in the web version for now.',
+
+    myProfile: 'My Profile',
+    signOut: 'Sign out',
+    explorer: 'Explorer',
+    bestScores: 'Best Scores',
+    noScores: 'No scores yet. Complete a quiz first!',
+    recentAttempts: 'Recent Attempts',
+    noAttempts: 'No attempts yet.',
   );
 
   static const _fr = AppStrings(
@@ -152,10 +319,10 @@ class AppStrings {
     capitalsDesc: 'Teste tes connaissances sur les capitales.',
     continentsTitle: 'Continents & Océans',
     continentsDesc: 'Apprends les grandes terres et les mers.',
-    usTitle: 'Etats des Etats-Unis',
-    usDescription: 'Apprendre le nom des états des Etats-Unis',
+    usTitle: 'États des États-Unis',
+    usDescription: 'Trouve tous les États des États-Unis',
     mapGuessTitle: 'Pays du monde',
-    mapGuessDescription: 'Apprendre à restituer tous les pays du monde',
+    mapGuessDescription: 'Trouve tous les pays sur la carte',
 
     quizTitle: 'Drapeaux du Monde',
     quizQuestion: 'À quel pays appartient ce drapeau ?',
@@ -176,6 +343,62 @@ class AppStrings {
     profile: 'Profil',
     correct: 'Bonne réponse !',
     incorrect: 'Mauvaise réponse. Il fallait choisir :',
+
+    perfectScore: 'Score parfait !',
+    continueButton: 'Continuer',
+    saveScoreTitle: 'Enregistrer ton score ?',
+    skipForNow: 'Plus tard',
+
+    giveUp: 'Abandonner',
+    close: 'Fermer',
+    guessed: 'Trouvés',
+    guessedAll: 'Tu les as tous trouvés !',
+    worldMap: 'Carte du monde',
+    countriesMissed: 'Pays manqués',
+    countryHint: 'Écris le nom de n\'importe quel pays',
+    countryName: 'Nom du pays',
+    countryExample: 'par ex. France',
+    usMap: 'Carte des États des États-Unis',
+    statesMissed: 'États manqués',
+    stateHint: 'Écris en anglais le nom de n\'importe quel État américain',
+    stateName: 'Nom de l\'État',
+    stateExample: 'par ex. California',
+
+    signIn: 'Se connecter',
+    signUp: 'S\'inscrire',
+    signInTitle: 'Bon retour !',
+    signInSubtitle: 'Connecte-toi pour enregistrer tes scores.',
+    signUpTitle: 'Créer un compte',
+    signUpSubtitle: 'Inscris-toi pour suivre ta progression.',
+    email: 'E-mail',
+    password: 'Mot de passe',
+    signingIn: 'Connexion en cours',
+    or: 'ou',
+    continueWith: 'Continuer avec {name}',
+    noAccount: 'Pas encore de compte ?',
+    hasAccount: 'Déjà un compte ?',
+    continueAsGuest: 'Continuer en tant qu\'invité',
+
+    genericError: 'Un problème est survenu. Vérifie ta connexion et réessaie.',
+    signInFailed: 'La connexion a échoué. Réessaie.',
+    wrongCredentials: 'E-mail ou mot de passe incorrect.',
+    accountExists:
+        'Un compte existe déjà avec cet e-mail. Connecte-toi plutôt.',
+    passwordTooShort:
+        'Ce mot de passe est trop court. Choisis-en un plus long.',
+    invalidEmail: 'Cette adresse e-mail n\'est pas valide.',
+    confirmEmail:
+        'Consulte tes e-mails pour confirmer ton compte, puis connecte-toi.',
+    webOnly:
+        'Ce mode de connexion n\'est disponible que dans la version web pour le moment.',
+
+    myProfile: 'Mon profil',
+    signOut: 'Se déconnecter',
+    explorer: 'Explorateur',
+    bestScores: 'Meilleurs scores',
+    noScores: 'Pas encore de score. Termine d\'abord un quiz !',
+    recentAttempts: 'Tentatives récentes',
+    noAttempts: 'Aucune tentative pour l\'instant.',
   );
 
   static const _es = AppStrings(
@@ -191,10 +414,10 @@ class AppStrings {
     capitalsDesc: 'Pon a prueba tu conocimiento de capitales.',
     continentsTitle: 'Continentes y Océanos',
     continentsDesc: 'Aprende las grandes masas terrestres y mares.',
-    usTitle: 'TODO',
-    usDescription: 'TODO',
-    mapGuessTitle: 'TODO',
-    mapGuessDescription: 'TODO',
+    usTitle: 'Estados de EE. UU.',
+    usDescription: 'Encuentra todos los estados de EE. UU.',
+    mapGuessTitle: 'Países',
+    mapGuessDescription: 'Encuentra todos los países en el mapa',
 
     quizTitle: 'Banderas del Mundo',
     quizQuestion: '¿A qué país pertenece esta bandera?',
@@ -215,6 +438,61 @@ class AppStrings {
     profile: 'Perfil',
     correct: '¡Correcto!',
     incorrect: 'Incorrecto. La respuesta era:',
+
+    perfectScore: '¡Puntuación perfecta!',
+    continueButton: 'Continuar',
+    saveScoreTitle: '¿Guardar tu puntuación?',
+    skipForNow: 'Ahora no',
+
+    giveUp: 'Rendirse',
+    close: 'Cerrar',
+    guessed: 'Acertados',
+    guessedAll: '¡Los acertaste todos!',
+    worldMap: 'Mapa del mundo',
+    countriesMissed: 'Países que te faltaron',
+    countryHint: 'Escribe el nombre de cualquier país',
+    countryName: 'Nombre del país',
+    countryExample: 'p. ej. Francia',
+    usMap: 'Mapa de los estados de EE. UU.',
+    statesMissed: 'Estados que te faltaron',
+    stateHint: 'Escribe en inglés el nombre de cualquier estado de EE. UU.',
+    stateName: 'Nombre del estado',
+    stateExample: 'p. ej. California',
+
+    signIn: 'Iniciar sesión',
+    signUp: 'Registrarse',
+    signInTitle: '¡Hola de nuevo!',
+    signInSubtitle: 'Inicia sesión para guardar tus puntuaciones.',
+    signUpTitle: 'Crear una cuenta',
+    signUpSubtitle: 'Regístrate para seguir tu progreso.',
+    email: 'Correo electrónico',
+    password: 'Contraseña',
+    signingIn: 'Iniciando sesión',
+    or: 'o',
+    continueWith: 'Continuar con {name}',
+    noAccount: '¿No tienes cuenta?',
+    hasAccount: '¿Ya tienes cuenta?',
+    continueAsGuest: 'Continuar como invitado',
+
+    genericError: 'Algo salió mal. Comprueba tu conexión e inténtalo de nuevo.',
+    signInFailed: 'No se pudo iniciar sesión. Inténtalo de nuevo.',
+    wrongCredentials: 'Correo o contraseña incorrectos.',
+    accountExists: 'Ya existe una cuenta con este correo. Inicia sesión.',
+    passwordTooShort:
+        'Esta contraseña es demasiado corta. Elige una más larga.',
+    invalidEmail: 'Esta dirección de correo no es válida.',
+    confirmEmail:
+        'Revisa tu correo para confirmar tu cuenta y luego inicia sesión.',
+    webOnly:
+        'Este método de inicio de sesión solo está disponible en la versión web por ahora.',
+
+    myProfile: 'Mi perfil',
+    signOut: 'Cerrar sesión',
+    explorer: 'Explorador',
+    bestScores: 'Mejores puntuaciones',
+    noScores: 'Aún no hay puntuaciones. ¡Completa un quiz primero!',
+    recentAttempts: 'Intentos recientes',
+    noAttempts: 'Aún no hay intentos.',
   );
 
   static const _de = AppStrings(
@@ -230,10 +508,10 @@ class AppStrings {
     capitalsDesc: 'Teste dein Wissen über Hauptstädte.',
     continentsTitle: 'Kontinente & Ozeane',
     continentsDesc: 'Lerne die großen Landmassen und Meere.',
-    usTitle: 'TODO',
-    usDescription: 'TODO',
-    mapGuessTitle: 'TODO',
-    mapGuessDescription: 'TODO',
+    usTitle: 'US-Bundesstaaten',
+    usDescription: 'Finde alle Bundesstaaten der USA',
+    mapGuessTitle: 'Länder',
+    mapGuessDescription: 'Finde alle Länder auf der Karte',
 
     quizTitle: 'Flaggen der Welt',
     quizQuestion: 'Zu welchem Land gehört diese Flagge?',
@@ -244,7 +522,7 @@ class AppStrings {
     loading: 'Länder werden geladen…',
     retry: 'Erneut versuchen',
     doneTitle: 'Quiz abgeschlossen!',
-    scored: 'Du hast',
+    scored: 'Du hast erreicht:',
     outOf: 'von',
     backHome: 'Zur Startseite',
     playAgain: 'Nochmal spielen',
@@ -254,6 +532,60 @@ class AppStrings {
     profile: 'Profil',
     correct: 'Richtig!',
     incorrect: 'Falsch. Die richtige Antwort ist:',
+
+    perfectScore: 'Volle Punktzahl!',
+    continueButton: 'Weiter',
+    saveScoreTitle: 'Deine Punkte speichern?',
+    skipForNow: 'Jetzt nicht',
+
+    giveUp: 'Aufgeben',
+    close: 'Schließen',
+    guessed: 'Gefunden',
+    guessedAll: 'Du hast alle gefunden!',
+    worldMap: 'Weltkarte',
+    countriesMissed: 'Fehlende Länder',
+    countryHint: 'Gib den Namen eines beliebigen Landes ein',
+    countryName: 'Name des Landes',
+    countryExample: 'z. B. Frankreich',
+    usMap: 'Karte der US-Bundesstaaten',
+    statesMissed: 'Fehlende Bundesstaaten',
+    stateHint: 'Gib den englischen Namen eines beliebigen US-Bundesstaates ein',
+    stateName: 'Name des Bundesstaates',
+    stateExample: 'z. B. California',
+
+    signIn: 'Anmelden',
+    signUp: 'Registrieren',
+    signInTitle: 'Willkommen zurück',
+    signInSubtitle: 'Melde dich an, um deine Punkte zu speichern.',
+    signUpTitle: 'Konto erstellen',
+    signUpSubtitle: 'Registriere dich, um deinen Fortschritt zu verfolgen.',
+    email: 'E-Mail',
+    password: 'Passwort',
+    signingIn: 'Anmeldung läuft',
+    or: 'oder',
+    continueWith: 'Weiter mit {name}',
+    noAccount: 'Noch kein Konto?',
+    hasAccount: 'Schon ein Konto?',
+    continueAsGuest: 'Als Gast fortfahren',
+
+    genericError:
+        'Etwas ist schiefgelaufen. Prüfe deine Verbindung und versuche es erneut.',
+    signInFailed: 'Anmeldung fehlgeschlagen. Versuche es erneut.',
+    wrongCredentials: 'E-Mail oder Passwort falsch.',
+    accountExists: 'Mit dieser E-Mail gibt es schon ein Konto. Melde dich an.',
+    passwordTooShort: 'Dieses Passwort ist zu kurz. Wähle ein längeres.',
+    invalidEmail: 'Diese E-Mail-Adresse ist ungültig.',
+    confirmEmail:
+        'Bestätige dein Konto über die E-Mail, die du erhalten hast, und melde dich dann an.',
+    webOnly: 'Diese Anmeldemethode gibt es vorerst nur in der Webversion.',
+
+    myProfile: 'Mein Profil',
+    signOut: 'Abmelden',
+    explorer: 'Entdecker',
+    bestScores: 'Beste Ergebnisse',
+    noScores: 'Noch keine Ergebnisse. Schließe zuerst ein Quiz ab!',
+    recentAttempts: 'Letzte Versuche',
+    noAttempts: 'Noch keine Versuche.',
   );
 
   static const _pt = AppStrings(
@@ -269,10 +601,10 @@ class AppStrings {
     capitalsDesc: 'Testa os teus conhecimentos sobre capitais.',
     continentsTitle: 'Continentes e Oceanos',
     continentsDesc: 'Aprende as grandes massas terrestres e mares.',
-    usTitle: 'TODO',
-    usDescription: 'TODO',
-    mapGuessTitle: 'TODO',
-    mapGuessDescription: 'TODO',
+    usTitle: 'Estados dos EUA',
+    usDescription: 'Encontra todos os estados dos EUA',
+    mapGuessTitle: 'Países',
+    mapGuessDescription: 'Encontra todos os países no mapa',
 
     quizTitle: 'Bandeiras do Mundo',
     quizQuestion: 'A que país pertence esta bandeira?',
@@ -293,6 +625,61 @@ class AppStrings {
     profile: 'Perfil',
     correct: 'Correto!',
     incorrect: 'Errado. A resposta era:',
+
+    perfectScore: 'Pontuação perfeita!',
+    continueButton: 'Continuar',
+    saveScoreTitle: 'Guardar a tua pontuação?',
+    skipForNow: 'Agora não',
+
+    giveUp: 'Desistir',
+    close: 'Fechar',
+    guessed: 'Acertados',
+    guessedAll: 'Acertaste em todos!',
+    worldMap: 'Mapa do mundo',
+    countriesMissed: 'Países que te faltaram',
+    countryHint: 'Escreve o nome de qualquer país',
+    countryName: 'Nome do país',
+    countryExample: 'por ex. França',
+    usMap: 'Mapa dos estados dos EUA',
+    statesMissed: 'Estados que te faltaram',
+    stateHint: 'Escreve em inglês o nome de qualquer estado dos EUA',
+    stateName: 'Nome do estado',
+    stateExample: 'por ex. California',
+
+    signIn: 'Iniciar sessão',
+    signUp: 'Registar',
+    signInTitle: 'Bem-vindo de volta',
+    signInSubtitle: 'Inicia sessão para guardar as tuas pontuações.',
+    signUpTitle: 'Criar conta',
+    signUpSubtitle: 'Regista-te para acompanhar o teu progresso.',
+    email: 'E-mail',
+    password: 'Palavra-passe',
+    signingIn: 'A iniciar sessão',
+    or: 'ou',
+    continueWith: 'Continuar com {name}',
+    noAccount: 'Ainda não tens conta?',
+    hasAccount: 'Já tens conta?',
+    continueAsGuest: 'Continuar como convidado',
+
+    genericError: 'Algo correu mal. Verifica a tua ligação e tenta novamente.',
+    signInFailed: 'Não foi possível iniciar sessão. Tenta novamente.',
+    wrongCredentials: 'E-mail ou palavra-passe incorretos.',
+    accountExists: 'Já existe uma conta com este e-mail. Inicia sessão.',
+    passwordTooShort:
+        'Esta palavra-passe é demasiado curta. Escolhe uma mais longa.',
+    invalidEmail: 'Este endereço de e-mail não é válido.',
+    confirmEmail:
+        'Consulta o teu e-mail para confirmar a tua conta e depois inicia sessão.',
+    webOnly:
+        'Este método de início de sessão só está disponível na versão web por agora.',
+
+    myProfile: 'O meu perfil',
+    signOut: 'Terminar sessão',
+    explorer: 'Explorador',
+    bestScores: 'Melhores pontuações',
+    noScores: 'Ainda não há pontuações. Completa primeiro um quiz!',
+    recentAttempts: 'Tentativas recentes',
+    noAttempts: 'Ainda não há tentativas.',
   );
 
   static const _ru = AppStrings(
@@ -332,6 +719,58 @@ class AppStrings {
     profile: 'Профиль',
     correct: 'Правильно!',
     incorrect: 'Неправильно. Верный ответ:',
+
+    perfectScore: 'Идеальный результат!',
+    continueButton: 'Продолжить',
+    saveScoreTitle: 'Сохранить результат?',
+    skipForNow: 'Не сейчас',
+
+    giveUp: 'Сдаться',
+    close: 'Закрыть',
+    guessed: 'Угаданные',
+    guessedAll: 'Всё угадано!',
+    worldMap: 'Карта мира',
+    countriesMissed: 'Пропущенные страны',
+    countryHint: 'Введи название любой страны',
+    countryName: 'Название страны',
+    countryExample: 'например, Франция',
+    usMap: 'Карта штатов США',
+    statesMissed: 'Пропущенные штаты',
+    stateHint: 'Введи название любого штата США на английском',
+    stateName: 'Название штата',
+    stateExample: 'например, California',
+
+    signIn: 'Войти',
+    signUp: 'Зарегистрироваться',
+    signInTitle: 'С возвращением!',
+    signInSubtitle: 'Войди, чтобы сохранять свои результаты.',
+    signUpTitle: 'Создать аккаунт',
+    signUpSubtitle: 'Зарегистрируйся, чтобы следить за своим прогрессом.',
+    email: 'Эл. почта',
+    password: 'Пароль',
+    signingIn: 'Выполняется вход',
+    or: 'или',
+    continueWith: 'Продолжить с {name}',
+    noAccount: 'Нет аккаунта?',
+    hasAccount: 'Уже есть аккаунт?',
+    continueAsGuest: 'Продолжить как гость',
+
+    genericError: 'Что-то пошло не так. Проверь соединение и попробуй ещё раз.',
+    signInFailed: 'Не удалось войти. Попробуй ещё раз.',
+    wrongCredentials: 'Неверная почта или пароль.',
+    accountExists: 'Аккаунт с этой почтой уже существует. Войди в него.',
+    passwordTooShort: 'Пароль слишком короткий. Придумай подлиннее.',
+    invalidEmail: 'Неверный адрес почты.',
+    confirmEmail: 'Подтверди аккаунт по ссылке из письма, а затем войди.',
+    webOnly: 'Этот способ входа пока доступен только в веб-версии.',
+
+    myProfile: 'Мой профиль',
+    signOut: 'Выйти',
+    explorer: 'Путешественник',
+    bestScores: 'Лучшие результаты',
+    noScores: 'Пока нет результатов. Сначала пройди викторину!',
+    recentAttempts: 'Последние попытки',
+    noAttempts: 'Попыток пока нет.',
   );
 
   static const _ja = AppStrings(
@@ -371,5 +810,57 @@ class AppStrings {
     profile: 'プロフィール',
     correct: '正解！',
     incorrect: '不正解。正解は：',
+
+    perfectScore: '満点です！',
+    continueButton: '続ける',
+    saveScoreTitle: 'スコアを保存しますか？',
+    skipForNow: '今はしない',
+
+    giveUp: 'あきらめる',
+    close: '閉じる',
+    guessed: '正解済み',
+    guessedAll: 'すべて正解しました！',
+    worldMap: '世界地図',
+    countriesMissed: '答えられなかった国',
+    countryHint: '好きな国の名前を入力しよう',
+    countryName: '国名',
+    countryExample: '例：フランス',
+    usMap: 'アメリカの州の地図',
+    statesMissed: '答えられなかった州',
+    stateHint: '好きなアメリカの州の名前を英語で入力しよう',
+    stateName: '州名',
+    stateExample: '例：California',
+
+    signIn: 'ログイン',
+    signUp: '新規登録',
+    signInTitle: 'おかえりなさい',
+    signInSubtitle: 'ログインしてスコアを保存しましょう。',
+    signUpTitle: 'アカウントを作成',
+    signUpSubtitle: '登録して進捗を記録しましょう。',
+    email: 'メールアドレス',
+    password: 'パスワード',
+    signingIn: 'ログイン中',
+    or: 'または',
+    continueWith: '{name}で続ける',
+    noAccount: 'アカウントをお持ちでないですか？',
+    hasAccount: 'すでにアカウントをお持ちですか？',
+    continueAsGuest: 'ゲストとして続ける',
+
+    genericError: '問題が発生しました。接続を確認して、もう一度お試しください。',
+    signInFailed: 'ログインできませんでした。もう一度お試しください。',
+    wrongCredentials: 'メールアドレスまたはパスワードが違います。',
+    accountExists: 'このメールアドレスのアカウントはすでに存在します。ログインしてください。',
+    passwordTooShort: 'パスワードが短すぎます。もっと長いものにしてください。',
+    invalidEmail: 'このメールアドレスは正しくありません。',
+    confirmEmail: 'メールを確認してアカウントを有効にしてから、ログインしてください。',
+    webOnly: 'このログイン方法は現在ウェブ版でのみ利用できます。',
+
+    myProfile: 'マイプロフィール',
+    signOut: 'ログアウト',
+    explorer: '探検家',
+    bestScores: 'ベストスコア',
+    noScores: 'まだスコアがありません。まずはクイズに挑戦しよう！',
+    recentAttempts: '最近の挑戦',
+    noAttempts: 'まだ挑戦していません。',
   );
 }

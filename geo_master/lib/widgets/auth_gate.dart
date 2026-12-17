@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_strings.dart';
 import '../pages/auth_page.dart';
 import '../services/auth_service.dart';
 import '../services/score_service.dart';
@@ -26,6 +27,8 @@ Future<void> saveScoreWithAuthGate({
 
   final cs = Theme.of(context).colorScheme;
   final ratio = score / total;
+  final l10n = AppStrings.current;
+  final result = '${l10n.scored} $score ${l10n.outOf} $total';
 
   await showDialog(
     context: context,
@@ -34,7 +37,7 @@ Future<void> saveScoreWithAuthGate({
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       backgroundColor: cs.surface,
       title: Text(
-        score == total ? 'Perfect score!' : 'Quiz Over!',
+        score == total ? l10n.perfectScore : l10n.doneTitle,
         style: TextStyle(fontWeight: FontWeight.bold, color: cs.onSurface),
       ),
       content: Column(
@@ -44,10 +47,7 @@ Future<void> saveScoreWithAuthGate({
             const GameIcon('trophy', height: 72),
             const SizedBox(height: 16),
           ],
-          Text(
-            'You got $score out of $total.',
-            style: TextStyle(fontSize: 16, color: cs.onSurface),
-          ),
+          Text(result, style: TextStyle(fontSize: 16, color: cs.onSurface)),
           const SizedBox(height: 8),
           LinearProgressIndicator(
             value: ratio,
@@ -70,7 +70,7 @@ Future<void> saveScoreWithAuthGate({
               borderRadius: BorderRadius.circular(12),
             ),
           ),
-          child: const Text('Continue'),
+          child: Text(l10n.continueButton),
         ),
       ],
     ),
@@ -118,7 +118,7 @@ Future<void> saveScoreWithAuthGate({
             ),
             const SizedBox(height: 20),
             Text(
-              'Save your score?',
+              l10n.saveScoreTitle,
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
@@ -127,7 +127,7 @@ Future<void> saveScoreWithAuthGate({
             ),
             const SizedBox(height: 8),
             Text(
-              'You scored $score out of $total.\nSign in to save your progress.',
+              '$result\n${l10n.signInSubtitle}',
               textAlign: TextAlign.center,
               style: TextStyle(color: scs.onSurfaceVariant, fontSize: 14),
             ),
@@ -167,9 +167,9 @@ Future<void> saveScoreWithAuthGate({
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
-                child: const Text(
-                  'Sign In / Sign Up',
-                  style: TextStyle(fontSize: 16),
+                child: Text(
+                  '${l10n.signIn} / ${l10n.signUp}',
+                  style: const TextStyle(fontSize: 16),
                 ),
               ),
             ),
@@ -180,7 +180,7 @@ Future<void> saveScoreWithAuthGate({
                 if (context.mounted) _closeQuiz(context);
               },
               child: Text(
-                'Skip for now',
+                l10n.skipForNow,
                 style: TextStyle(color: scs.onSurfaceVariant),
               ),
             ),

@@ -18,7 +18,7 @@ class TopicCard extends StatelessWidget {
     required this.accentColor,
     required this.onTap,
     this.comingSoon = false,
-    this.comingSoonLabel = 'Soon',
+    this.comingSoonLabel = '',
   });
 
   @override
