@@ -5,14 +5,23 @@ import '../services/score_service.dart';
 import 'game_icon.dart';
 import 'status_colors.dart';
 
-Future<bool> saveScoreWithAuthGate({
+/// Closes the quiz, unless the player already left it while the score was saving.
+void _closeQuiz(BuildContext context) {
+  if (ModalRoute.of(context)?.isCurrent ?? false) {
+    Navigator.pop(context);
+  }
+}
+
+/// Shows the result, saves the score and closes the quiz page itself: callers
+/// must not pop it again.
+Future<void> saveScoreWithAuthGate({
   required BuildContext context,
   required String quizType,
   required int score,
   required int total,
 }) async {
   if (!context.mounted) {
-    return false;
+    return;
   }
 
   final cs = Theme.of(context).colorScheme;
@@ -68,7 +77,7 @@ Future<bool> saveScoreWithAuthGate({
   );
 
   if (!context.mounted) {
-    return false;
+    return;
   }
 
   // Already logged in so it saves immediately and go back
@@ -78,8 +87,8 @@ Future<bool> saveScoreWithAuthGate({
       score: score,
       total: total,
     );
-    if (context.mounted) Navigator.pop(context);
-    return true;
+    if (context.mounted) _closeQuiz(context);
+    return;
   }
 
   // Not logged in so it shows bottom sheet with login option
@@ -147,7 +156,7 @@ Future<bool> saveScoreWithAuthGate({
                       score: score,
                       total: total,
                     );
-                    if (context.mounted) Navigator.pop(context);
+                    if (context.mounted) _closeQuiz(context);
                   }
                 },
                 style: ElevatedButton.styleFrom(
@@ -168,7 +177,7 @@ Future<bool> saveScoreWithAuthGate({
             TextButton(
               onPressed: () {
                 Navigator.pop(sheetContext);
-                if (context.mounted) Navigator.pop(context);
+                if (context.mounted) _closeQuiz(context);
               },
               child: Text(
                 'Skip for now',
@@ -181,6 +190,4 @@ Future<bool> saveScoreWithAuthGate({
       );
     },
   );
-
-  return false;
 }

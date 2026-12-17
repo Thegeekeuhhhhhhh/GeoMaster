@@ -311,7 +311,7 @@ class CountriesMapPageState extends State<CountriesMapPage>
     });
 
     if (_correctCodes.length == _countries.length) {
-      final close = await saveScoreWithAuthGate(
+      await saveScoreWithAuthGate(
         context: context,
         quizType: 'countries',
         score: _score,
@@ -319,7 +319,6 @@ class CountriesMapPageState extends State<CountriesMapPage>
       );
 
       if (!mounted) return;
-      if (close) Navigator.pop(context);
       setState(() => _quizFinished = true);
     }
   }
@@ -415,7 +414,7 @@ class CountriesMapPageState extends State<CountriesMapPage>
                         ),
                       );
 
-                      final close = await saveScoreWithAuthGate(
+                      await saveScoreWithAuthGate(
                         context: context,
                         quizType: 'countries',
                         score: _score,
@@ -423,7 +422,6 @@ class CountriesMapPageState extends State<CountriesMapPage>
                       );
 
                       if (!mounted) return;
-                      if (close) Navigator.pop(context);
                       setState(() => _quizFinished = true);
                     },
               child: Text(
