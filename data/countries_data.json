@@ -7554,7 +7554,7 @@
     ],
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/gw.png",
-    "unMember": false,
+    "unMember": true,
     "languages": [
       "por",
       "pov"

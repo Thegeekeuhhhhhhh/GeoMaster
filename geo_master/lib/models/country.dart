@@ -37,6 +37,11 @@ class Country {
     required this.aliases,
   });
 
+  static const _unObservers = {'PS', 'VA'};
+
+  /// Whether the quizzes ask about this country.
+  bool get isPlayable => unMember || _unObservers.contains(cca2);
+
   String nameIn(AppLanguage lang) {
     if (lang == AppLanguage.english) {
       return countryName;

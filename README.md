@@ -80,6 +80,12 @@ INSERT INTO us_states_data SELECT * FROM jsonb_populate_recordset(NULL::us_state
 | `us_states_data` | US states and their capitals | [`us_states_data.json`](data/us_states_data.json) |
 | `best_scores`, `score_history` | Player scores, readable only by their owner | Not exported |
 
+### Migrations
+
+`neon/schema.sql` and the exports are for new databases, and already include every change. On an existing database, run the files in [`neon/migrations/`](neon/migrations) that you have not run yet, in order.
+
+### Updating the data
+
 The exports are snapshots: update them when the database changes. The app caches countries for two days, so data changes can take that long to reach players.
 
 ### Sign-in providers
@@ -106,7 +112,7 @@ Google works out of the box with Neon's shared keys, which are for development o
 
 ```
 data/         Exports of the reference tables
-neon/         Database schema
+neon/         Database schema and migrations
 geo_master/   Flutter app
   lib/pages/      Screens
   lib/widgets/    Screen logic and shared widgets
