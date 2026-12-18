@@ -99,6 +99,36 @@ class AppStrings {
   final String recentAttempts;
   final String noAttempts;
 
+  // Account
+  final String showPassword;
+  final String hidePassword;
+  final String forgotPassword;
+  final String resetSubtitle;
+  final String sendLink;
+  final String linkSent;
+  final String linkExpired;
+  final String newPassword;
+  final String passwordChanged;
+  final String save;
+  final String cancel;
+  final String playerName;
+  final String changeName;
+  final String nameEmpty;
+  final String deleteAccount;
+  final String deleteAccountWarning;
+  final String accountDeleted;
+  final String privacy;
+  final String privacyAccountTitle;
+  final String privacyAccount;
+  final String privacyScoresTitle;
+  final String privacyScores;
+  final String privacyDeviceTitle;
+  final String privacyDevice;
+  final String privacyServicesTitle;
+  final String privacyServices;
+  final String privacyDeleteTitle;
+  final String privacyDelete;
+
   const AppStrings({
     required this.soon,
     required this.tagline,
@@ -187,6 +217,35 @@ class AppStrings {
     required this.noScores,
     required this.recentAttempts,
     required this.noAttempts,
+
+    required this.showPassword,
+    required this.hidePassword,
+    required this.forgotPassword,
+    required this.resetSubtitle,
+    required this.sendLink,
+    required this.linkSent,
+    required this.linkExpired,
+    required this.newPassword,
+    required this.passwordChanged,
+    required this.save,
+    required this.cancel,
+    required this.playerName,
+    required this.changeName,
+    required this.nameEmpty,
+    required this.deleteAccount,
+    required this.deleteAccountWarning,
+    required this.accountDeleted,
+    required this.privacy,
+    required this.privacyAccountTitle,
+    required this.privacyAccount,
+    required this.privacyScoresTitle,
+    required this.privacyScores,
+    required this.privacyDeviceTitle,
+    required this.privacyDevice,
+    required this.privacyServicesTitle,
+    required this.privacyServices,
+    required this.privacyDeleteTitle,
+    required this.privacyDelete,
   });
 
   /// For the code that is not given a language.
@@ -301,6 +360,43 @@ class AppStrings {
     noScores: 'No scores yet. Complete a quiz first!',
     recentAttempts: 'Recent Attempts',
     noAttempts: 'No attempts yet.',
+
+    showPassword: 'Show the password',
+    hidePassword: 'Hide the password',
+    forgotPassword: 'Forgot password?',
+    resetSubtitle: 'Enter your email to get a link and choose a new password.',
+    sendLink: 'Send the link',
+    linkSent:
+        'If an account uses this email, a link is on its way. It works once, for one hour.',
+    linkExpired: 'This link no longer works. Ask for a new one.',
+    newPassword: 'New password',
+    passwordChanged:
+        'Your password has been changed. You can now sign in with it.',
+    save: 'Save',
+    cancel: 'Cancel',
+    playerName: 'Player name',
+    changeName: 'Change your name',
+    nameEmpty: 'Enter a name.',
+    deleteAccount: 'Delete my account',
+    deleteAccountWarning:
+        'Your account, your name and all your scores will be deleted for good. You can\'t undo this.',
+    accountDeleted: 'Your account has been deleted.',
+    privacy: 'Privacy',
+    privacyAccountTitle: 'Your account',
+    privacyAccount:
+        'You can play without an account. If you create one, GeoMaster stores your email, your player name and a protected (hashed) version of your password. Your first player name is the start of your email, and you can change it on your profile.\n\nIf you sign in with Google, GitHub or Discord, GeoMaster stores the name, the email, the link to the picture and the access keys that they send, and no password.\n\nEach time you sign in, the date, your IP address and your browser are stored too. All this is only used to sign you in and protect your account.',
+    privacyScoresTitle: 'Your scores',
+    privacyScores:
+        'When you finish a quiz while signed in, the quiz, your score and the date are stored to show them on your profile. Scores of guests are not stored.',
+    privacyDeviceTitle: 'On your device',
+    privacyDevice:
+        'Your browser keeps your sign-in, your language, your theme and a copy of the quiz data. GeoMaster has no ads and no tracking tools.',
+    privacyServicesTitle: 'Where the data is',
+    privacyServices:
+        'Accounts and scores are in a Neon database in Frankfurt, Germany. Neon also sends the password emails. Vercel hosts the site, flagcdn.com provides the flags, and Google provides the fonts and a part of the app. Like any site, these services see your IP address.',
+    privacyDeleteTitle: 'Delete your data',
+    privacyDelete:
+        'Sign in, open your profile and choose "Delete my account". Your account, your sign-ins and your scores are deleted right away. A copy can stay in the database backups for a limited time.',
   );
 
   static const _fr = AppStrings(
@@ -395,6 +491,44 @@ class AppStrings {
     noScores: 'Pas encore de score. Termine d\'abord un quiz !',
     recentAttempts: 'Tentatives récentes',
     noAttempts: 'Aucune tentative pour l\'instant.',
+
+    showPassword: 'Afficher le mot de passe',
+    hidePassword: 'Masquer le mot de passe',
+    forgotPassword: 'Mot de passe oublié ?',
+    resetSubtitle:
+        'Entre ton e-mail pour recevoir un lien et choisir un nouveau mot de passe.',
+    sendLink: 'Envoyer le lien',
+    linkSent:
+        'Si un compte utilise cet e-mail, un lien est en route. Il marche une seule fois, pendant une heure.',
+    linkExpired: 'Ce lien ne marche plus. Demandes-en un nouveau.',
+    newPassword: 'Nouveau mot de passe',
+    passwordChanged:
+        'Ton mot de passe a été changé. Tu peux maintenant te connecter avec.',
+    save: 'Enregistrer',
+    cancel: 'Annuler',
+    playerName: 'Nom de joueur',
+    changeName: 'Changer ton nom',
+    nameEmpty: 'Entre un nom.',
+    deleteAccount: 'Supprimer mon compte',
+    deleteAccountWarning:
+        'Ton compte, ton nom et tous tes scores seront supprimés pour toujours. Tu ne pourras pas revenir en arrière.',
+    accountDeleted: 'Ton compte a été supprimé.',
+    privacy: 'Confidentialité',
+    privacyAccountTitle: 'Ton compte',
+    privacyAccount:
+        'Tu peux jouer sans compte. Si tu en crées un, GeoMaster enregistre ton e-mail, ton nom de joueur et une version protégée (hachée) de ton mot de passe. Ton premier nom de joueur est le début de ton e-mail, et tu peux le changer sur ton profil.\n\nSi tu te connectes avec Google, GitHub ou Discord, GeoMaster enregistre le nom, l\'e-mail, le lien de la photo et les clés d\'accès qu\'ils envoient, et aucun mot de passe.\n\nÀ chaque connexion, la date, ton adresse IP et ton navigateur sont aussi enregistrés. Tout cela sert seulement à te connecter et à protéger ton compte.',
+    privacyScoresTitle: 'Tes scores',
+    privacyScores:
+        'Quand tu finis un quiz en étant connecté, le quiz, ton score et la date sont enregistrés pour les afficher sur ton profil. Les scores des invités ne sont pas enregistrés.',
+    privacyDeviceTitle: 'Sur ton appareil',
+    privacyDevice:
+        'Ton navigateur garde ta connexion, ta langue, ton thème et une copie des données des quiz. GeoMaster n\'a ni publicité ni outil de suivi.',
+    privacyServicesTitle: 'Où sont les données',
+    privacyServices:
+        'Les comptes et les scores sont dans une base de données Neon à Francfort, en Allemagne. Neon envoie aussi les e-mails de mot de passe. Vercel héberge le site, flagcdn.com fournit les drapeaux, et Google fournit les polices et une partie de l\'application. Comme pour tout site, ces services voient ton adresse IP.',
+    privacyDeleteTitle: 'Supprimer tes données',
+    privacyDelete:
+        'Connecte-toi, ouvre ton profil et choisis « Supprimer mon compte ». Ton compte, tes connexions et tes scores sont supprimés tout de suite. Une copie peut rester dans les sauvegardes de la base de données pendant un temps limité.',
   );
 
   static const _es = AppStrings(
@@ -488,6 +622,44 @@ class AppStrings {
     noScores: 'Aún no hay puntuaciones. ¡Completa un quiz primero!',
     recentAttempts: 'Intentos recientes',
     noAttempts: 'Aún no hay intentos.',
+
+    showPassword: 'Mostrar la contraseña',
+    hidePassword: 'Ocultar la contraseña',
+    forgotPassword: '¿Olvidaste tu contraseña?',
+    resetSubtitle:
+        'Escribe tu correo para recibir un enlace y elegir una contraseña nueva.',
+    sendLink: 'Enviar el enlace',
+    linkSent:
+        'Si una cuenta usa este correo, el enlace está en camino. Funciona una sola vez, durante una hora.',
+    linkExpired: 'Este enlace ya no funciona. Pide uno nuevo.',
+    newPassword: 'Contraseña nueva',
+    passwordChanged:
+        'Tu contraseña se ha cambiado. Ya puedes iniciar sesión con ella.',
+    save: 'Guardar',
+    cancel: 'Cancelar',
+    playerName: 'Nombre de jugador',
+    changeName: 'Cambiar tu nombre',
+    nameEmpty: 'Escribe un nombre.',
+    deleteAccount: 'Eliminar mi cuenta',
+    deleteAccountWarning:
+        'Tu cuenta, tu nombre y todas tus puntuaciones se eliminarán para siempre. No podrás deshacerlo.',
+    accountDeleted: 'Tu cuenta se ha eliminado.',
+    privacy: 'Privacidad',
+    privacyAccountTitle: 'Tu cuenta',
+    privacyAccount:
+        'Puedes jugar sin cuenta. Si creas una, GeoMaster guarda tu correo, tu nombre de jugador y una versión protegida (con hash) de tu contraseña. Tu primer nombre de jugador es el principio de tu correo, y puedes cambiarlo en tu perfil.\n\nSi inicias sesión con Google, GitHub o Discord, GeoMaster guarda el nombre, el correo, el enlace de la foto y las claves de acceso que envían, y ninguna contraseña.\n\nCada vez que inicias sesión, también se guardan la fecha, tu dirección IP y tu navegador. Todo esto solo sirve para iniciar tu sesión y proteger tu cuenta.',
+    privacyScoresTitle: 'Tus puntuaciones',
+    privacyScores:
+        'Cuando terminas un quiz con la sesión iniciada, se guardan el quiz, tu puntuación y la fecha para mostrarlos en tu perfil. Las puntuaciones de los invitados no se guardan.',
+    privacyDeviceTitle: 'En tu dispositivo',
+    privacyDevice:
+        'Tu navegador guarda tu sesión, tu idioma, tu tema y una copia de los datos de los quiz. GeoMaster no tiene anuncios ni herramientas de seguimiento.',
+    privacyServicesTitle: 'Dónde están los datos',
+    privacyServices:
+        'Las cuentas y las puntuaciones están en una base de datos de Neon en Fráncfort, Alemania. Neon también envía los correos de contraseña. Vercel aloja el sitio, flagcdn.com ofrece las banderas, y Google ofrece las fuentes y una parte de la aplicación. Como en cualquier sitio, estos servicios ven tu dirección IP.',
+    privacyDeleteTitle: 'Eliminar tus datos',
+    privacyDelete:
+        'Inicia sesión, abre tu perfil y elige «Eliminar mi cuenta». Tu cuenta, tus sesiones y tus puntuaciones se eliminan al momento. Una copia puede quedar en las copias de seguridad de la base de datos durante un tiempo limitado.',
   );
 
   static const _de = AppStrings(
@@ -580,6 +752,44 @@ class AppStrings {
     noScores: 'Noch keine Ergebnisse. Schließe zuerst ein Quiz ab!',
     recentAttempts: 'Letzte Versuche',
     noAttempts: 'Noch keine Versuche.',
+
+    showPassword: 'Passwort anzeigen',
+    hidePassword: 'Passwort verbergen',
+    forgotPassword: 'Passwort vergessen?',
+    resetSubtitle:
+        'Gib deine E-Mail ein, um einen Link zu erhalten und ein neues Passwort zu wählen.',
+    sendLink: 'Link senden',
+    linkSent:
+        'Wenn ein Konto diese E-Mail nutzt, ist ein Link unterwegs. Er funktioniert einmal, eine Stunde lang.',
+    linkExpired: 'Dieser Link funktioniert nicht mehr. Fordere einen neuen an.',
+    newPassword: 'Neues Passwort',
+    passwordChanged:
+        'Dein Passwort wurde geändert. Du kannst dich jetzt damit anmelden.',
+    save: 'Speichern',
+    cancel: 'Abbrechen',
+    playerName: 'Spielername',
+    changeName: 'Deinen Namen ändern',
+    nameEmpty: 'Gib einen Namen ein.',
+    deleteAccount: 'Mein Konto löschen',
+    deleteAccountWarning:
+        'Dein Konto, dein Name und alle deine Ergebnisse werden endgültig gelöscht. Du kannst das nicht rückgängig machen.',
+    accountDeleted: 'Dein Konto wurde gelöscht.',
+    privacy: 'Datenschutz',
+    privacyAccountTitle: 'Dein Konto',
+    privacyAccount:
+        'Du kannst ohne Konto spielen. Wenn du eines erstellst, speichert GeoMaster deine E-Mail, deinen Spielernamen und eine geschützte (gehashte) Version deines Passworts. Dein erster Spielername ist der Anfang deiner E-Mail, und du kannst ihn in deinem Profil ändern.\n\nWenn du dich mit Google, GitHub oder Discord anmeldest, speichert GeoMaster den Namen, die E-Mail, den Link zum Bild und die Zugriffsschlüssel, die sie senden, und kein Passwort.\n\nBei jeder Anmeldung werden auch das Datum, deine IP-Adresse und dein Browser gespeichert. All das dient nur dazu, dich anzumelden und dein Konto zu schützen.',
+    privacyScoresTitle: 'Deine Ergebnisse',
+    privacyScores:
+        'Wenn du angemeldet ein Quiz beendest, werden das Quiz, dein Ergebnis und das Datum gespeichert, um sie in deinem Profil zu zeigen. Ergebnisse von Gästen werden nicht gespeichert.',
+    privacyDeviceTitle: 'Auf deinem Gerät',
+    privacyDevice:
+        'Dein Browser behält deine Anmeldung, deine Sprache, dein Design und eine Kopie der Quizdaten. GeoMaster hat keine Werbung und keine Tracking-Werkzeuge.',
+    privacyServicesTitle: 'Wo die Daten sind',
+    privacyServices:
+        'Konten und Ergebnisse liegen in einer Neon-Datenbank in Frankfurt, Deutschland. Neon sendet auch die Passwort-E-Mails. Vercel hostet die Seite, flagcdn.com liefert die Flaggen, und Google liefert die Schriften und einen Teil der App. Wie bei jeder Website sehen diese Dienste deine IP-Adresse.',
+    privacyDeleteTitle: 'Deine Daten löschen',
+    privacyDelete:
+        'Melde dich an, öffne dein Profil und wähle „Mein Konto löschen“. Dein Konto, deine Anmeldungen und deine Ergebnisse werden sofort gelöscht. Eine Kopie kann für begrenzte Zeit in den Sicherungen der Datenbank bleiben.',
   );
 
   static const _pt = AppStrings(
@@ -673,6 +883,44 @@ class AppStrings {
     noScores: 'Ainda não há pontuações. Completa primeiro um quiz!',
     recentAttempts: 'Tentativas recentes',
     noAttempts: 'Ainda não há tentativas.',
+
+    showPassword: 'Mostrar a palavra-passe',
+    hidePassword: 'Ocultar a palavra-passe',
+    forgotPassword: 'Esqueceste-te da palavra-passe?',
+    resetSubtitle:
+        'Escreve o teu e-mail para receberes um link e escolheres uma nova palavra-passe.',
+    sendLink: 'Enviar o link',
+    linkSent:
+        'Se uma conta usar este e-mail, o link vai a caminho. Funciona uma única vez, durante uma hora.',
+    linkExpired: 'Este link já não funciona. Pede um novo.',
+    newPassword: 'Nova palavra-passe',
+    passwordChanged:
+        'A tua palavra-passe foi alterada. Já podes iniciar sessão com ela.',
+    save: 'Guardar',
+    cancel: 'Cancelar',
+    playerName: 'Nome de jogador',
+    changeName: 'Mudar o teu nome',
+    nameEmpty: 'Escreve um nome.',
+    deleteAccount: 'Eliminar a minha conta',
+    deleteAccountWarning:
+        'A tua conta, o teu nome e todas as tuas pontuações serão eliminados para sempre. Não podes voltar atrás.',
+    accountDeleted: 'A tua conta foi eliminada.',
+    privacy: 'Privacidade',
+    privacyAccountTitle: 'A tua conta',
+    privacyAccount:
+        'Podes jogar sem conta. Se criares uma, o GeoMaster guarda o teu e-mail, o teu nome de jogador e uma versão protegida (com hash) da tua palavra-passe. O teu primeiro nome de jogador é o início do teu e-mail, e podes mudá-lo no teu perfil.\n\nSe iniciares sessão com Google, GitHub ou Discord, o GeoMaster guarda o nome, o e-mail, o link da fotografia e as chaves de acesso que estes enviam, e nenhuma palavra-passe.\n\nSempre que inicias sessão, também são guardados a data, o teu endereço IP e o teu navegador. Tudo isto serve apenas para iniciares sessão e para proteger a tua conta.',
+    privacyScoresTitle: 'As tuas pontuações',
+    privacyScores:
+        'Quando terminas um quiz com a sessão iniciada, o quiz, a tua pontuação e a data são guardados para os mostrar no teu perfil. As pontuações dos convidados não são guardadas.',
+    privacyDeviceTitle: 'No teu dispositivo',
+    privacyDevice:
+        'O teu navegador guarda a tua sessão, o teu idioma, o teu tema e uma cópia dos dados dos quizzes. O GeoMaster não tem publicidade nem ferramentas de rastreio.',
+    privacyServicesTitle: 'Onde estão os dados',
+    privacyServices:
+        'As contas e as pontuações estão numa base de dados Neon em Frankfurt, na Alemanha. A Neon também envia os e-mails de palavra-passe. A Vercel aloja o site, o flagcdn.com fornece as bandeiras, e a Google fornece os tipos de letra e uma parte da aplicação. Como em qualquer site, estes serviços veem o teu endereço IP.',
+    privacyDeleteTitle: 'Eliminar os teus dados',
+    privacyDelete:
+        'Inicia sessão, abre o teu perfil e escolhe «Eliminar a minha conta». A tua conta, as tuas sessões e as tuas pontuações são eliminadas de imediato. Uma cópia pode ficar nas cópias de segurança da base de dados durante um tempo limitado.',
   );
 
   static const _ru = AppStrings(
@@ -763,6 +1011,42 @@ class AppStrings {
     noScores: 'Пока нет результатов. Сначала пройди викторину!',
     recentAttempts: 'Последние попытки',
     noAttempts: 'Попыток пока нет.',
+
+    showPassword: 'Показать пароль',
+    hidePassword: 'Скрыть пароль',
+    forgotPassword: 'Не помнишь пароль?',
+    resetSubtitle: 'Введи почту, чтобы получить ссылку и выбрать новый пароль.',
+    sendLink: 'Отправить ссылку',
+    linkSent:
+        'Если эта почта привязана к аккаунту, ссылка уже в пути. Она сработает один раз в течение часа.',
+    linkExpired: 'Эта ссылка больше не работает. Запроси новую.',
+    newPassword: 'Новый пароль',
+    passwordChanged: 'Пароль изменён. Теперь ты можешь войти с ним.',
+    save: 'Сохранить',
+    cancel: 'Отмена',
+    playerName: 'Имя игрока',
+    changeName: 'Изменить имя',
+    nameEmpty: 'Введи имя.',
+    deleteAccount: 'Удалить мой аккаунт',
+    deleteAccountWarning:
+        'Твой аккаунт, имя и все результаты будут удалены навсегда. Это нельзя отменить.',
+    accountDeleted: 'Твой аккаунт удалён.',
+    privacy: 'Конфиденциальность',
+    privacyAccountTitle: 'Твой аккаунт',
+    privacyAccount:
+        'Играть можно без аккаунта. Если ты его создашь, GeoMaster сохранит твою почту, имя игрока и защищённую (хешированную) версию пароля. Первое имя игрока — это начало твоей почты, его можно изменить в профиле.\n\nЕсли ты входишь через Google, GitHub или Discord, GeoMaster сохраняет имя, почту, ссылку на фото и ключи доступа, которые они присылают, но не пароль.\n\nПри каждом входе также сохраняются дата, твой IP-адрес и браузер. Всё это нужно только для входа и защиты аккаунта.',
+    privacyScoresTitle: 'Твои результаты',
+    privacyScores:
+        'Когда ты заканчиваешь викторину, войдя в аккаунт, викторина, результат и дата сохраняются, чтобы показать их в профиле. Результаты гостей не сохраняются.',
+    privacyDeviceTitle: 'На твоём устройстве',
+    privacyDevice:
+        'Браузер хранит твой вход, язык, тему и копию данных викторин. В GeoMaster нет рекламы и средств слежения.',
+    privacyServicesTitle: 'Где хранятся данные',
+    privacyServices:
+        'Аккаунты и результаты хранятся в базе данных Neon во Франкфурте, Германия. Neon также отправляет письма для смены пароля. Сайт размещён на Vercel, флаги предоставляет flagcdn.com, а шрифты и часть приложения — Google. Как и на любом сайте, эти сервисы видят твой IP-адрес.',
+    privacyDeleteTitle: 'Удалить данные',
+    privacyDelete:
+        'Войди, открой профиль и выбери «Удалить мой аккаунт». Аккаунт, данные о входах и результаты удаляются сразу. Копия может ограниченное время оставаться в резервных копиях базы данных.',
   );
 
   static const _ja = AppStrings(
@@ -853,5 +1137,39 @@ class AppStrings {
     noScores: 'まだスコアがありません。まずはクイズに挑戦しよう！',
     recentAttempts: '最近の挑戦',
     noAttempts: 'まだ挑戦していません。',
+
+    showPassword: 'パスワードを表示',
+    hidePassword: 'パスワードを隠す',
+    forgotPassword: 'パスワードを忘れた場合',
+    resetSubtitle: 'メールアドレスを入力すると、新しいパスワードを設定するリンクが届きます。',
+    sendLink: 'リンクを送信',
+    linkSent: 'このメールアドレスのアカウントがあれば、リンクをお送りします。リンクは1時間以内に1回だけ使えます。',
+    linkExpired: 'このリンクは使えなくなりました。もう一度送信してください。',
+    newPassword: '新しいパスワード',
+    passwordChanged: 'パスワードを変更しました。新しいパスワードでログインできます。',
+    save: '保存',
+    cancel: 'キャンセル',
+    playerName: 'プレイヤー名',
+    changeName: '名前を変更',
+    nameEmpty: '名前を入力してください。',
+    deleteAccount: 'アカウントを削除',
+    deleteAccountWarning: 'アカウント、名前、すべてのスコアが完全に削除されます。元に戻すことはできません。',
+    accountDeleted: 'アカウントを削除しました。',
+    privacy: 'プライバシー',
+    privacyAccountTitle: 'アカウント',
+    privacyAccount:
+        'アカウントがなくても遊べます。アカウントを作成すると、メールアドレス、プレイヤー名、保護（ハッシュ化）されたパスワードが保存されます。最初のプレイヤー名はメールアドレスの先頭部分で、プロフィールで変更できます。\n\nGoogle、GitHub、Discordでログインすると、各サービスから送られる名前、メールアドレス、画像のリンク、アクセスキーが保存されます。パスワードは保存されません。\n\nログインのたびに、日時、IPアドレス、ブラウザの情報も保存されます。これらはログインとアカウントの保護だけに使われます。',
+    privacyScoresTitle: 'スコア',
+    privacyScores:
+        'ログインしてクイズを終えると、プロフィールに表示するために、クイズの種類、スコア、日付が保存されます。ゲストのスコアは保存されません。',
+    privacyDeviceTitle: 'お使いの端末',
+    privacyDevice:
+        'ブラウザには、ログイン状態、言語、テーマ、クイズのデータのコピーが保存されます。GeoMasterには広告も追跡ツールもありません。',
+    privacyServicesTitle: 'データの保存場所',
+    privacyServices:
+        'アカウントとスコアは、ドイツのフランクフルトにあるNeonのデータベースに保存されます。パスワードのメールもNeonが送信します。サイトはVercelで公開され、国旗はflagcdn.com、フォントとアプリの一部はGoogleから提供されます。ほかのサイトと同じように、これらのサービスにはIPアドレスが伝わります。',
+    privacyDeleteTitle: 'データの削除',
+    privacyDelete:
+        'ログインしてプロフィールを開き、「アカウントを削除」を選んでください。アカウント、ログイン情報、スコアはすぐに削除されます。データベースのバックアップには、一定期間コピーが残ることがあります。',
   );
 }

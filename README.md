@@ -96,7 +96,7 @@ Players can sign in with email, Google, GitHub or Discord. GitHub and Discord ea
    - **GitHub:** go to Settings > Developer settings > OAuth Apps > New OAuth App. Set the homepage to your site, and the authorization callback URL to `<NEON_AUTH_URL>/callback/github`.
    - **Discord:** create an application in the [Developer Portal](https://discord.com/developers/applications). Under OAuth2, add the redirect `<NEON_AUTH_URL>/callback/discord`.
 2. In the Neon Console, go to Settings > Auth > OAuth providers, add the provider, and paste the client ID and secret. Never put the secret in this repository.
-3. On the same page, add your site (for example `https://example.com`) to the trusted domains. Without it, Neon Auth rejects sign-ins from that site.
+3. On the same page, add your site (for example `https://example.com`) to the trusted domains. Without it, Neon Auth rejects sign-ins and password reset links from that site.
 
 Google works out of the box with Neon's shared keys, which are for development only. Add your own Google client before going live.
 

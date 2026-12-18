@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:geo_master/l10n/app_strings.dart';
+import 'package:geo_master/pages/privacy_page.dart';
 import 'package:geo_master/pages/profile_page.dart';
 import 'package:geo_master/services/score_service.dart';
 import '../services/auth_service.dart';
+import 'account_dialog.dart';
 import 'game_icon.dart';
 import 'load_error.dart';
 import 'status_colors.dart';
@@ -58,6 +60,50 @@ class ProfilePageState extends State<ProfilePage> {
     if (mounted) {
       Navigator.pop(context);
     }
+  }
+
+  String? get _name {
+    final name = AuthService.currentUser?.name?.trim() ?? '';
+    return name.isEmpty ? null : name;
+  }
+
+  Future<void> _changeName() async {
+    var name = _name ?? '';
+    final done = await showDialog<bool>(
+      context: context,
+      builder: (_) => AccountDialog(
+        title: l10n.changeName,
+        content: (submit) => TextFormField(
+          initialValue: name,
+          autofocus: true,
+          maxLength: AuthService.maxNameLength,
+          decoration: InputDecoration(labelText: l10n.playerName),
+          onChanged: (value) => name = value,
+          onFieldSubmitted: (_) => submit(),
+        ),
+        confirmLabel: l10n.save,
+        onConfirm: () => AuthService.updateName(name),
+      ),
+    );
+    if (done == true && mounted) setState(() {});
+  }
+
+  Future<void> _deleteAccount() async {
+    final done = await showDialog<bool>(
+      context: context,
+      builder: (_) => AccountDialog(
+        title: l10n.deleteAccount,
+        content: (_) => Text(l10n.deleteAccountWarning),
+        confirmLabel: l10n.deleteAccount,
+        destructive: true,
+        onConfirm: AuthService.deleteAccount,
+      ),
+    );
+    if (done != true || !mounted) return;
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.accountDeleted)));
+    Navigator.pop(context);
   }
 
   @override
@@ -121,7 +167,9 @@ class ProfilePageState extends State<ProfilePage> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                l10n.explorer,
+                                _name ?? l10n.explorer,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
                                   color: colorScheme.onPrimary,
                                   fontSize: 18,
@@ -138,6 +186,11 @@ class ProfilePageState extends State<ProfilePage> {
                               ),
                             ],
                           ),
+                        ),
+                        IconButton(
+                          onPressed: _changeName,
+                          tooltip: l10n.changeName,
+                          icon: Icon(Icons.edit, color: colorScheme.onPrimary),
                         ),
                       ],
                     ),
@@ -190,6 +243,22 @@ class ProfilePageState extends State<ProfilePage> {
                     )
                   else
                     ..._history.map((e) => _HistoryTile(entry: e)),
+
+                  const SizedBox(height: 28),
+                  TextButton(
+                    onPressed: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const PrivacyPage()),
+                    ),
+                    child: Text(l10n.privacy),
+                  ),
+                  TextButton(
+                    onPressed: _deleteAccount,
+                    style: TextButton.styleFrom(
+                      foregroundColor: colorScheme.error,
+                    ),
+                    child: Text(l10n.deleteAccount),
+                  ),
                 ],
               ),
             ),

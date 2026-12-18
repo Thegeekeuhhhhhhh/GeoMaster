@@ -6,6 +6,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:geo_master/enums/app_language.dart';
 import 'package:geo_master/l10n/app_strings.dart';
 import 'package:geo_master/pages/home_page.dart';
+import 'package:geo_master/pages/reset_password_page.dart';
 import 'package:geo_master/services/auth_service.dart';
 import 'package:geo_master/services/settings_service.dart';
 
@@ -28,6 +29,7 @@ class GeoMasterApp extends StatefulWidget {
 
 class _GeoMasterAppState extends State<GeoMasterApp> {
   late final StreamSubscription<AuthUser?> _authSubscription;
+  final _navigator = GlobalKey<NavigatorState>();
 
   @override
   void initState() {
@@ -35,6 +37,14 @@ class _GeoMasterAppState extends State<GeoMasterApp> {
     _authSubscription = AuthService.authStateStream.listen((_) {
       setState(() {});
     });
+    final token = AuthService.resetToken;
+    if (token != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _navigator.currentState?.push(
+          MaterialPageRoute(builder: (_) => ResetPasswordPage(token: token)),
+        );
+      });
+    }
   }
 
   @override
@@ -63,6 +73,7 @@ class _GeoMasterAppState extends State<GeoMasterApp> {
 
     return MaterialApp(
       title: 'GeoMaster',
+      navigatorKey: _navigator,
       debugShowCheckedModeBanner: false,
       locale: Locale(language.localeCode),
       supportedLocales: [

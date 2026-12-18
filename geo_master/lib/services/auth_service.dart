@@ -2,12 +2,14 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show StringCharacters;
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../config.dart';
 import '../l10n/app_strings.dart';
+import 'database.dart';
 import 'http_client_factory.dart';
 
 /// The signed-in user, as returned by Neon Auth.
@@ -28,7 +30,10 @@ class AuthUser {
 class AuthException implements Exception {
   /// Shown to the player, in their language.
   final String message;
-  const AuthException(this.message);
+
+  /// The error code of Neon Auth, if any.
+  final String? code;
+  const AuthException(this.message, {this.code});
 
   @override
   String toString() => message;
@@ -50,6 +55,9 @@ class AuthService {
   /// with get-session is what opens the session.
   static const _verifierParam = 'neon_auth_session_verifier';
 
+  /// Enough for a name on one line. Neon Auth itself has no limit.
+  static const maxNameLength = 30;
+
   static final http.Client _http = createAuthHttpClient();
   static final _controller = StreamController<AuthUser?>.broadcast();
 
@@ -65,11 +73,20 @@ class AuthService {
   static AuthUser? get currentUser => _user;
   static bool get isLoggedIn => _user != null;
 
+  /// Set when the app was opened from a password reset link; empty if that
+  /// link no longer works.
+  static String? resetToken;
+
   /// Emits the current user (or null) whenever the auth state changes.
   static Stream<AuthUser?> get authStateStream => _controller.stream;
 
   /// Restores the previous session, if any. Call once before runApp.
   static Future<void> initialize() async {
+    if (kIsWeb) {
+      resetToken = resetTokenFrom(Uri.base);
+      // It gives access to the account: not in the address bar or history.
+      if (resetToken != null) clearUrlQuery();
+    }
     final prefs = await SharedPreferences.getInstance();
     _sessionToken = prefs.getString(_sessionKey);
     try {
@@ -80,6 +97,12 @@ class AuthService {
       debugPrint('Neon Auth: could not restore session: $e');
     }
   }
+
+  /// Neon Auth adds `token` to the URL, or `error` for a used or old link.
+  @visibleForTesting
+  static String? resetTokenFrom(Uri url) =>
+      url.queryParameters['token'] ??
+      (url.queryParameters['error'] == 'INVALID_TOKEN' ? '' : null);
 
   static Future<void> signUpWithEmail(String email, String password) async {
     final res = await _http.post(
@@ -122,10 +145,7 @@ class AuthService {
     final res = await _http.post(
       _uri('/sign-in/social'),
       headers: _headers,
-      body: jsonEncode({
-        'provider': provider,
-        'callbackURL': Uri.base.resolve(Uri.base.path).toString(),
-      }),
+      body: jsonEncode({'provider': provider, 'callbackURL': _appUrl}),
     );
     final body = _decodeOrThrow(res);
     final url = body['url'] as String?;
@@ -133,6 +153,49 @@ class AuthService {
       throw AuthException(AppStrings.current.signInFailed);
     }
     await launchUrl(Uri.parse(url), webOnlyWindowName: '_self');
+  }
+
+  /// Sends a reset link. Succeeds even if no account uses [email], so that
+  /// nobody can find out who has an account.
+  static Future<void> requestPasswordReset(String email) async {
+    final res = await _http.post(
+      _uri('/request-password-reset'),
+      headers: _headers,
+      body: jsonEncode({'email': email, 'redirectTo': _appUrl}),
+    );
+    _decodeOrThrow(res, fallback: AppStrings.current.genericError);
+  }
+
+  static Future<void> resetPassword(String token, String newPassword) async {
+    final res = await _http.post(
+      _uri('/reset-password'),
+      headers: _headers,
+      body: jsonEncode({'token': token, 'newPassword': newPassword}),
+    );
+    _decodeOrThrow(res, fallback: AppStrings.current.genericError);
+  }
+
+  static Future<void> updateName(String name) async {
+    final l10n = AppStrings.current;
+    final user = _user!;
+    final newName = name.trim().characters.take(maxNameLength).toString();
+    if (newName.isEmpty) throw AuthException(l10n.nameEmpty);
+    final res = await _http.post(
+      _uri('/update-user'),
+      headers: _headers,
+      body: jsonEncode({'name': newName}),
+    );
+    _decodeOrThrow(res, fallback: l10n.genericError);
+    _user = AuthUser(id: user.id, email: user.email, name: newName);
+    _controller.add(_user);
+  }
+
+  /// Neon Auth has no endpoint for this: see delete_my_account in
+  /// neon/schema.sql, which also deletes the scores.
+  static Future<void> deleteAccount() async {
+    // Without params, the client sends `null`, which the Data API refuses.
+    await Database.client.rpc('delete_my_account', params: const {});
+    await signOut();
   }
 
   static Future<void> signOut() async {
@@ -247,6 +310,8 @@ class AuthService {
     if (wasSignedIn) _controller.add(null);
   }
 
+  static String get _appUrl => Uri.base.resolve(Uri.base.path).toString();
+
   static Uri _uri(String path) => Uri.parse('${NeonConfig.authUrl}$path');
 
   static Map<String, String> get _headers => {
@@ -254,7 +319,10 @@ class AuthService {
     if (_sessionToken != null) 'Authorization': 'Bearer $_sessionToken',
   };
 
-  static Map<String, dynamic> _decodeOrThrow(http.Response res) {
+  static Map<String, dynamic> _decodeOrThrow(
+    http.Response res, {
+    String? fallback,
+  }) {
     final l10n = AppStrings.current;
     Object? body;
     try {
@@ -271,13 +339,14 @@ class AuthService {
         'USER_ALREADY_EXISTS' ||
         'USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL' => l10n.accountExists,
         'PASSWORD_TOO_SHORT' => l10n.passwordTooShort,
-        'INVALID_EMAIL' => l10n.invalidEmail,
+        'INVALID_EMAIL' || 'VALIDATION_ERROR' => l10n.invalidEmail,
+        'INVALID_TOKEN' => l10n.linkExpired,
         'EMAIL_NOT_VERIFIED' => l10n.confirmEmail,
-        _ => l10n.signInFailed,
-      });
+        _ => fallback ?? l10n.signInFailed,
+      }, code: code is String ? code : null);
     }
     if (body is! Map<String, dynamic>) {
-      throw AuthException(l10n.signInFailed);
+      throw AuthException(fallback ?? l10n.signInFailed);
     }
     return body;
   }
