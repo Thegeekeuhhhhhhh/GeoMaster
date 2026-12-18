@@ -48,6 +48,9 @@ class AppStrings {
   final String practiceMistakes;
   final String yourAnswer;
   final String correctAnswer;
+  final String time;
+  final String hideTimer;
+  final String showTimer;
 
   // Accessibility
   final String language;
@@ -211,6 +214,9 @@ class AppStrings {
     required this.practiceMistakes,
     required this.yourAnswer,
     required this.correctAnswer,
+    required this.time,
+    required this.hideTimer,
+    required this.showTimer,
 
     required this.language,
     required this.lightTheme,
@@ -389,6 +395,9 @@ class AppStrings {
     practiceMistakes: 'Practice my mistakes',
     yourAnswer: 'Your answer:',
     correctAnswer: 'Correct answer:',
+    time: 'Time',
+    hideTimer: 'Hide the timer',
+    showTimer: 'Show the timer',
 
     language: 'Language',
     lightTheme: 'Light theme',
@@ -510,10 +519,10 @@ class AppStrings {
         'You can play without an account. If you create one, GeoMaster stores your email, your player name and a protected (hashed) version of your password. Your first player name is the start of your email, and you can change it on your profile.\n\nIf you sign in with Google, GitHub or Discord, GeoMaster stores the name, the email, the link to the picture and the access keys that they send, and no password.\n\nEach time you sign in, the date, your IP address and your browser are stored too. All this is only used to sign you in and protect your account.',
     privacyScoresTitle: 'Your scores',
     privacyScores:
-        'When you finish a quiz while signed in, the quiz, your score and the date are stored to show them on your profile. Scores of guests are not stored.',
+        'When you finish a quiz while signed in, the quiz, your score, your time and the date are stored to show them on your profile. Scores of guests are not stored.',
     privacyDeviceTitle: 'On your device',
     privacyDevice:
-        'Your browser keeps your sign-in, your language, your theme and a copy of the quiz data. GeoMaster has no ads and no tracking tools.',
+        'Your browser keeps your sign-in, your language, your theme, whether you hide the timer and a copy of the quiz data. GeoMaster has no ads and no tracking tools.',
     privacyServicesTitle: 'Where the data is',
     privacyServices:
         'Accounts and scores are in a Neon database in Frankfurt, Germany. Neon also sends the password emails. Vercel hosts the site, flagcdn.com provides the flags, and Google provides the fonts and a part of the app. Like any site, these services see your IP address.',
@@ -566,6 +575,9 @@ class AppStrings {
     practiceMistakes: 'Réviser mes erreurs',
     yourAnswer: 'Ta réponse :',
     correctAnswer: 'Bonne réponse :',
+    time: 'Temps',
+    hideTimer: 'Masquer le chronomètre',
+    showTimer: 'Afficher le chronomètre',
 
     language: 'Langue',
     lightTheme: 'Thème clair',
@@ -690,10 +702,10 @@ class AppStrings {
         'Tu peux jouer sans compte. Si tu en crées un, GeoMaster enregistre ton e-mail, ton nom de joueur et une version protégée (hachée) de ton mot de passe. Ton premier nom de joueur est le début de ton e-mail, et tu peux le changer sur ton profil.\n\nSi tu te connectes avec Google, GitHub ou Discord, GeoMaster enregistre le nom, l\'e-mail, le lien de la photo et les clés d\'accès qu\'ils envoient, et aucun mot de passe.\n\nÀ chaque connexion, la date, ton adresse IP et ton navigateur sont aussi enregistrés. Tout cela sert seulement à te connecter et à protéger ton compte.',
     privacyScoresTitle: 'Tes scores',
     privacyScores:
-        'Quand tu finis un quiz en étant connecté, le quiz, ton score et la date sont enregistrés pour les afficher sur ton profil. Les scores des invités ne sont pas enregistrés.',
+        'Quand tu finis un quiz en étant connecté, le quiz, ton score, ton temps et la date sont enregistrés pour les afficher sur ton profil. Les scores des invités ne sont pas enregistrés.',
     privacyDeviceTitle: 'Sur ton appareil',
     privacyDevice:
-        'Ton navigateur garde ta connexion, ta langue, ton thème et une copie des données des quiz. GeoMaster n\'a ni publicité ni outil de suivi.',
+        'Ton navigateur garde ta connexion, ta langue, ton thème, ton choix d\'afficher ou non le chronomètre et une copie des données des quiz. GeoMaster n\'a ni publicité ni outil de suivi.',
     privacyServicesTitle: 'Où sont les données',
     privacyServices:
         'Les comptes et les scores sont dans une base de données Neon à Francfort, en Allemagne. Neon envoie aussi les e-mails de mot de passe. Vercel héberge le site, flagcdn.com fournit les drapeaux, et Google fournit les polices et une partie de l\'application. Comme pour tout site, ces services voient ton adresse IP.',
@@ -746,6 +758,9 @@ class AppStrings {
     practiceMistakes: 'Practicar mis errores',
     yourAnswer: 'Tu respuesta:',
     correctAnswer: 'Respuesta correcta:',
+    time: 'Tiempo',
+    hideTimer: 'Ocultar el cronómetro',
+    showTimer: 'Mostrar el cronómetro',
 
     language: 'Idioma',
     lightTheme: 'Tema claro',
@@ -869,10 +884,10 @@ class AppStrings {
         'Puedes jugar sin cuenta. Si creas una, GeoMaster guarda tu correo, tu nombre de jugador y una versión protegida (con hash) de tu contraseña. Tu primer nombre de jugador es el principio de tu correo, y puedes cambiarlo en tu perfil.\n\nSi inicias sesión con Google, GitHub o Discord, GeoMaster guarda el nombre, el correo, el enlace de la foto y las claves de acceso que envían, y ninguna contraseña.\n\nCada vez que inicias sesión, también se guardan la fecha, tu dirección IP y tu navegador. Todo esto solo sirve para iniciar tu sesión y proteger tu cuenta.',
     privacyScoresTitle: 'Tus puntuaciones',
     privacyScores:
-        'Cuando terminas un quiz con la sesión iniciada, se guardan el quiz, tu puntuación y la fecha para mostrarlos en tu perfil. Las puntuaciones de los invitados no se guardan.',
+        'Cuando terminas un quiz con la sesión iniciada, se guardan el quiz, tu puntuación, tu tiempo y la fecha para mostrarlos en tu perfil. Las puntuaciones de los invitados no se guardan.',
     privacyDeviceTitle: 'En tu dispositivo',
     privacyDevice:
-        'Tu navegador guarda tu sesión, tu idioma, tu tema y una copia de los datos de los quiz. GeoMaster no tiene anuncios ni herramientas de seguimiento.',
+        'Tu navegador guarda tu sesión, tu idioma, tu tema, si ocultas el cronómetro y una copia de los datos de los quiz. GeoMaster no tiene anuncios ni herramientas de seguimiento.',
     privacyServicesTitle: 'Dónde están los datos',
     privacyServices:
         'Las cuentas y las puntuaciones están en una base de datos de Neon en Fráncfort, Alemania. Neon también envía los correos de contraseña. Vercel aloja el sitio, flagcdn.com ofrece las banderas, y Google ofrece las fuentes y una parte de la aplicación. Como en cualquier sitio, estos servicios ven tu dirección IP.',
@@ -925,6 +940,9 @@ class AppStrings {
     practiceMistakes: 'Meine Fehler üben',
     yourAnswer: 'Deine Antwort:',
     correctAnswer: 'Richtige Antwort:',
+    time: 'Zeit',
+    hideTimer: 'Stoppuhr ausblenden',
+    showTimer: 'Stoppuhr einblenden',
 
     language: 'Sprache',
     lightTheme: 'Helles Design',
@@ -1047,10 +1065,10 @@ class AppStrings {
         'Du kannst ohne Konto spielen. Wenn du eines erstellst, speichert GeoMaster deine E-Mail, deinen Spielernamen und eine geschützte (gehashte) Version deines Passworts. Dein erster Spielername ist der Anfang deiner E-Mail, und du kannst ihn in deinem Profil ändern.\n\nWenn du dich mit Google, GitHub oder Discord anmeldest, speichert GeoMaster den Namen, die E-Mail, den Link zum Bild und die Zugriffsschlüssel, die sie senden, und kein Passwort.\n\nBei jeder Anmeldung werden auch das Datum, deine IP-Adresse und dein Browser gespeichert. All das dient nur dazu, dich anzumelden und dein Konto zu schützen.',
     privacyScoresTitle: 'Deine Ergebnisse',
     privacyScores:
-        'Wenn du angemeldet ein Quiz beendest, werden das Quiz, dein Ergebnis und das Datum gespeichert, um sie in deinem Profil zu zeigen. Ergebnisse von Gästen werden nicht gespeichert.',
+        'Wenn du angemeldet ein Quiz beendest, werden das Quiz, dein Ergebnis, deine Zeit und das Datum gespeichert, um sie in deinem Profil zu zeigen. Ergebnisse von Gästen werden nicht gespeichert.',
     privacyDeviceTitle: 'Auf deinem Gerät',
     privacyDevice:
-        'Dein Browser behält deine Anmeldung, deine Sprache, dein Design und eine Kopie der Quizdaten. GeoMaster hat keine Werbung und keine Tracking-Werkzeuge.',
+        'Dein Browser behält deine Anmeldung, deine Sprache, dein Design, ob du die Stoppuhr ausblendest, und eine Kopie der Quizdaten. GeoMaster hat keine Werbung und keine Tracking-Werkzeuge.',
     privacyServicesTitle: 'Wo die Daten sind',
     privacyServices:
         'Konten und Ergebnisse liegen in einer Neon-Datenbank in Frankfurt, Deutschland. Neon sendet auch die Passwort-E-Mails. Vercel hostet die Seite, flagcdn.com liefert die Flaggen, und Google liefert die Schriften und einen Teil der App. Wie bei jeder Website sehen diese Dienste deine IP-Adresse.',
@@ -1103,6 +1121,9 @@ class AppStrings {
     practiceMistakes: 'Praticar os meus erros',
     yourAnswer: 'A tua resposta:',
     correctAnswer: 'Resposta certa:',
+    time: 'Tempo',
+    hideTimer: 'Ocultar o cronómetro',
+    showTimer: 'Mostrar o cronómetro',
 
     language: 'Idioma',
     lightTheme: 'Tema claro',
@@ -1226,10 +1247,10 @@ class AppStrings {
         'Podes jogar sem conta. Se criares uma, o GeoMaster guarda o teu e-mail, o teu nome de jogador e uma versão protegida (com hash) da tua palavra-passe. O teu primeiro nome de jogador é o início do teu e-mail, e podes mudá-lo no teu perfil.\n\nSe iniciares sessão com Google, GitHub ou Discord, o GeoMaster guarda o nome, o e-mail, o link da fotografia e as chaves de acesso que estes enviam, e nenhuma palavra-passe.\n\nSempre que inicias sessão, também são guardados a data, o teu endereço IP e o teu navegador. Tudo isto serve apenas para iniciares sessão e para proteger a tua conta.',
     privacyScoresTitle: 'As tuas pontuações',
     privacyScores:
-        'Quando terminas um quiz com a sessão iniciada, o quiz, a tua pontuação e a data são guardados para os mostrar no teu perfil. As pontuações dos convidados não são guardadas.',
+        'Quando terminas um quiz com a sessão iniciada, o quiz, a tua pontuação, o teu tempo e a data são guardados para os mostrar no teu perfil. As pontuações dos convidados não são guardadas.',
     privacyDeviceTitle: 'No teu dispositivo',
     privacyDevice:
-        'O teu navegador guarda a tua sessão, o teu idioma, o teu tema e uma cópia dos dados dos quizzes. O GeoMaster não tem publicidade nem ferramentas de rastreio.',
+        'O teu navegador guarda a tua sessão, o teu idioma, o teu tema, se ocultas o cronómetro e uma cópia dos dados dos quizzes. O GeoMaster não tem publicidade nem ferramentas de rastreio.',
     privacyServicesTitle: 'Onde estão os dados',
     privacyServices:
         'As contas e as pontuações estão numa base de dados Neon em Frankfurt, na Alemanha. A Neon também envia os e-mails de palavra-passe. A Vercel aloja o site, o flagcdn.com fornece as bandeiras, e a Google fornece os tipos de letra e uma parte da aplicação. Como em qualquer site, estes serviços veem o teu endereço IP.',
@@ -1281,6 +1302,9 @@ class AppStrings {
     practiceMistakes: 'Повторить мои ошибки',
     yourAnswer: 'Твой ответ:',
     correctAnswer: 'Правильный ответ:',
+    time: 'Время',
+    hideTimer: 'Скрыть секундомер',
+    showTimer: 'Показать секундомер',
 
     language: 'Язык',
     lightTheme: 'Светлая тема',
@@ -1398,10 +1422,10 @@ class AppStrings {
         'Играть можно без аккаунта. Если ты его создашь, GeoMaster сохранит твою почту, имя игрока и защищённую (хешированную) версию пароля. Первое имя игрока — это начало твоей почты, его можно изменить в профиле.\n\nЕсли ты входишь через Google, GitHub или Discord, GeoMaster сохраняет имя, почту, ссылку на фото и ключи доступа, которые они присылают, но не пароль.\n\nПри каждом входе также сохраняются дата, твой IP-адрес и браузер. Всё это нужно только для входа и защиты аккаунта.',
     privacyScoresTitle: 'Твои результаты',
     privacyScores:
-        'Когда ты заканчиваешь викторину, войдя в аккаунт, викторина, результат и дата сохраняются, чтобы показать их в профиле. Результаты гостей не сохраняются.',
+        'Когда ты заканчиваешь викторину, войдя в аккаунт, викторина, результат, время и дата сохраняются, чтобы показать их в профиле. Результаты гостей не сохраняются.',
     privacyDeviceTitle: 'На твоём устройстве',
     privacyDevice:
-        'Браузер хранит твой вход, язык, тему и копию данных викторин. В GeoMaster нет рекламы и средств слежения.',
+        'Браузер хранит твой вход, язык, тему, выбор, показывать ли секундомер, и копию данных викторин. В GeoMaster нет рекламы и средств слежения.',
     privacyServicesTitle: 'Где хранятся данные',
     privacyServices:
         'Аккаунты и результаты хранятся в базе данных Neon во Франкфурте, Германия. Neon также отправляет письма для смены пароля. Сайт размещён на Vercel, флаги предоставляет flagcdn.com, а шрифты и часть приложения — Google. Как и на любом сайте, эти сервисы видят твой IP-адрес.',
@@ -1453,6 +1477,9 @@ class AppStrings {
     practiceMistakes: '間違えた問題を練習',
     yourAnswer: 'あなたの答え：',
     correctAnswer: '正解：',
+    time: 'タイム',
+    hideTimer: 'タイマーを非表示',
+    showTimer: 'タイマーを表示',
 
     language: '言語',
     lightTheme: 'ライトテーマ',
@@ -1567,10 +1594,10 @@ class AppStrings {
         'アカウントがなくても遊べます。アカウントを作成すると、メールアドレス、プレイヤー名、保護（ハッシュ化）されたパスワードが保存されます。最初のプレイヤー名はメールアドレスの先頭部分で、プロフィールで変更できます。\n\nGoogle、GitHub、Discordでログインすると、各サービスから送られる名前、メールアドレス、画像のリンク、アクセスキーが保存されます。パスワードは保存されません。\n\nログインのたびに、日時、IPアドレス、ブラウザの情報も保存されます。これらはログインとアカウントの保護だけに使われます。',
     privacyScoresTitle: 'スコア',
     privacyScores:
-        'ログインしてクイズを終えると、プロフィールに表示するために、クイズの種類、スコア、日付が保存されます。ゲストのスコアは保存されません。',
+        'ログインしてクイズを終えると、プロフィールに表示するために、クイズの種類、スコア、タイム、日付が保存されます。ゲストのスコアは保存されません。',
     privacyDeviceTitle: 'お使いの端末',
     privacyDevice:
-        'ブラウザには、ログイン状態、言語、テーマ、クイズのデータのコピーが保存されます。GeoMasterには広告も追跡ツールもありません。',
+        'ブラウザには、ログイン状態、言語、テーマ、タイマーの表示設定、クイズのデータのコピーが保存されます。GeoMasterには広告も追跡ツールもありません。',
     privacyServicesTitle: 'データの保存場所',
     privacyServices:
         'アカウントとスコアは、ドイツのフランクフルトにあるNeonのデータベースに保存されます。パスワードのメールもNeonが送信します。サイトはVercelで公開され、国旗はflagcdn.com、フォントとアプリの一部はGoogleから提供されます。ほかのサイトと同じように、これらのサービスにはIPアドレスが伝わります。',

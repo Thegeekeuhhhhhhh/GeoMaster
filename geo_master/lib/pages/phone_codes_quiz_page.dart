@@ -7,6 +7,7 @@ import 'package:geo_master/services/country_names.dart';
 import 'package:geo_master/services/country_service.dart';
 import 'package:geo_master/widgets/auth_gate.dart';
 import 'package:geo_master/widgets/map_quiz.dart';
+import 'package:geo_master/widgets/quiz_timer.dart';
 import 'package:geo_master/widgets/small_country_dot_painter.dart';
 import 'package:geo_master/widgets/status_colors.dart';
 import 'package:geo_master/widgets/world_map.dart';
@@ -37,6 +38,8 @@ class _PhoneCodesQuizPageState extends State<PhoneCodesQuizPage> {
   int _currentIndex = 0;
   int _score = 0;
   Country? _selected;
+  final _stopwatch = Stopwatch()..start();
+  bool _saving = false;
 
   final _transform = MapTransform(WorldMap.size);
   WorldMap? _map;
@@ -118,6 +121,7 @@ class _PhoneCodesQuizPageState extends State<PhoneCodesQuizPage> {
 
   void _answer(Country country, {bool typed = false}) {
     if (_selected != null) return;
+    if (_isLast) _stopwatch.stop();
     setState(() {
       _selected = country;
       _typed = typed;
@@ -136,12 +140,21 @@ class _PhoneCodesQuizPageState extends State<PhoneCodesQuizPage> {
 
   Future<void> _next() async {
     if (_isLast) {
-      return saveScoreWithAuthGate(
-        context: context,
-        quizType: 'phone_codes',
-        score: _score,
-        total: _codes.length,
-      );
+      // Pressed again while a slow save is running.
+      if (_saving) return;
+      _saving = true;
+      try {
+        await saveScoreWithAuthGate(
+          context: context,
+          quizType: 'phone_codes',
+          score: _score,
+          total: _codes.length,
+          time: _stopwatch.elapsed,
+        );
+      } finally {
+        _saving = false;
+      }
+      return;
     }
     setState(() {
       _currentIndex++;
@@ -228,11 +241,12 @@ class _PhoneCodesQuizPageState extends State<PhoneCodesQuizPage> {
                   valueColor: AlwaysStoppedAnimation(colorScheme.primary),
                 ),
               ),
-              const SizedBox(height: 6),
               Wrap(
                 alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 spacing: 12,
                 children: [
+                  QuizTimer(stopwatch: _stopwatch, l10n: l10n),
                   MapLegend(smallCountryColor, l10n.smallCountry),
                   Text(
                     '${l10n.score}: $_score',
@@ -243,7 +257,6 @@ class _PhoneCodesQuizPageState extends State<PhoneCodesQuizPage> {
                   ),
                 ],
               ),
-              const SizedBox(height: 8),
               Wrap(
                 crossAxisAlignment: WrapCrossAlignment.center,
                 spacing: 16,

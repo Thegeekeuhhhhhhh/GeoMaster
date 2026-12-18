@@ -3,14 +3,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../enums/app_language.dart';
 
-/// The language and the theme chosen by the player, kept on the device.
+/// The language, the theme and the timer chosen by the player, kept on the device.
 class SettingsService {
   static const _languageKey = 'language';
   // web/theme.js reads this key too, to color the page before the app loads.
   static const _themeKey = 'theme';
+  static const _showTimerKey = 'show_timer';
 
   static AppLanguage language = AppLanguage.english;
   static ThemeMode theme = ThemeMode.system;
+  static bool showTimer = true;
 
   /// Loads the saved choices, or the device settings. Call once before runApp.
   static Future<void> initialize() async {
@@ -23,6 +25,7 @@ class SettingsService {
     theme =
         ThemeMode.values.asNameMap()[prefs.getString(_themeKey)] ??
         ThemeMode.system;
+    showTimer = prefs.getBool(_showTimerKey) ?? true;
   }
 
   static Future<void> setLanguage(AppLanguage value) async {
@@ -35,6 +38,12 @@ class SettingsService {
     theme = value;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_themeKey, value.name);
+  }
+
+  static Future<void> setShowTimer(bool value) async {
+    showTimer = value;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_showTimerKey, value);
   }
 
   static AppLanguage? _languageFor(String? code) =>

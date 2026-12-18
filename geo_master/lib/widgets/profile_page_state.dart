@@ -7,6 +7,7 @@ import '../services/auth_service.dart';
 import 'account_dialog.dart';
 import 'game_icon.dart';
 import 'load_error.dart';
+import 'quiz_timer.dart';
 import 'status_colors.dart';
 
 String _quizLabel(String quizType) {
@@ -325,18 +326,40 @@ class _BestScoreCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 16),
-          Text(
-            '${score.bestScore}/${score.total}',
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 18,
-              color: colorScheme.primary,
-            ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(
+                '${score.bestScore}/${score.total}',
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
+                  color: colorScheme.primary,
+                ),
+              ),
+              if (score.time != null) _TimeText(score.time!),
+            ],
           ),
         ],
       ),
     );
   }
+}
+
+class _TimeText extends StatelessWidget {
+  final Duration time;
+
+  const _TimeText(this.time);
+
+  @override
+  Widget build(BuildContext context) => Text(
+    formatTime(time),
+    semanticsLabel: '${AppStrings.current.time}: ${formatTime(time)}',
+    style: TextStyle(
+      fontSize: 13,
+      color: Theme.of(context).colorScheme.onSurfaceVariant,
+    ),
+  );
 }
 
 class _HistoryTile extends StatelessWidget {
@@ -384,13 +407,19 @@ class _HistoryTile extends StatelessWidget {
               ],
             ),
           ),
-          Text(
-            '${entry.score}/${entry.total} ($pct%)',
-            style: TextStyle(
-              fontWeight: FontWeight.w600,
-              fontSize: 14,
-              color: colorScheme.forScore(pct / 100),
-            ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(
+                '${entry.score}/${entry.total} ($pct%)',
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 14,
+                  color: colorScheme.forScore(pct / 100),
+                ),
+              ),
+              if (entry.time != null) _TimeText(entry.time!),
+            ],
           ),
         ],
       ),

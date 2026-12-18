@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:geo_master/l10n/app_strings.dart';
 import 'package:geo_master/widgets/choice_quiz.dart';
+import 'package:geo_master/widgets/quiz_timer.dart';
 import 'package:geo_master/widgets/status_colors.dart';
 
 /// A question answered wrong, with the index of the player's answer.
@@ -10,6 +11,7 @@ typedef Mistake = (QuizQuestion, int);
 class QuizResults extends StatelessWidget {
   final int score;
   final int total;
+  final Duration time;
   final List<Mistake> mistakes;
 
   /// Whether the score was not saved.
@@ -22,6 +24,7 @@ class QuizResults extends StatelessWidget {
     super.key,
     required this.score,
     required this.total,
+    required this.time,
     required this.mistakes,
     required this.practice,
     required this.onPlayAgain,
@@ -59,6 +62,11 @@ class QuizResults extends StatelessWidget {
               textAlign: TextAlign.center,
               style: textTheme.titleMedium,
             ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            '${l10n.time}: ${formatTime(time)}',
+            textAlign: TextAlign.center,
           ),
           if (practice) ...[
             const SizedBox(height: 8),

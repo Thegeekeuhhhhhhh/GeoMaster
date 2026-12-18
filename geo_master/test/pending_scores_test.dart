@@ -45,8 +45,13 @@ void main() {
 
   Future<void> signIn(String id) => AuthService.signInWithEmail(id, 'password');
 
-  Future<String> keep() =>
-      ScoreService.keepScore(quizType: 'flags', score: 3, total: 10);
+  Future<String> keep([Duration time = const Duration(seconds: 42)]) =>
+      ScoreService.keepScore(
+        quizType: 'flags',
+        score: 3,
+        total: 10,
+        time: time,
+      );
 
   Future<List<String>> kept() async => [
     for (final key in (await SharedPreferences.getInstance()).getKeys())
@@ -83,6 +88,35 @@ void main() {
     expect(await kept(), isEmpty);
     expect([for (final score in sent) score['client_id']], [id, id]);
     expect(id, matches(RegExp(r'^[0-9a-f]{32}$')));
+  });
+
+  test('a time the database would refuse is not sent', () async {
+    await signIn('a');
+    for (final time in const [
+      Duration.zero,
+      Duration(milliseconds: 1),
+      Duration(days: 1),
+      Duration(days: 1, milliseconds: 1),
+    ]) {
+      await keep(time);
+      expect(await ScoreService.sendPendingScores(), isTrue);
+    }
+    expect(
+      [for (final score in sent) score['duration_ms']],
+      [null, 1, 86400000, null],
+    );
+  });
+
+  test('a score kept by the version without a timer is sent', () async {
+    await signIn('a');
+    await keep();
+    final prefs = await SharedPreferences.getInstance();
+    final key = (await kept()).single;
+    final old = jsonDecode(prefs.getString(key)!) as Map..remove('duration_ms');
+    await prefs.setString(key, jsonEncode(old));
+    expect(await ScoreService.sendPendingScores(), isTrue);
+    expect(sent.single['score'], 3);
+    expect(sent.single['duration_ms'], isNull);
   });
 
   test('a score the server already has counts as saved', () async {
@@ -172,6 +206,7 @@ void main() {
                           quizType: 'flags',
                           score: 3,
                           total: 10,
+                          time: const Duration(seconds: 42),
                         ),
                         child: const Text('Finish'),
                       ),

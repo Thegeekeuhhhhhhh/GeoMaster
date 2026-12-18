@@ -8,16 +8,25 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'auth_service.dart';
 import 'database.dart';
 
+Duration? _time(Map<String, dynamic> json) {
+  final ms = json['duration_ms'] as int?;
+  return ms == null ? null : Duration(milliseconds: ms);
+}
+
 class ScoreEntry {
   final String quizType;
   final int score;
   final int total;
+
+  /// Null for the games played before the timer.
+  final Duration? time;
   final DateTime playedAt;
 
   ScoreEntry({
     required this.quizType,
     required this.score,
     required this.total,
+    this.time,
     required this.playedAt,
   });
 
@@ -25,6 +34,7 @@ class ScoreEntry {
     quizType: json['quiz_type'] as String,
     score: json['score'] as int,
     total: json['total'] as int,
+    time: _time(json),
     playedAt: DateTime.parse(json['played_at'] as String),
   );
 }
@@ -33,12 +43,14 @@ class BestScore {
   final String quizType;
   final int bestScore;
   final int total;
+  final Duration? time;
   final DateTime updatedAt;
 
   BestScore({
     required this.quizType,
     required this.bestScore,
     required this.total,
+    this.time,
     required this.updatedAt,
   });
 
@@ -46,6 +58,7 @@ class BestScore {
     quizType: json['quiz_type'] as String,
     bestScore: json['best_score'] as int,
     total: json['total'] as int,
+    time: _time(json),
     updatedAt: DateTime.parse(json['updated_at'] as String),
   );
 
@@ -68,6 +81,7 @@ class ScoreService {
     required String quizType, // 'flags' / 'states' / 'capitals'
     required int score,
     required int total,
+    required Duration time,
   }) async {
     final random = Random.secure();
     final id = [
@@ -82,6 +96,10 @@ class ScoreService {
         'quiz_type': quizType,
         'score': score,
         'total': total,
+        // The database refuses longer times: the score must still be saved.
+        'duration_ms': time > Duration.zero && time <= const Duration(days: 1)
+            ? time.inMilliseconds
+            : null,
         'kept_at': DateTime.now().millisecondsSinceEpoch,
       }),
     );
@@ -125,6 +143,7 @@ class ScoreService {
           'quiz_type': pending['quiz_type'],
           'score': pending['score'],
           'total': pending['total'],
+          'duration_ms': pending['duration_ms'],
           'client_id': key.substring(_pendingPrefix.length),
         });
       } catch (e) {

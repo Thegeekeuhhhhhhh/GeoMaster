@@ -168,6 +168,7 @@ void main() {
           body: QuizResults(
             score: 0,
             total: 1,
+            time: Duration.zero,
             mistakes: [(flag, (flag.correctIndex + 1) % 8)],
             practice: false,
             onPlayAgain: () {},

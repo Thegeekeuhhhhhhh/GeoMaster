@@ -251,6 +251,22 @@ void main() {
     });
   }
 
+  testWidgets('phone codes: See Results does nothing during a slow save', (
+    tester,
+  ) async {
+    await signIn();
+    await open(tester, const PhoneCodesQuizPage(language: lang));
+    await submit(tester);
+    final save = slowSave = Completer();
+    await tap(tester, 'Continue');
+    await tap(tester, 'See Results');
+    expect(find.text('Continue'), findsNothing);
+    save.complete();
+    await settle(tester);
+    expectHome(PhoneCodesQuizPage);
+    expect(savedQuizzes, ['phone_codes']);
+  });
+
   testWidgets('a guest who cancels the sign-in can see the results again', (
     tester,
   ) async {

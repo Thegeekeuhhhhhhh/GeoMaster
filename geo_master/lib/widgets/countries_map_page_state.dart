@@ -7,6 +7,7 @@ import 'package:geo_master/services/country_names.dart';
 import 'package:geo_master/services/country_service.dart';
 import 'package:geo_master/widgets/auth_gate.dart';
 import 'package:geo_master/widgets/map_quiz.dart';
+import 'package:geo_master/widgets/quiz_timer.dart';
 import 'package:geo_master/widgets/small_country_dot_painter.dart';
 import 'package:geo_master/widgets/world_map.dart';
 import 'package:geo_master/widgets/zoomable_map.dart';
@@ -27,6 +28,7 @@ class CountriesMapPageState extends State<CountriesMapPage>
   final TextEditingController _textController = TextEditingController();
   final FocusNode _focusNode = FocusNode();
 
+  final _stopwatch = Stopwatch()..start();
   bool _quizFinished = false;
   bool _resultsShown = false;
 
@@ -130,6 +132,7 @@ class CountriesMapPageState extends State<CountriesMapPage>
     });
 
     if (_correctCodes.length == _countries.length) {
+      _stopwatch.stop();
       _quizFinished = true;
       await _showResults();
     }
@@ -142,6 +145,7 @@ class CountriesMapPageState extends State<CountriesMapPage>
       quizType: 'countries',
       score: _score,
       total: _countries.length,
+      time: _stopwatch.elapsed,
       practice: !widget.setup.isStandard,
     );
   }
@@ -154,6 +158,7 @@ class CountriesMapPageState extends State<CountriesMapPage>
 
   Future<void> _giveUp() async {
     if (!await confirmGiveUp(context, l10n) || !mounted) return;
+    _stopwatch.stop();
 
     final missedCountries =
         _countries
@@ -255,11 +260,12 @@ class CountriesMapPageState extends State<CountriesMapPage>
                       valueColor: AlwaysStoppedAnimation(colorScheme.primary),
                     ),
                   ),
-                  const SizedBox(height: 6),
                   Wrap(
                     alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     spacing: 12,
                     children: [
+                      QuizTimer(stopwatch: _stopwatch, l10n: l10n),
                       MapLegend(guessedColor, l10n.guessed),
                       if (!_quizFinished)
                         MapLegend(smallCountryColor, l10n.smallCountry),
