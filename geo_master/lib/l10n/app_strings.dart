@@ -58,6 +58,9 @@ class AppStrings {
   final String keepPlaying;
   final String missed;
   final String smallCountry;
+  final String zoomIn;
+  final String zoomOut;
+  final String resetMap;
   final String close;
   final String guessed;
   final String guessedAll;
@@ -188,6 +191,9 @@ class AppStrings {
     required this.keepPlaying,
     required this.missed,
     required this.smallCountry,
+    required this.zoomIn,
+    required this.zoomOut,
+    required this.resetMap,
     required this.close,
     required this.guessed,
     required this.guessedAll,
@@ -338,6 +344,9 @@ class AppStrings {
     keepPlaying: 'Keep playing',
     missed: 'Missed',
     smallCountry: 'Small country',
+    zoomIn: 'Zoom in',
+    zoomOut: 'Zoom out',
+    resetMap: 'Show the whole map',
     close: 'Close',
     guessed: 'Guessed',
     guessedAll: 'You guessed them all!',
@@ -476,6 +485,9 @@ class AppStrings {
     keepPlaying: 'Continuer à jouer',
     missed: 'Manqués',
     smallCountry: 'Petit pays',
+    zoomIn: 'Zoom avant',
+    zoomOut: 'Zoom arrière',
+    resetMap: 'Afficher toute la carte',
     close: 'Fermer',
     guessed: 'Trouvés',
     guessedAll: 'Tu les as tous trouvés !',
@@ -617,6 +629,9 @@ class AppStrings {
     keepPlaying: 'Seguir jugando',
     missed: 'Sin acertar',
     smallCountry: 'País pequeño',
+    zoomIn: 'Acercar',
+    zoomOut: 'Alejar',
+    resetMap: 'Ver todo el mapa',
     close: 'Cerrar',
     guessed: 'Acertados',
     guessedAll: '¡Los acertaste todos!',
@@ -757,6 +772,9 @@ class AppStrings {
     keepPlaying: 'Weiterspielen',
     missed: 'Verpasst',
     smallCountry: 'Kleines Land',
+    zoomIn: 'Vergrößern',
+    zoomOut: 'Verkleinern',
+    resetMap: 'Ganze Karte anzeigen',
     close: 'Schließen',
     guessed: 'Gefunden',
     guessedAll: 'Du hast alle gefunden!',
@@ -896,6 +914,9 @@ class AppStrings {
     keepPlaying: 'Continuar a jogar',
     missed: 'Em falta',
     smallCountry: 'País pequeno',
+    zoomIn: 'Aproximar',
+    zoomOut: 'Afastar',
+    resetMap: 'Ver o mapa todo',
     close: 'Fechar',
     guessed: 'Acertados',
     guessedAll: 'Acertaste em todos!',
@@ -1035,6 +1056,9 @@ class AppStrings {
     keepPlaying: 'Продолжить игру',
     missed: 'Пропущенные',
     smallCountry: 'Маленькая страна',
+    zoomIn: 'Приблизить',
+    zoomOut: 'Отдалить',
+    resetMap: 'Показать всю карту',
     close: 'Закрыть',
     guessed: 'Угаданные',
     guessedAll: 'Всё угадано!',
@@ -1169,6 +1193,9 @@ class AppStrings {
     keepPlaying: '続ける',
     missed: '未正解',
     smallCountry: '小さな国',
+    zoomIn: '拡大',
+    zoomOut: '縮小',
+    resetMap: '地図全体を表示',
     close: '閉じる',
     guessed: '正解済み',
     guessedAll: 'すべて正解しました！',

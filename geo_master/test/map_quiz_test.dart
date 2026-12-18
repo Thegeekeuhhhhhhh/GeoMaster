@@ -14,6 +14,7 @@ import 'package:geo_master/services/country_service.dart';
 import 'package:geo_master/services/us_states_service.dart';
 import 'package:geo_master/widgets/map_quiz.dart';
 import 'package:geo_master/widgets/small_country_dot_painter.dart';
+import 'package:path_drawing/path_drawing.dart';
 
 void main() {
   const lang = AppLanguage.english;
@@ -162,6 +163,19 @@ void main() {
       (Canvas canvas) => dots.paint(canvas, const Size(800, 600)),
       paints..circle(color: missedColor),
     );
+  });
+
+  testWidgets('the dot of Palestine is on the West Bank', (tester) async {
+    await open(tester, countries);
+    final dots = tester
+        .widgetList<CustomPaint>(find.byType(CustomPaint))
+        .map((p) => p.painter)
+        .whereType<SmallCountryDotPainter>()
+        .single;
+    final path = RegExp(
+      r'd="([^"]*)"\s+title="Palestinian',
+    ).firstMatch(File('assets/world_map.svg').readAsStringSync())!.group(1)!;
+    expect(parseSvgPathData(path).contains(dots.dotPositions['PS']!), isTrue);
   });
 
   testWidgets('a given up map fits a small phone with text at 200%', (

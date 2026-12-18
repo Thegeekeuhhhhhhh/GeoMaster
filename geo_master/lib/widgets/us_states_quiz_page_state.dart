@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:geo_master/l10n/app_strings.dart';
 import 'package:geo_master/models/us_state.dart';
 import 'package:geo_master/pages/us_states_quiz_page.dart';
 import 'package:geo_master/services/us_states_service.dart';
 import 'package:geo_master/widgets/auth_gate.dart';
 import 'package:geo_master/widgets/map_quiz.dart';
+import 'package:geo_master/widgets/zoomable_map.dart';
 
 class USStatesQuizPageState extends State<USStatesQuizPage> {
   int _score = 0;
@@ -300,10 +300,11 @@ class USStatesQuizPageState extends State<USStatesQuizPage> {
                     )
                   : Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 12),
-                      child: SvgPicture.string(
-                        _buildMapSvg(),
-                        fit: BoxFit.contain,
+                      child: ZoomableMap(
+                        svg: _buildMapSvg(),
+                        size: const Size(959, 593),
                         semanticsLabel: l10n.usMap,
+                        l10n: l10n,
                       ),
                     ),
             ),

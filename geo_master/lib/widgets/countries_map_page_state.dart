@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:geo_master/l10n/app_strings.dart';
 import 'package:geo_master/models/country.dart';
 import 'package:geo_master/pages/countries_map_page.dart';
@@ -8,6 +7,7 @@ import 'package:geo_master/services/country_service.dart';
 import 'package:geo_master/widgets/auth_gate.dart';
 import 'package:geo_master/widgets/map_quiz.dart';
 import 'package:geo_master/widgets/small_country_dot_painter.dart';
+import 'package:geo_master/widgets/zoomable_map.dart';
 import 'package:path_drawing/path_drawing.dart';
 import 'package:xml/xml.dart';
 
@@ -178,13 +178,18 @@ class CountriesMapPageState extends State<CountriesMapPage>
     "WS",
   };
 
+  static const _westBank = Offset(573.8, 368.8);
+
   Map<String, Offset> _computeSmallCountryDots(Map<String, Rect> bounds) {
     final validCodes = _countries.map((c) => c.cca2.toUpperCase()).toSet();
     final Map<String, Offset> dots = {};
     for (final entry in bounds.entries) {
       if (!validCodes.contains(entry.key)) continue;
       if (_forceSmallCountries.contains(entry.key)) {
-        dots[entry.key] = entry.value.center;
+        dots[entry.key] = entry.key == 'PS'
+            // The center between Gaza and the West Bank is in Israel.
+            ? _westBank
+            : entry.value.center;
       }
     }
     return dots;
@@ -381,7 +386,6 @@ class CountriesMapPageState extends State<CountriesMapPage>
     final colorScheme = _colorScheme;
     final progress =
         _correctCodes.length / (_countries.isEmpty ? 1 : _countries.length);
-    const svgViewBoxSize = Size(1009.6727, 665.96301);
 
     return PopScope(
       canPop: _resultsShown || (_score == 0 && !_quizFinished),
@@ -470,55 +474,18 @@ class CountriesMapPageState extends State<CountriesMapPage>
                     )
                   : Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 12),
-                      child: LayoutBuilder(
-                        builder: (context, constraints) {
-                          final scaleX =
-                              constraints.maxWidth / svgViewBoxSize.width;
-                          final scaleY =
-                              constraints.maxHeight / svgViewBoxSize.height;
-                          final scale = scaleX < scaleY ? scaleX : scaleY;
-
-                          final renderedW = svgViewBoxSize.width * scale;
-                          final renderedH = svgViewBoxSize.height * scale;
-                          final offsetX =
-                              (constraints.maxWidth - renderedW) / 2;
-                          final offsetY =
-                              (constraints.maxHeight - renderedH) / 2;
-
-                          return Stack(
-                            children: [
-                              Positioned(
-                                left: offsetX,
-                                top: offsetY,
-                                width: renderedW,
-                                height: renderedH,
-                                child: SvgPicture.string(
-                                  _cachedSvg!,
-                                  semanticsLabel: l10n.worldMap,
-                                  fit: BoxFit.fill,
-                                  alignment: Alignment.topLeft,
-                                ),
-                              ),
-                              AnimatedBuilder(
-                                animation: _pulseAnim,
-                                builder: (_, __) => CustomPaint(
-                                  size: Size(
-                                    constraints.maxWidth,
-                                    constraints.maxHeight,
-                                  ),
-                                  painter: SmallCountryDotPainter(
-                                    dotPositions: _smallCountryDots,
-                                    correctCodes: _correctCodes,
-                                    finished: _quizFinished,
-                                    pulseValue: _pulseAnim.value,
-                                    svgOffset: Offset(offsetX, offsetY),
-                                    svgScale: scale,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          );
-                        },
+                      child: ZoomableMap(
+                        svg: _cachedSvg!,
+                        size: const Size(1009.6727, 665.96301),
+                        semanticsLabel: l10n.worldMap,
+                        l10n: l10n,
+                        marks: (transform) => SmallCountryDotPainter(
+                          dotPositions: _smallCountryDots,
+                          correctCodes: _correctCodes,
+                          finished: _quizFinished,
+                          pulse: _pulseAnim,
+                          transform: transform,
+                        ),
                       ),
                     ),
             ),
