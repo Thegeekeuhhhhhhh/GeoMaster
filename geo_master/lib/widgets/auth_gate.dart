@@ -42,14 +42,18 @@ Future<void> savePendingScores(ScaffoldMessengerState messenger) async {
   );
 }
 
-/// Shows the result, saves the score (unless it was a [practice] game) and closes
-/// the quiz page itself: callers must not pop it again.
+/// Shows the result and saves the score, unless it was a [practice] game. Once
+/// it is saved, or the player chose not to, calls [onDone], which by default
+/// closes the quiz page: callers must not pop it again.
+///
+/// Completes once all of this is over, sign-in included.
 Future<void> saveScoreWithAuthGate({
   required BuildContext context,
   required String quizType,
   required int score,
   required int total,
   bool practice = false,
+  void Function(BuildContext context) onDone = _closeQuiz,
 }) async {
   if (!context.mounted) {
     return;
@@ -115,7 +119,7 @@ Future<void> saveScoreWithAuthGate({
   }
 
   if (practice) {
-    _closeQuiz(context);
+    onDone(context);
     return;
   }
 
@@ -125,20 +129,20 @@ Future<void> saveScoreWithAuthGate({
   Future<String> keepScore() =>
       ScoreService.keepScore(quizType: quizType, score: score, total: total);
 
-  Future<void> sendAndClose() async {
+  Future<void> sendAndFinish() async {
     await savePendingScores(messenger);
-    if (context.mounted) _closeQuiz(context);
+    if (context.mounted) onDone(context);
   }
 
   // Already logged in so it saves immediately and go back
   if (AuthService.isLoggedIn) {
     await keepScore();
-    await sendAndClose();
+    await sendAndFinish();
     return;
   }
 
   // Not logged in so it shows bottom sheet with login option
-  await showModalBottomSheet<void>(
+  final signsIn = await showModalBottomSheet<bool>(
     context: context,
     isScrollControlled: true,
     shape: const RoundedRectangleBorder(
@@ -181,30 +185,7 @@ Future<void> saveScoreWithAuthGate({
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24),
               child: ElevatedButton(
-                onPressed: () async {
-                  Navigator.pop(sheetContext);
-
-                  // Google, GitHub and Discord leave the app to sign in.
-                  final scoreId = await keepScore();
-
-                  if (!context.mounted) {
-                    return;
-                  }
-
-                  final didLogin = await Navigator.push<bool>(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => const AuthPage(isModal: false),
-                    ),
-                  );
-
-                  // If login succeeded, save score and pop the quiz page
-                  if (didLogin == true && AuthService.isLoggedIn) {
-                    await sendAndClose();
-                  } else {
-                    await ScoreService.dropPendingScore(scoreId);
-                  }
-                },
+                onPressed: () => Navigator.pop(sheetContext, true),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: scs.primary,
                   foregroundColor: scs.onPrimary,
@@ -221,10 +202,7 @@ Future<void> saveScoreWithAuthGate({
             ),
             const SizedBox(height: 12),
             TextButton(
-              onPressed: () {
-                Navigator.pop(sheetContext);
-                if (context.mounted) _closeQuiz(context);
-              },
+              onPressed: () => Navigator.pop(sheetContext, false),
               child: Text(
                 l10n.skipForNow,
                 style: TextStyle(color: scs.onSurfaceVariant),
@@ -236,4 +214,26 @@ Future<void> saveScoreWithAuthGate({
       );
     },
   );
+
+  // Null if the player closed the sheet, to stay on the quiz.
+  if (signsIn == null || !context.mounted) return;
+  if (!signsIn) {
+    onDone(context);
+    return;
+  }
+
+  // Google, GitHub and Discord leave the app to sign in.
+  final scoreId = await keepScore();
+  if (!context.mounted) return;
+
+  final didLogin = await Navigator.push<bool>(
+    context,
+    MaterialPageRoute(builder: (_) => const AuthPage(isModal: false)),
+  );
+
+  if (didLogin == true && AuthService.isLoggedIn) {
+    await sendAndFinish();
+  } else {
+    await ScoreService.dropPendingScore(scoreId);
+  }
 }

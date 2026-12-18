@@ -3,6 +3,7 @@ import 'package:geo_master/l10n/app_strings.dart';
 import 'package:geo_master/models/quiz_setup.dart';
 import 'package:geo_master/widgets/answer_choices.dart';
 import 'package:geo_master/widgets/auth_gate.dart';
+import 'package:geo_master/widgets/quiz_results.dart';
 
 class QuizQuestion {
   /// What the question is about: a flag, a name, ...
@@ -38,7 +39,7 @@ class NamePrompt extends StatelessWidget {
 }
 
 /// A multiple-choice quiz: asks the [questions] in random order, up to the
-/// number in the [setup].
+/// number in the [setup], then shows the mistakes.
 class ChoiceQuiz extends StatefulWidget {
   final String quizType;
   final String title;
@@ -46,7 +47,7 @@ class ChoiceQuiz extends StatefulWidget {
   /// The text shown under every prompt.
   final String instruction;
 
-  /// Read once, when the quiz opens.
+  /// Read again for each new game, to draw new choices.
   final Iterable<QuizQuestion> questions;
   final QuizSetup setup;
   final AppStrings l10n;
@@ -66,16 +67,41 @@ class ChoiceQuiz extends StatefulWidget {
 }
 
 class _ChoiceQuizState extends State<ChoiceQuiz> {
-  late final List<QuizQuestion> _questions;
-  int _currentIndex = 0;
-  int _score = 0;
-  int? _selectedAnswer;
+  late List<QuizQuestion> _questions;
+  late bool _practice;
+  late int _currentIndex;
+  late int _score;
+  late List<Mistake> _mistakes;
+  late int? _selectedAnswer;
+  late bool _finished;
+  bool _saving = false;
 
   @override
   void initState() {
     super.initState();
-    final all = widget.questions.toList()..shuffle();
-    _questions = all.take(widget.setup.questionCount ?? all.length).toList();
+    _startGame();
+  }
+
+  void _startGame() => _start(
+    widget.questions,
+    count: widget.setup.questionCount,
+    practice: !widget.setup.isStandard,
+  );
+
+  /// Asks [count] of the [questions], or all of them if null.
+  void _start(
+    Iterable<QuizQuestion> questions, {
+    int? count,
+    required bool practice,
+  }) {
+    final all = questions.toList()..shuffle();
+    _questions = all.take(count ?? all.length).toList();
+    _practice = practice;
+    _currentIndex = 0;
+    _score = 0;
+    _mistakes = [];
+    _selectedAnswer = null;
+    _finished = false;
   }
 
   QuizQuestion get _current => _questions[_currentIndex];
@@ -89,6 +115,8 @@ class _ChoiceQuizState extends State<ChoiceQuiz> {
       _selectedAnswer = index;
       if (index == _current.correctIndex) {
         _score++;
+      } else {
+        _mistakes.add((_current, index));
       }
     });
   }
@@ -99,16 +127,27 @@ class _ChoiceQuizState extends State<ChoiceQuiz> {
         _currentIndex++;
         _selectedAnswer = null;
       });
+    } else if (_practice) {
+      _showResults();
     } else {
-      await saveScoreWithAuthGate(
-        context: context,
-        quizType: widget.quizType,
-        score: _score,
-        total: _questions.length,
-        practice: !widget.setup.isStandard,
-      );
+      // Pressed again while a slow save is running.
+      if (_saving) return;
+      _saving = true;
+      try {
+        await saveScoreWithAuthGate(
+          context: context,
+          quizType: widget.quizType,
+          score: _score,
+          total: _questions.length,
+          onDone: (_) => _showResults(),
+        );
+      } finally {
+        _saving = false;
+      }
     }
   }
+
+  void _showResults() => setState(() => _finished = true);
 
   @override
   Widget build(BuildContext context) {
@@ -128,21 +167,36 @@ class _ChoiceQuizState extends State<ChoiceQuiz> {
           ),
         ),
         actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 16),
-            child: Center(
-              child: Text(
-                '${_currentIndex + 1} / ${_questions.length}',
-                style: TextStyle(
-                  color: colorScheme.onSurfaceVariant,
-                  fontSize: 14,
+          if (!_finished)
+            Padding(
+              padding: const EdgeInsets.only(right: 16),
+              child: Center(
+                child: Text(
+                  '${_currentIndex + 1} / ${_questions.length}',
+                  style: TextStyle(
+                    color: colorScheme.onSurfaceVariant,
+                    fontSize: 14,
+                  ),
                 ),
               ),
             ),
-          ),
         ],
       ),
-      body: _buildQuiz(colorScheme),
+      body: _finished
+          ? QuizResults(
+              score: _score,
+              total: _questions.length,
+              mistakes: _mistakes,
+              practice: _practice,
+              onPlayAgain: () => setState(_startGame),
+              onPracticeMistakes: () => setState(
+                () => _start([
+                  for (final (question, _) in _mistakes) question,
+                ], practice: true),
+              ),
+              l10n: widget.l10n,
+            )
+          : _buildQuiz(colorScheme),
     );
   }
 
