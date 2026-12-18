@@ -5,6 +5,7 @@ import 'package:geo_master/l10n/app_strings.dart';
 import 'package:geo_master/models/country.dart';
 import 'package:geo_master/pages/flags_quiz_page.dart';
 import 'package:geo_master/services/country_service.dart';
+import 'package:geo_master/services/quiz_choices.dart';
 import 'package:geo_master/widgets/answer_choices.dart';
 import 'package:geo_master/widgets/game_icon.dart';
 import 'package:geo_master/widgets/auth_gate.dart';
@@ -68,9 +69,7 @@ class FlagsQuizPageState extends State<FlagsQuizPage> {
   Country get _current => _quizPool[_currentIndex];
 
   void _buildChoices() {
-    final others = _allCountries.where((c) => c.cca3 != _current.cca3).toList()
-      ..shuffle(_random);
-    _choices = [...others.take(7), _current]..shuffle(_random);
+    _choices = buildChoices(_current, _allCountries, _random);
   }
 
   void _selectAnswer(int index) {
