@@ -9,6 +9,7 @@ import 'package:geo_master/pages/home_page.dart';
 import 'package:geo_master/pages/reset_password_page.dart';
 import 'package:geo_master/services/auth_service.dart';
 import 'package:geo_master/services/settings_service.dart';
+import 'package:geo_master/widgets/auth_gate.dart';
 
 Future<void> main() async {
   final binding = WidgetsFlutterBinding.ensureInitialized();
@@ -28,14 +29,16 @@ class GeoMasterApp extends StatefulWidget {
 }
 
 class _GeoMasterAppState extends State<GeoMasterApp> {
+  final _messengerKey = GlobalKey<ScaffoldMessengerState>();
   late final StreamSubscription<AuthUser?> _authSubscription;
   final _navigator = GlobalKey<NavigatorState>();
 
   @override
   void initState() {
     super.initState();
-    _authSubscription = AuthService.authStateStream.listen((_) {
+    _authSubscription = AuthService.authStateStream.listen((user) {
       setState(() {});
+      if (user != null) _savePendingScores();
     });
     final token = AuthService.resetToken;
     if (token != null) {
@@ -45,6 +48,13 @@ class _GeoMasterAppState extends State<GeoMasterApp> {
         );
       });
     }
+    // The session may just have been opened by Google, GitHub or Discord.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _savePendingScores());
+  }
+
+  void _savePendingScores() {
+    final messenger = _messengerKey.currentState;
+    if (messenger != null) savePendingScores(messenger);
   }
 
   @override
@@ -75,6 +85,7 @@ class _GeoMasterAppState extends State<GeoMasterApp> {
       title: 'GeoMaster',
       navigatorKey: _navigator,
       debugShowCheckedModeBanner: false,
+      scaffoldMessengerKey: _messengerKey,
       locale: Locale(language.localeCode),
       supportedLocales: [
         for (final lang in AppLanguage.values) Locale(lang.localeCode),

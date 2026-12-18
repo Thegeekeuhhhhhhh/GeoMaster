@@ -47,6 +47,7 @@ class AppStrings {
   final String continueButton;
   final String saveScoreTitle;
   final String skipForNow;
+  final String scoreNotSaved;
 
   // Map quizzes
   final String giveUp;
@@ -178,6 +179,7 @@ class AppStrings {
     required this.continueButton,
     required this.saveScoreTitle,
     required this.skipForNow,
+    required this.scoreNotSaved,
 
     required this.giveUp,
     required this.giveUpQuestion,
@@ -327,6 +329,8 @@ class AppStrings {
     continueButton: 'Continue',
     saveScoreTitle: 'Save your score?',
     skipForNow: 'Skip for now',
+    scoreNotSaved:
+        'Your score is not saved yet. It is kept on this device: try again now or later.',
 
     giveUp: 'Give Up',
     giveUpQuestion: 'Give up?',
@@ -465,6 +469,8 @@ class AppStrings {
     continueButton: 'Continuer',
     saveScoreTitle: 'Enregistrer ton score ?',
     skipForNow: 'Plus tard',
+    scoreNotSaved:
+        'Ton score n\'est pas encore enregistré. Il est gardé sur cet appareil : réessaie maintenant ou plus tard.',
 
     giveUp: 'Abandonner',
     giveUpQuestion: 'Abandonner la partie ?',
@@ -606,6 +612,8 @@ class AppStrings {
     continueButton: 'Continuar',
     saveScoreTitle: '¿Guardar tu puntuación?',
     skipForNow: 'Ahora no',
+    scoreNotSaved:
+        'Tu puntuación aún no está guardada. Se conserva en este dispositivo: inténtalo de nuevo ahora o más tarde.',
 
     giveUp: 'Rendirse',
     giveUpQuestion: '¿Rendirte?',
@@ -746,6 +754,8 @@ class AppStrings {
     continueButton: 'Weiter',
     saveScoreTitle: 'Deine Punkte speichern?',
     skipForNow: 'Jetzt nicht',
+    scoreNotSaved:
+        'Deine Punkte sind noch nicht gespeichert. Sie bleiben auf diesem Gerät: Versuche es jetzt oder später noch einmal.',
 
     giveUp: 'Aufgeben',
     giveUpQuestion: 'Wirklich aufgeben?',
@@ -885,6 +895,8 @@ class AppStrings {
     continueButton: 'Continuar',
     saveScoreTitle: 'Guardar a tua pontuação?',
     skipForNow: 'Agora não',
+    scoreNotSaved:
+        'A tua pontuação ainda não foi guardada. Fica neste dispositivo: tenta novamente agora ou mais tarde.',
 
     giveUp: 'Desistir',
     giveUpQuestion: 'Queres desistir?',
@@ -1025,6 +1037,8 @@ class AppStrings {
     continueButton: 'Продолжить',
     saveScoreTitle: 'Сохранить результат?',
     skipForNow: 'Не сейчас',
+    scoreNotSaved:
+        'Результат ещё не сохранён. Он остаётся на этом устройстве: попробуй ещё раз сейчас или позже.',
 
     giveUp: 'Сдаться',
     giveUpQuestion: 'Сдаться?',
@@ -1159,6 +1173,7 @@ class AppStrings {
     continueButton: '続ける',
     saveScoreTitle: 'スコアを保存しますか？',
     skipForNow: '今はしない',
+    scoreNotSaved: 'スコアはまだ保存されていません。この端末に残っているので、今すぐ、または後でもう一度お試しください。',
 
     giveUp: 'あきらめる',
     giveUpQuestion: 'あきらめますか？',

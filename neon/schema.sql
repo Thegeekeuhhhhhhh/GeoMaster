@@ -63,11 +63,31 @@ CREATE TABLE public.score_history (
     score integer NOT NULL,
     total integer NOT NULL,
     played_at timestamp with time zone DEFAULT now(),
+    -- Chosen by the app, so that sending the same score again is refused
+    client_id uuid,
+    CONSTRAINT score_history_user_id_client_id_key UNIQUE (user_id, client_id),
     CONSTRAINT score_history_valid CHECK (
         quiz_type IN ('flags', 'capitals', 'states', 'countries')
         AND total BETWEEN 1 AND 300 AND score BETWEEN 0 AND total)
 );
 CREATE INDEX score_history_user_played_idx ON public.score_history (user_id, played_at DESC);
+
+-- Saving a score is one write for the app: the best score follows by itself.
+CREATE FUNCTION public.update_best_score() RETURNS trigger
+LANGUAGE plpgsql SET search_path = '' AS $$
+BEGIN
+    INSERT INTO public.best_scores AS best (user_id, quiz_type, best_score, total, updated_at)
+    VALUES (NEW.user_id, NEW.quiz_type, NEW.score, NEW.total, now())
+    ON CONFLICT (user_id, quiz_type) DO UPDATE
+        SET best_score = EXCLUDED.best_score,
+            total = EXCLUDED.total,
+            updated_at = EXCLUDED.updated_at
+        WHERE best.best_score < EXCLUDED.best_score;
+    RETURN NULL;
+END $$;
+
+CREATE TRIGGER update_best_score AFTER INSERT ON public.score_history
+    FOR EACH ROW EXECUTE FUNCTION public.update_best_score();
 
 -- Access control for the Data API ------------------------------------------
 ALTER TABLE public.countries_data ENABLE ROW LEVEL SECURITY;
@@ -82,7 +102,7 @@ GRANT SELECT,
     INSERT (user_id, quiz_type, best_score, total, updated_at),
     UPDATE (user_id, quiz_type, best_score, total, updated_at)
     ON public.best_scores TO authenticated;
-GRANT SELECT, INSERT (user_id, quiz_type, score, total)
+GRANT SELECT, INSERT (user_id, quiz_type, score, total, client_id)
     ON public.score_history TO authenticated;
 
 CREATE POLICY "Enable read access for all users" ON public.countries_data
