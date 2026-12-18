@@ -15,6 +15,8 @@ Learn geography one quiz at a time. GeoMaster is a Flutter app backed by [Neon](
 - **Phone Codes:** click the country behind each calling code.
 - **Game options:** in Flags, Capitals and Countries, practice one continent. Flags and Capitals can also ask 10, 20 or all questions. Only the standard game (whole world, 20 questions) saves a score.
 - **Scores:** sign in to save your best scores and history.
+- **Leaderboard:** join with a public name you choose, compare your best scores in each quiz, and leave at any time. Equal scores are ranked by time.
+- **Quiz timer:** every quiz is timed. You can hide the timer.
 - **7 languages:** English, French, Spanish, German, Portuguese, Russian and Japanese.
 
 In the Countries quiz, answers count as you type, in any supported language. Shortcuts such as `USA` or `RDC` work too. If a shortcut also starts another country's name (`UK` / `Ukraine`), press Enter to confirm it.
@@ -83,6 +85,7 @@ INSERT INTO us_states_data SELECT * FROM jsonb_populate_recordset(NULL::us_state
 | `countries_data` | Countries and territories, with translations, capitals and aliases | [`countries_data.json`](data/countries_data.json) |
 | `us_states_data` | US states and their capitals | [`us_states_data.json`](data/us_states_data.json) |
 | `best_scores`, `score_history` | Player scores, readable only by their owner | Not exported |
+| `public_names` | Names of the players who joined the leaderboard. Everyone reads the leaderboard through the `leaderboard()` function | Not exported |
 
 ### Migrations
 

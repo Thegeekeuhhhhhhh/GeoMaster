@@ -5,6 +5,7 @@ import 'package:geo_master/pages/auth_page.dart';
 import 'package:geo_master/pages/capitals_quiz_page.dart';
 import 'package:geo_master/pages/countries_map_page.dart';
 import 'package:geo_master/pages/flags_quiz_page.dart';
+import 'package:geo_master/pages/leaderboard_page.dart';
 import 'package:geo_master/pages/neighbours_quiz_page.dart';
 import 'package:geo_master/pages/phone_codes_quiz_page.dart';
 import 'package:geo_master/pages/profile_page.dart';
@@ -218,7 +219,22 @@ class _HomePageState extends State<HomePage> {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 36),
+                  const SizedBox(height: 16),
+                  FilledButton.tonalIcon(
+                    onPressed: () async {
+                      await Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const LeaderboardPage(),
+                        ),
+                      );
+                      // The player may have signed in there.
+                      if (mounted) setState(() {});
+                    },
+                    icon: const Icon(Icons.leaderboard),
+                    label: Text(widget.l10n.leaderboard),
+                  ),
+                  const SizedBox(height: 28),
 
                   Semantics(
                     header: true,

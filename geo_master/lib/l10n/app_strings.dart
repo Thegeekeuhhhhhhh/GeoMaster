@@ -141,6 +141,22 @@ class AppStrings {
   final String recentAttempts;
   final String noAttempts;
 
+  // Leaderboard
+  final String leaderboard;
+  final String leaderboardEmpty;
+  final String notOnLeaderboard;
+  final String appearingAs;
+  final String signInToJoin;
+  final String joinLeaderboard;
+  final String leaveLeaderboard;
+  final String leaveLeaderboardWarning;
+  final String publicName;
+  final String publicNameHelp;
+  final String nameTaken;
+  final String nameRefused;
+  final String rank;
+  final String you;
+
   // Account
   final String showPassword;
   final String hidePassword;
@@ -164,6 +180,8 @@ class AppStrings {
   final String privacyAccount;
   final String privacyScoresTitle;
   final String privacyScores;
+  final String privacyLeaderboardTitle;
+  final String privacyLeaderboard;
   final String privacyDeviceTitle;
   final String privacyDevice;
   final String privacyServicesTitle;
@@ -299,6 +317,21 @@ class AppStrings {
     required this.recentAttempts,
     required this.noAttempts,
 
+    required this.leaderboard,
+    required this.leaderboardEmpty,
+    required this.notOnLeaderboard,
+    required this.appearingAs,
+    required this.signInToJoin,
+    required this.joinLeaderboard,
+    required this.leaveLeaderboard,
+    required this.leaveLeaderboardWarning,
+    required this.publicName,
+    required this.publicNameHelp,
+    required this.nameTaken,
+    required this.nameRefused,
+    required this.rank,
+    required this.you,
+
     required this.showPassword,
     required this.hidePassword,
     required this.forgotPassword,
@@ -321,6 +354,8 @@ class AppStrings {
     required this.privacyAccount,
     required this.privacyScoresTitle,
     required this.privacyScores,
+    required this.privacyLeaderboardTitle,
+    required this.privacyLeaderboard,
     required this.privacyDeviceTitle,
     required this.privacyDevice,
     required this.privacyServicesTitle,
@@ -493,6 +528,24 @@ class AppStrings {
     recentAttempts: 'Recent Attempts',
     noAttempts: 'No attempts yet.',
 
+    leaderboard: 'Leaderboard',
+    leaderboardEmpty: 'No one is on this leaderboard yet.',
+    notOnLeaderboard: 'You are not on the leaderboard.',
+    appearingAs: 'Your public name: {name}',
+    signInToJoin: 'Sign in if you want to appear on the leaderboard.',
+    joinLeaderboard: 'Join the leaderboard',
+    leaveLeaderboard: 'Leave the leaderboard',
+    leaveLeaderboardWarning:
+        'Your name and your scores will disappear from the leaderboard right away. Your scores stay on your profile.',
+    publicName: 'Public name',
+    publicNameHelp:
+        'Everyone will see this name, with your best score of each quiz, its time and its date. Do not use your full name. You can leave at any time.',
+    nameTaken: 'This name is already taken. Choose another one.',
+    nameRefused:
+        'This name can\'t be used. Choose 1 to 30 characters, without @ or invisible characters.',
+    rank: 'Rank',
+    you: 'You',
+
     showPassword: 'Show the password',
     hidePassword: 'Hide the password',
     forgotPassword: 'Forgot password?',
@@ -520,15 +573,18 @@ class AppStrings {
     privacyScoresTitle: 'Your scores',
     privacyScores:
         'When you finish a quiz while signed in, the quiz, your score, your time and the date are stored to show them on your profile. Scores of guests are not stored.',
+    privacyLeaderboardTitle: 'The leaderboard',
+    privacyLeaderboard:
+        'You are not on the leaderboard unless you join it and choose a public name. Then everyone, even without an account, can see that name with your best score of each quiz, its time and its date. Your email and your player name are never shown there.\n\nTo leave, open the leaderboard and choose "Leave the leaderboard". Your public name is deleted and you disappear from it right away.',
     privacyDeviceTitle: 'On your device',
     privacyDevice:
-        'Your browser keeps your sign-in, your language, your theme, whether you hide the timer and a copy of the quiz data. GeoMaster has no ads and no tracking tools.',
+        'Your browser keeps your sign-in, your language, your theme, whether you hide the timer, a copy of the quiz data and the scores that are not saved yet. GeoMaster has no ads and no tracking tools.',
     privacyServicesTitle: 'Where the data is',
     privacyServices:
         'Accounts and scores are in a Neon database in Frankfurt, Germany. Neon also sends the password emails. Vercel hosts the site, flagcdn.com provides the flags, and Google provides the fonts and a part of the app. Like any site, these services see your IP address.',
     privacyDeleteTitle: 'Delete your data',
     privacyDelete:
-        'Sign in, open your profile and choose "Delete my account". Your account, your sign-ins and your scores are deleted right away. A copy can stay in the database backups for a limited time.',
+        'Sign in, open your profile and choose "Delete my account". Your account, your sign-ins, your scores and your public name are deleted right away. A copy can stay in the database backups for a limited time.',
   );
 
   static const _fr = AppStrings(
@@ -675,6 +731,24 @@ class AppStrings {
     recentAttempts: 'Tentatives récentes',
     noAttempts: 'Aucune tentative pour l\'instant.',
 
+    leaderboard: 'Classement',
+    leaderboardEmpty: 'Personne n\'est encore dans ce classement.',
+    notOnLeaderboard: 'Tu n\'es pas dans le classement.',
+    appearingAs: 'Ton nom public : {name}',
+    signInToJoin: 'Connecte-toi si tu veux apparaître dans le classement.',
+    joinLeaderboard: 'Rejoindre le classement',
+    leaveLeaderboard: 'Quitter le classement',
+    leaveLeaderboardWarning:
+        'Ton nom et tes scores disparaîtront tout de suite du classement. Tes scores restent sur ton profil.',
+    publicName: 'Nom public',
+    publicNameHelp:
+        'Tout le monde verra ce nom, avec ton meilleur score à chaque quiz, son temps et sa date. N\'utilise pas ton nom complet. Tu peux quitter le classement à tout moment.',
+    nameTaken: 'Ce nom est déjà pris. Choisis-en un autre.',
+    nameRefused:
+        'Ce nom ne peut pas être utilisé. Choisis de 1 à 30 caractères, sans @ ni caractères invisibles.',
+    rank: 'Rang',
+    you: 'Toi',
+
     showPassword: 'Afficher le mot de passe',
     hidePassword: 'Masquer le mot de passe',
     forgotPassword: 'Mot de passe oublié ?',
@@ -703,15 +777,18 @@ class AppStrings {
     privacyScoresTitle: 'Tes scores',
     privacyScores:
         'Quand tu finis un quiz en étant connecté, le quiz, ton score, ton temps et la date sont enregistrés pour les afficher sur ton profil. Les scores des invités ne sont pas enregistrés.',
+    privacyLeaderboardTitle: 'Le classement',
+    privacyLeaderboard:
+        'Tu n\'es pas dans le classement, sauf si tu le rejoins et choisis un nom public. Tout le monde, même sans compte, peut alors voir ce nom avec ton meilleur score à chaque quiz, son temps et sa date. Ton e-mail et ton nom de joueur n\'y sont jamais affichés.\n\nPour le quitter, ouvre le classement et choisis « Quitter le classement ». Ton nom public est supprimé et tu disparais tout de suite du classement.',
     privacyDeviceTitle: 'Sur ton appareil',
     privacyDevice:
-        'Ton navigateur garde ta connexion, ta langue, ton thème, ton choix d\'afficher ou non le chronomètre et une copie des données des quiz. GeoMaster n\'a ni publicité ni outil de suivi.',
+        'Ton navigateur garde ta connexion, ta langue, ton thème, ton choix d\'afficher ou non le chronomètre, une copie des données des quiz et les scores pas encore enregistrés. GeoMaster n\'a ni publicité ni outil de suivi.',
     privacyServicesTitle: 'Où sont les données',
     privacyServices:
         'Les comptes et les scores sont dans une base de données Neon à Francfort, en Allemagne. Neon envoie aussi les e-mails de mot de passe. Vercel héberge le site, flagcdn.com fournit les drapeaux, et Google fournit les polices et une partie de l\'application. Comme pour tout site, ces services voient ton adresse IP.',
     privacyDeleteTitle: 'Supprimer tes données',
     privacyDelete:
-        'Connecte-toi, ouvre ton profil et choisis « Supprimer mon compte ». Ton compte, tes connexions et tes scores sont supprimés tout de suite. Une copie peut rester dans les sauvegardes de la base de données pendant un temps limité.',
+        'Connecte-toi, ouvre ton profil et choisis « Supprimer mon compte ». Ton compte, tes connexions, tes scores et ton nom public sont supprimés tout de suite. Une copie peut rester dans les sauvegardes de la base de données pendant un temps limité.',
   );
 
   static const _es = AppStrings(
@@ -857,6 +934,24 @@ class AppStrings {
     recentAttempts: 'Intentos recientes',
     noAttempts: 'Aún no hay intentos.',
 
+    leaderboard: 'Clasificación',
+    leaderboardEmpty: 'Todavía no hay nadie en esta clasificación.',
+    notOnLeaderboard: 'No estás en la clasificación.',
+    appearingAs: 'Tu nombre público: {name}',
+    signInToJoin: 'Inicia sesión si quieres aparecer en la clasificación.',
+    joinLeaderboard: 'Unirme a la clasificación',
+    leaveLeaderboard: 'Salir de la clasificación',
+    leaveLeaderboardWarning:
+        'Tu nombre y tus puntuaciones desaparecerán de la clasificación al momento. Tus puntuaciones siguen en tu perfil.',
+    publicName: 'Nombre público',
+    publicNameHelp:
+        'Todo el mundo verá este nombre, con tu mejor puntuación en cada quiz, su tiempo y su fecha. No uses tu nombre completo. Puedes salir en cualquier momento.',
+    nameTaken: 'Este nombre ya está en uso. Elige otro.',
+    nameRefused:
+        'Este nombre no se puede usar. Elige de 1 a 30 caracteres, sin @ ni caracteres invisibles.',
+    rank: 'Puesto',
+    you: 'Tú',
+
     showPassword: 'Mostrar la contraseña',
     hidePassword: 'Ocultar la contraseña',
     forgotPassword: '¿Olvidaste tu contraseña?',
@@ -885,15 +980,18 @@ class AppStrings {
     privacyScoresTitle: 'Tus puntuaciones',
     privacyScores:
         'Cuando terminas un quiz con la sesión iniciada, se guardan el quiz, tu puntuación, tu tiempo y la fecha para mostrarlos en tu perfil. Las puntuaciones de los invitados no se guardan.',
+    privacyLeaderboardTitle: 'La clasificación',
+    privacyLeaderboard:
+        'No estás en la clasificación, salvo si te unes y eliges un nombre público. Entonces todo el mundo, incluso sin cuenta, puede ver ese nombre con tu mejor puntuación en cada quiz, su tiempo y su fecha. Tu correo y tu nombre de jugador nunca aparecen ahí.\n\nPara salir, abre la clasificación y elige «Salir de la clasificación». Tu nombre público se elimina y desapareces al momento.',
     privacyDeviceTitle: 'En tu dispositivo',
     privacyDevice:
-        'Tu navegador guarda tu sesión, tu idioma, tu tema, si ocultas el cronómetro y una copia de los datos de los quiz. GeoMaster no tiene anuncios ni herramientas de seguimiento.',
+        'Tu navegador guarda tu sesión, tu idioma, tu tema, si ocultas el cronómetro, una copia de los datos de los quiz y las puntuaciones que aún no se han guardado. GeoMaster no tiene anuncios ni herramientas de seguimiento.',
     privacyServicesTitle: 'Dónde están los datos',
     privacyServices:
         'Las cuentas y las puntuaciones están en una base de datos de Neon en Fráncfort, Alemania. Neon también envía los correos de contraseña. Vercel aloja el sitio, flagcdn.com ofrece las banderas, y Google ofrece las fuentes y una parte de la aplicación. Como en cualquier sitio, estos servicios ven tu dirección IP.',
     privacyDeleteTitle: 'Eliminar tus datos',
     privacyDelete:
-        'Inicia sesión, abre tu perfil y elige «Eliminar mi cuenta». Tu cuenta, tus sesiones y tus puntuaciones se eliminan al momento. Una copia puede quedar en las copias de seguridad de la base de datos durante un tiempo limitado.',
+        'Inicia sesión, abre tu perfil y elige «Eliminar mi cuenta». Tu cuenta, tus sesiones, tus puntuaciones y tu nombre público se eliminan al momento. Una copia puede quedar en las copias de seguridad de la base de datos durante un tiempo limitado.',
   );
 
   static const _de = AppStrings(
@@ -1038,6 +1136,25 @@ class AppStrings {
     recentAttempts: 'Letzte Versuche',
     noAttempts: 'Noch keine Versuche.',
 
+    leaderboard: 'Rangliste',
+    leaderboardEmpty: 'Noch ist niemand auf dieser Rangliste.',
+    notOnLeaderboard: 'Du bist nicht auf der Rangliste.',
+    appearingAs: 'Dein öffentlicher Name: {name}',
+    signInToJoin:
+        'Melde dich an, wenn du auf der Rangliste erscheinen möchtest.',
+    joinLeaderboard: 'Der Rangliste beitreten',
+    leaveLeaderboard: 'Die Rangliste verlassen',
+    leaveLeaderboardWarning:
+        'Dein Name und deine Ergebnisse verschwinden sofort von der Rangliste. Deine Ergebnisse bleiben in deinem Profil.',
+    publicName: 'Öffentlicher Name',
+    publicNameHelp:
+        'Alle sehen diesen Namen, mit deinem besten Ergebnis in jedem Quiz, der Zeit und dem Datum. Verwende nicht deinen vollen Namen. Du kannst die Rangliste jederzeit verlassen.',
+    nameTaken: 'Dieser Name ist schon vergeben. Wähle einen anderen.',
+    nameRefused:
+        'Dieser Name kann nicht verwendet werden. Wähle 1 bis 30 Zeichen, ohne @ und ohne unsichtbare Zeichen.',
+    rank: 'Rang',
+    you: 'Du',
+
     showPassword: 'Passwort anzeigen',
     hidePassword: 'Passwort verbergen',
     forgotPassword: 'Passwort vergessen?',
@@ -1066,15 +1183,18 @@ class AppStrings {
     privacyScoresTitle: 'Deine Ergebnisse',
     privacyScores:
         'Wenn du angemeldet ein Quiz beendest, werden das Quiz, dein Ergebnis, deine Zeit und das Datum gespeichert, um sie in deinem Profil zu zeigen. Ergebnisse von Gästen werden nicht gespeichert.',
+    privacyLeaderboardTitle: 'Die Rangliste',
+    privacyLeaderboard:
+        'Du bist nicht auf der Rangliste, außer du trittst ihr bei und wählst einen öffentlichen Namen. Dann können alle, auch ohne Konto, diesen Namen mit deinem besten Ergebnis in jedem Quiz, der Zeit und dem Datum sehen. Deine E-Mail und dein Spielername werden dort nie angezeigt.\n\nUm sie zu verlassen, öffne die Rangliste und wähle „Die Rangliste verlassen“. Dein öffentlicher Name wird gelöscht und du verschwindest sofort von der Rangliste.',
     privacyDeviceTitle: 'Auf deinem Gerät',
     privacyDevice:
-        'Dein Browser behält deine Anmeldung, deine Sprache, dein Design, ob du die Stoppuhr ausblendest, und eine Kopie der Quizdaten. GeoMaster hat keine Werbung und keine Tracking-Werkzeuge.',
+        'Dein Browser behält deine Anmeldung, deine Sprache, dein Design, ob du die Stoppuhr ausblendest, eine Kopie der Quizdaten und die noch nicht gespeicherten Ergebnisse. GeoMaster hat keine Werbung und keine Tracking-Werkzeuge.',
     privacyServicesTitle: 'Wo die Daten sind',
     privacyServices:
         'Konten und Ergebnisse liegen in einer Neon-Datenbank in Frankfurt, Deutschland. Neon sendet auch die Passwort-E-Mails. Vercel hostet die Seite, flagcdn.com liefert die Flaggen, und Google liefert die Schriften und einen Teil der App. Wie bei jeder Website sehen diese Dienste deine IP-Adresse.',
     privacyDeleteTitle: 'Deine Daten löschen',
     privacyDelete:
-        'Melde dich an, öffne dein Profil und wähle „Mein Konto löschen“. Dein Konto, deine Anmeldungen und deine Ergebnisse werden sofort gelöscht. Eine Kopie kann für begrenzte Zeit in den Sicherungen der Datenbank bleiben.',
+        'Melde dich an, öffne dein Profil und wähle „Mein Konto löschen“. Dein Konto, deine Anmeldungen, deine Ergebnisse und dein öffentlicher Name werden sofort gelöscht. Eine Kopie kann für begrenzte Zeit in den Sicherungen der Datenbank bleiben.',
   );
 
   static const _pt = AppStrings(
@@ -1220,6 +1340,24 @@ class AppStrings {
     recentAttempts: 'Tentativas recentes',
     noAttempts: 'Ainda não há tentativas.',
 
+    leaderboard: 'Classificação',
+    leaderboardEmpty: 'Ainda não há ninguém nesta classificação.',
+    notOnLeaderboard: 'Não estás na classificação.',
+    appearingAs: 'O teu nome público: {name}',
+    signInToJoin: 'Inicia sessão se quiseres aparecer na classificação.',
+    joinLeaderboard: 'Entrar na classificação',
+    leaveLeaderboard: 'Sair da classificação',
+    leaveLeaderboardWarning:
+        'O teu nome e as tuas pontuações desaparecem de imediato da classificação. As tuas pontuações ficam no teu perfil.',
+    publicName: 'Nome público',
+    publicNameHelp:
+        'Toda a gente verá este nome, com a tua melhor pontuação em cada quiz, o seu tempo e a sua data. Não uses o teu nome completo. Podes sair a qualquer momento.',
+    nameTaken: 'Este nome já está a ser usado. Escolhe outro.',
+    nameRefused:
+        'Este nome não pode ser usado. Escolhe de 1 a 30 caracteres, sem @ nem caracteres invisíveis.',
+    rank: 'Posição',
+    you: 'Tu',
+
     showPassword: 'Mostrar a palavra-passe',
     hidePassword: 'Ocultar a palavra-passe',
     forgotPassword: 'Esqueceste-te da palavra-passe?',
@@ -1248,15 +1386,18 @@ class AppStrings {
     privacyScoresTitle: 'As tuas pontuações',
     privacyScores:
         'Quando terminas um quiz com a sessão iniciada, o quiz, a tua pontuação, o teu tempo e a data são guardados para os mostrar no teu perfil. As pontuações dos convidados não são guardadas.',
+    privacyLeaderboardTitle: 'A classificação',
+    privacyLeaderboard:
+        'Não estás na classificação, a não ser que entres e escolhas um nome público. Nesse caso, toda a gente, mesmo sem conta, pode ver esse nome com a tua melhor pontuação em cada quiz, o seu tempo e a sua data. O teu e-mail e o teu nome de jogador nunca aparecem lá.\n\nPara sair, abre a classificação e escolhe «Sair da classificação». O teu nome público é eliminado e desapareces de imediato.',
     privacyDeviceTitle: 'No teu dispositivo',
     privacyDevice:
-        'O teu navegador guarda a tua sessão, o teu idioma, o teu tema, se ocultas o cronómetro e uma cópia dos dados dos quizzes. O GeoMaster não tem publicidade nem ferramentas de rastreio.',
+        'O teu navegador guarda a tua sessão, o teu idioma, o teu tema, se ocultas o cronómetro, uma cópia dos dados dos quizzes e as pontuações ainda não guardadas. O GeoMaster não tem publicidade nem ferramentas de rastreio.',
     privacyServicesTitle: 'Onde estão os dados',
     privacyServices:
         'As contas e as pontuações estão numa base de dados Neon em Frankfurt, na Alemanha. A Neon também envia os e-mails de palavra-passe. A Vercel aloja o site, o flagcdn.com fornece as bandeiras, e a Google fornece os tipos de letra e uma parte da aplicação. Como em qualquer site, estes serviços veem o teu endereço IP.',
     privacyDeleteTitle: 'Eliminar os teus dados',
     privacyDelete:
-        'Inicia sessão, abre o teu perfil e escolhe «Eliminar a minha conta». A tua conta, as tuas sessões e as tuas pontuações são eliminadas de imediato. Uma cópia pode ficar nas cópias de segurança da base de dados durante um tempo limitado.',
+        'Inicia sessão, abre o teu perfil e escolhe «Eliminar a minha conta». A tua conta, as tuas sessões, as tuas pontuações e o teu nome público são eliminados de imediato. Uma cópia pode ficar nas cópias de segurança da base de dados durante um tempo limitado.',
   );
 
   static const _ru = AppStrings(
@@ -1397,6 +1538,24 @@ class AppStrings {
     recentAttempts: 'Последние попытки',
     noAttempts: 'Попыток пока нет.',
 
+    leaderboard: 'Таблица лидеров',
+    leaderboardEmpty: 'В этой таблице пока никого нет.',
+    notOnLeaderboard: 'Тебя нет в таблице лидеров.',
+    appearingAs: 'Твоё публичное имя: {name}',
+    signInToJoin: 'Войди, если хочешь появиться в таблице лидеров.',
+    joinLeaderboard: 'Вступить в таблицу лидеров',
+    leaveLeaderboard: 'Выйти из таблицы лидеров',
+    leaveLeaderboardWarning:
+        'Твоё имя и результаты сразу исчезнут из таблицы лидеров. Результаты останутся в твоём профиле.',
+    publicName: 'Публичное имя',
+    publicNameHelp:
+        'Это имя увидят все, вместе с твоим лучшим результатом в каждой викторине, его временем и датой. Не указывай своё полное имя. Выйти можно в любой момент.',
+    nameTaken: 'Это имя уже занято. Выбери другое.',
+    nameRefused:
+        'Это имя нельзя использовать. Выбери от 1 до 30 символов, без @ и невидимых символов.',
+    rank: 'Место',
+    you: 'Ты',
+
     showPassword: 'Показать пароль',
     hidePassword: 'Скрыть пароль',
     forgotPassword: 'Не помнишь пароль?',
@@ -1423,15 +1582,18 @@ class AppStrings {
     privacyScoresTitle: 'Твои результаты',
     privacyScores:
         'Когда ты заканчиваешь викторину, войдя в аккаунт, викторина, результат, время и дата сохраняются, чтобы показать их в профиле. Результаты гостей не сохраняются.',
+    privacyLeaderboardTitle: 'Таблица лидеров',
+    privacyLeaderboard:
+        'Тебя нет в таблице лидеров, пока ты не вступишь в неё и не выберешь публичное имя. Тогда все, даже без аккаунта, увидят это имя с твоим лучшим результатом в каждой викторине, его временем и датой. Твоя почта и имя игрока там никогда не показываются.\n\nЧтобы выйти, открой таблицу лидеров и выбери «Выйти из таблицы лидеров». Публичное имя удаляется, и ты сразу исчезаешь из таблицы.',
     privacyDeviceTitle: 'На твоём устройстве',
     privacyDevice:
-        'Браузер хранит твой вход, язык, тему, выбор, показывать ли секундомер, и копию данных викторин. В GeoMaster нет рекламы и средств слежения.',
+        'Браузер хранит твой вход, язык, тему, выбор, показывать ли секундомер, копию данных викторин и ещё не сохранённые результаты. В GeoMaster нет рекламы и средств слежения.',
     privacyServicesTitle: 'Где хранятся данные',
     privacyServices:
         'Аккаунты и результаты хранятся в базе данных Neon во Франкфурте, Германия. Neon также отправляет письма для смены пароля. Сайт размещён на Vercel, флаги предоставляет flagcdn.com, а шрифты и часть приложения — Google. Как и на любом сайте, эти сервисы видят твой IP-адрес.',
     privacyDeleteTitle: 'Удалить данные',
     privacyDelete:
-        'Войди, открой профиль и выбери «Удалить мой аккаунт». Аккаунт, данные о входах и результаты удаляются сразу. Копия может ограниченное время оставаться в резервных копиях базы данных.',
+        'Войди, открой профиль и выбери «Удалить мой аккаунт». Аккаунт, данные о входах, результаты и публичное имя удаляются сразу. Копия может ограниченное время оставаться в резервных копиях базы данных.',
   );
 
   static const _ja = AppStrings(
@@ -1571,6 +1733,22 @@ class AppStrings {
     recentAttempts: '最近の挑戦',
     noAttempts: 'まだ挑戦していません。',
 
+    leaderboard: 'ランキング',
+    leaderboardEmpty: 'このランキングにはまだ誰もいません。',
+    notOnLeaderboard: 'ランキングに参加していません。',
+    appearingAs: '公開名: {name}',
+    signInToJoin: 'ランキングに参加するには、ログインしてください。',
+    joinLeaderboard: 'ランキングに参加する',
+    leaveLeaderboard: 'ランキングから抜ける',
+    leaveLeaderboardWarning: 'あなたの名前とスコアはすぐにランキングから消えます。スコアはプロフィールに残ります。',
+    publicName: '公開名',
+    publicNameHelp:
+        'この名前は、各クイズのベストスコア、タイム、日付と一緒に全員に公開されます。本名は使わないでください。いつでも抜けることができます。',
+    nameTaken: 'この名前はすでに使われています。別の名前を選んでください。',
+    nameRefused: 'この名前は使えません。@や見えない文字を含まない、1〜30文字の名前を選んでください。',
+    rank: '順位',
+    you: 'あなた',
+
     showPassword: 'パスワードを表示',
     hidePassword: 'パスワードを隠す',
     forgotPassword: 'パスワードを忘れた場合',
@@ -1595,14 +1773,17 @@ class AppStrings {
     privacyScoresTitle: 'スコア',
     privacyScores:
         'ログインしてクイズを終えると、プロフィールに表示するために、クイズの種類、スコア、タイム、日付が保存されます。ゲストのスコアは保存されません。',
+    privacyLeaderboardTitle: 'ランキング',
+    privacyLeaderboard:
+        '参加して公開名を選ばない限り、ランキングには表示されません。参加すると、その名前と各クイズのベストスコア、タイム、日付が、アカウントのない人を含む全員に公開されます。メールアドレスとプレイヤー名が表示されることはありません。\n\n抜けるには、ランキングを開いて「ランキングから抜ける」を選んでください。公開名は削除され、すぐにランキングから消えます。',
     privacyDeviceTitle: 'お使いの端末',
     privacyDevice:
-        'ブラウザには、ログイン状態、言語、テーマ、タイマーの表示設定、クイズのデータのコピーが保存されます。GeoMasterには広告も追跡ツールもありません。',
+        'ブラウザには、ログイン状態、言語、テーマ、タイマーの表示設定、クイズのデータのコピー、まだ保存されていないスコアが保存されます。GeoMasterには広告も追跡ツールもありません。',
     privacyServicesTitle: 'データの保存場所',
     privacyServices:
         'アカウントとスコアは、ドイツのフランクフルトにあるNeonのデータベースに保存されます。パスワードのメールもNeonが送信します。サイトはVercelで公開され、国旗はflagcdn.com、フォントとアプリの一部はGoogleから提供されます。ほかのサイトと同じように、これらのサービスにはIPアドレスが伝わります。',
     privacyDeleteTitle: 'データの削除',
     privacyDelete:
-        'ログインしてプロフィールを開き、「アカウントを削除」を選んでください。アカウント、ログイン情報、スコアはすぐに削除されます。データベースのバックアップには、一定期間コピーが残ることがあります。',
+        'ログインしてプロフィールを開き、「アカウントを削除」を選んでください。アカウント、ログイン情報、スコア、公開名はすぐに削除されます。データベースのバックアップには、一定期間コピーが残ることがあります。',
   );
 }

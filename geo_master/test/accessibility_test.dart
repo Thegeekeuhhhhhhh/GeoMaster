@@ -13,6 +13,7 @@ import 'package:geo_master/pages/capitals_quiz_page.dart';
 import 'package:geo_master/pages/countries_map_page.dart';
 import 'package:geo_master/pages/flags_quiz_page.dart';
 import 'package:geo_master/pages/home_page.dart';
+import 'package:geo_master/pages/leaderboard_page.dart';
 import 'package:geo_master/pages/phone_codes_quiz_page.dart';
 import 'package:geo_master/pages/privacy_page.dart';
 import 'package:geo_master/pages/profile_page.dart';
@@ -71,6 +72,8 @@ void main() {
     'new password': const ResetPasswordPage(token: 'abc'),
     'profile': const ProfilePage(),
     'privacy': const PrivacyPage(),
+    // Without a server: leaderboard_test.dart does the same with players.
+    'leaderboard': const LeaderboardPage(),
     'flags': const FlagsQuizPage(language: lang),
     'capitals': const CapitalsQuizPage(language: lang),
     'neighbours': const NeighboursQuizPage(language: lang),
