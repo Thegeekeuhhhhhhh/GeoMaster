@@ -13,6 +13,7 @@ import 'package:geo_master/pages/capitals_quiz_page.dart';
 import 'package:geo_master/pages/countries_map_page.dart';
 import 'package:geo_master/pages/flags_quiz_page.dart';
 import 'package:geo_master/pages/home_page.dart';
+import 'package:geo_master/pages/phone_codes_quiz_page.dart';
 import 'package:geo_master/pages/privacy_page.dart';
 import 'package:geo_master/pages/profile_page.dart';
 import 'package:geo_master/pages/reset_password_page.dart';
@@ -95,6 +96,7 @@ void main() {
       ),
     ),
     'countries': const CountriesMapPage(language: lang),
+    'phone codes': const PhoneCodesQuizPage(language: lang),
     'states': const USStatesQuizPage(language: lang),
   };
 

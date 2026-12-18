@@ -12,6 +12,7 @@ Learn geography one quiz at a time. GeoMaster is a Flutter app backed by [Neon](
 - **US State Capitals:** match a state to its capital.
 - **Countries:** type every country you can and watch the map fill in.
 - **US States:** type every state on the US map.
+- **Phone Codes:** click the country behind each calling code.
 - **Game options:** in Flags, Capitals and Countries, practice one continent. Flags and Capitals can also ask 10, 20 or all questions. Only the standard game (whole world, 20 questions) saves a score.
 - **Scores:** sign in to save your best scores and history.
 - **7 languages:** English, French, Spanish, German, Portuguese, Russian and Japanese.

@@ -56,7 +56,7 @@ CREATE TABLE public.best_scores (
     updated_at timestamp with time zone DEFAULT now(),
     CONSTRAINT best_scores_user_id_quiz_type_key UNIQUE (user_id, quiz_type),
     CONSTRAINT best_scores_valid CHECK (
-        quiz_type IN ('flags', 'capitals', 'states', 'countries', 'neighbours', 'us_capitals')
+        quiz_type IN ('flags', 'capitals', 'states', 'countries', 'neighbours', 'us_capitals', 'phone_codes')
         AND total BETWEEN 1 AND 300 AND best_score BETWEEN 0 AND total)
 );
 
@@ -72,7 +72,7 @@ CREATE TABLE public.score_history (
     client_id uuid,
     CONSTRAINT score_history_user_id_client_id_key UNIQUE (user_id, client_id),
     CONSTRAINT score_history_valid CHECK (
-        quiz_type IN ('flags', 'capitals', 'states', 'countries', 'neighbours', 'us_capitals')
+        quiz_type IN ('flags', 'capitals', 'states', 'countries', 'neighbours', 'us_capitals', 'phone_codes')
         AND total BETWEEN 1 AND 300 AND score BETWEEN 0 AND total)
 );
 CREATE INDEX score_history_user_played_idx ON public.score_history (user_id, played_at DESC);

@@ -3,13 +3,13 @@ import 'package:flutter/services.dart';
 import 'package:geo_master/l10n/app_strings.dart';
 import 'package:geo_master/models/country.dart';
 import 'package:geo_master/pages/countries_map_page.dart';
+import 'package:geo_master/services/country_names.dart';
 import 'package:geo_master/services/country_service.dart';
 import 'package:geo_master/widgets/auth_gate.dart';
 import 'package:geo_master/widgets/map_quiz.dart';
 import 'package:geo_master/widgets/small_country_dot_painter.dart';
+import 'package:geo_master/widgets/world_map.dart';
 import 'package:geo_master/widgets/zoomable_map.dart';
-import 'package:path_drawing/path_drawing.dart';
-import 'package:xml/xml.dart';
 
 class CountriesMapPageState extends State<CountriesMapPage>
     with SingleTickerProviderStateMixin {
@@ -21,6 +21,7 @@ class CountriesMapPageState extends State<CountriesMapPage>
   late AnimationController _pulseController;
   late Animation<double> _pulseAnim;
 
+  WorldMap? _map;
   String? _cachedSvg;
 
   final TextEditingController _textController = TextEditingController();
@@ -30,39 +31,14 @@ class CountriesMapPageState extends State<CountriesMapPage>
   bool _resultsShown = false;
 
   late final l10n = AppStrings.of(widget.language);
-
-  final Map<String, Country> _byTrimmedName = {};
-  final Map<String, Country> _byShortName = {};
-  final Map<String, Country> _byAlias = {};
-
-  void _buildLookups() {
-    for (final c in _countries) {
-      _byTrimmedName[c.trimmedName] = c;
-      _byTrimmedName[Country.normalize(c.nameIn(widget.language))] = c;
-      for (final alias in c.aliases) {
-        _byAlias[Country.normalize(alias)] = c;
-      }
-      if (c.shortName.isNotEmpty) {
-        _byShortName[c.shortName] = c;
-      }
-    }
-
-    for (final entry in CountryService.countryNames.entries) {
-      final normalizedAlias = entry.key;
-      final country = entry.value;
-
-      if (_countries.any((c) => c.cca2 == country.cca2)) {
-        _byTrimmedName.putIfAbsent(normalizedAlias, () => country);
-      }
-    }
-  }
+  late final CountryNames _names;
 
   @override
   void initState() {
     super.initState();
     final temp = CountryService.memory ?? [];
     _countries = temp.where(widget.setup.includes).toList();
-    _buildLookups();
+    _names = CountryNames(_countries, widget.language);
 
     _pulseController = AnimationController(
       vsync: this,
@@ -96,199 +72,35 @@ class CountriesMapPageState extends State<CountriesMapPage>
 
   ColorScheme get _colorScheme => Theme.of(context).colorScheme;
 
-  Map<String, Offset> _smallCountryDots = {};
-
   Future<void> _loadSvg() async {
-    var raw = await rootBundle.loadString('assets/world_map.svg');
+    final raw = await rootBundle.loadString(WorldMap.asset);
     if (!mounted) return;
-    raw = _inlineCssToAttributes(raw);
-
-    final bounds = _parseCountryBounds(raw);
-    final dots = _computeSmallCountryDots(bounds);
-
-    final initialSvg = _buildSvgFromScratch(raw);
-
     setState(() {
-      _cachedSvg = initialSvg;
-      _smallCountryDots = dots;
-    });
-  }
-
-  Map<String, Rect> _parseCountryBounds(String svgRaw) {
-    final doc = XmlDocument.parse(svgRaw);
-    final Map<String, Rect> bounds = {};
-
-    for (final path in doc.findAllElements('path')) {
-      final id = path.getAttribute('id');
-      final d = path.getAttribute('d');
-      if (id == null || d == null) continue;
-
-      try {
-        final rect = parseSvgPathData(d).getBounds();
-        if (rect.isEmpty) continue;
-        final key = id.toUpperCase();
-        bounds[key] = bounds.containsKey(key)
-            ? bounds[key]!.expandToInclude(rect)
-            : rect;
-      } catch (_) {}
-    }
-
-    return bounds;
-  }
-
-  static const Set<String> _forceSmallCountries = {
-    "AD",
-    "AG",
-    "BB",
-    "BH",
-    "BN",
-    "BS",
-    "CV",
-    "CY",
-    "DM",
-    "FJ",
-    "FM",
-    "GD",
-    "KI",
-    "KM",
-    "KN",
-    "LC",
-    "LI",
-    "LU",
-    "MC",
-    "MH",
-    "MT",
-    "MU",
-    "MV",
-    "NR",
-    "PS",
-    "PW",
-    "SB",
-    "SC",
-    "SG",
-    "SM",
-    "ST",
-    "TL",
-    "TO",
-    "TT",
-    "TV",
-    "VA",
-    "VC",
-    "VU",
-    "WS",
-  };
-
-  static const _westBank = Offset(573.8, 368.8);
-
-  Map<String, Offset> _computeSmallCountryDots(Map<String, Rect> bounds) {
-    final validCodes = _countries.map((c) => c.cca2.toUpperCase()).toSet();
-    final Map<String, Offset> dots = {};
-    for (final entry in bounds.entries) {
-      if (!validCodes.contains(entry.key)) continue;
-      if (_forceSmallCountries.contains(entry.key)) {
-        dots[entry.key] = entry.key == 'PS'
-            // The center between Gaza and the West Bank is in Israel.
-            ? _westBank
-            : entry.value.center;
-      }
-    }
-    return dots;
-  }
-
-  String _inlineCssToAttributes(String svg) {
-    svg = svg.replaceAll(RegExp(r'/\*.*?\*/', dotAll: true), '');
-    final styleRegex = RegExp(
-      r'\.([\w]+)\s*\{[^}]*fill\s*:\s*(#[0-9a-fA-F]+)[^}]*\}',
-    );
-
-    final Map<String, String> classFills = {};
-    for (final match in styleRegex.allMatches(svg)) {
-      classFills[match.group(1)!] = match.group(2)!;
-    }
-
-    final defaultFill = classFills['state'] ?? '#D0D0D0';
-    svg = svg.replaceAll(RegExp(r'<style[^>]*>.*?</style>', dotAll: true), '');
-
-    svg = svg.replaceAllMapped(RegExp(r'<path class="([\w\s]+)"'), (match) {
-      final classes = match.group(1)!.trim().split(RegExp(r'\s+'));
-      String fill = defaultFill;
-      for (final cls in classes) {
-        if (classFills.containsKey(cls) && cls != 'state') {
-          fill = classFills[cls]!;
-          break;
+      final map = _map = WorldMap(raw, _countries, _colorScheme);
+      _cachedSvg = map.svg;
+      // The player can type before the map is ready.
+      for (final country in _countries) {
+        if (_correctCodes.contains(country.cca2.toLowerCase())) {
+          _patchCachedSvg(country.cca2, guessedColor);
+        } else if (_quizFinished) {
+          _patchCachedSvg(country.cca2, missedColor);
         }
       }
-      return '<path fill="$fill" class="${classes.join(' ')}"';
     });
-
-    return svg;
-  }
-
-  String get _unguessedCountryHex {
-    return _colorScheme.surfaceContainerHighest.svgHex;
-  }
-
-  // Builds the full SVG string from scratch, only called once
-  String _buildSvgFromScratch(String base) {
-    var svg = base;
-    final unguessedHex = _unguessedCountryHex;
-    const stroke =
-        'stroke="#000000" stroke-width="0.4" stroke-linejoin="round"';
-
-    for (final state in _countries) {
-      final code = state.cca2.toUpperCase();
-      final fill = _correctCodes.contains(state.cca2.toLowerCase())
-          ? guessedColor.svgHex
-          : _quizFinished
-          ? missedColor.svgHex
-          : unguessedHex;
-
-      svg = svg.replaceFirst(
-        'id="$code" fill="#D0D0D0"',
-        'id="$code" fill="$fill" $stroke',
-      );
-      svg = svg.replaceFirst(
-        'id="$code" />',
-        'id="$code" fill="$fill" $stroke />',
-      );
-    }
-
-    // What is left is out of play: a faint outline, like the sea inside.
-    return svg.replaceAllMapped(
-      RegExp(r'(id="\w+") />'),
-      (path) =>
-          '${path[1]} fill="${_colorScheme.surface.svgHex}" '
-          'stroke="${_colorScheme.outlineVariant.svgHex}" stroke-width="0.4" />',
-    );
   }
 
   void _patchCachedSvg(String cca2, Color color) {
     if (_cachedSvg == null) return;
-    final code = cca2.toUpperCase();
-    const stroke =
-        'stroke="#000000" stroke-width="0.4" stroke-linejoin="round"';
-    final fill = color.svgHex;
-    final unguessedHex = _unguessedCountryHex;
-
-    var svg = _cachedSvg!;
-    svg = svg.replaceFirst(
-      'id="$code" fill="$unguessedHex" $stroke',
-      'id="$code" fill="$fill" $stroke',
-    );
-    svg = svg.replaceFirst(
-      'id="$code" fill="$unguessedHex" $stroke />',
-      'id="$code" fill="$fill" $stroke />',
-    );
-    _cachedSvg = svg;
+    _cachedSvg = _map!.colored(_cachedSvg!, cca2, color);
   }
 
   /// "uk" also starts "ukraine": such an alias only counts once submitted.
-  bool _startsAnotherCountry(String input, Country match) =>
-      _byTrimmedName.entries.any(
-        (e) =>
-            e.key.startsWith(input) &&
-            e.value.cca2 != match.cca2 &&
-            !_correctCodes.contains(e.value.cca2.toLowerCase()),
+  bool _startsAnotherCountry(String input, Country match) => _names
+      .startingWith(input)
+      .any(
+        (c) =>
+            c.cca2 != match.cca2 &&
+            !_correctCodes.contains(c.cca2.toLowerCase()),
       );
 
   Future<void> _onTextChanged(String value, {bool submitted = false}) async {
@@ -296,9 +108,9 @@ class CountriesMapPageState extends State<CountriesMapPage>
 
     final normalized = Country.normalize(value);
 
-    Country? match = _byTrimmedName[normalized] ?? _byShortName[normalized];
+    Country? match = _names.byName(normalized);
     if (match == null) {
-      match = _byAlias[normalized];
+      match = _names.byAlias(normalized);
       if (match != null &&
           !submitted &&
           _startsAnotherCountry(normalized, match)) {
@@ -483,11 +295,11 @@ class CountriesMapPageState extends State<CountriesMapPage>
                       padding: const EdgeInsets.symmetric(horizontal: 12),
                       child: ZoomableMap(
                         svg: _cachedSvg!,
-                        size: const Size(1009.6727, 665.96301),
+                        size: WorldMap.size,
                         semanticsLabel: l10n.worldMap,
                         l10n: l10n,
                         marks: (transform) => SmallCountryDotPainter(
-                          dotPositions: _smallCountryDots,
+                          dotPositions: _map!.dots,
                           correctCodes: _correctCodes,
                           finished: _quizFinished,
                           pulse: _pulseAnim,

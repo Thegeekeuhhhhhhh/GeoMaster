@@ -5,6 +5,8 @@ import 'package:geo_master/l10n/app_strings.dart';
 // color-blind players can tell them apart, on light and dark backgrounds.
 const guessedColor = Color(0xFF22C55E);
 const missedColor = Color(0xFFB020BF);
+// Only used with a cross and a text, next to guessedColor.
+const wrongColor = Color(0xFFB91C1C);
 const smallCountryColor = Color(0xFFF59E0B);
 
 extension SvgHex on Color {

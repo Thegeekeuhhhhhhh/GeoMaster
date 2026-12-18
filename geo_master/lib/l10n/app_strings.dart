@@ -25,6 +25,8 @@ class AppStrings {
   final String usCapitalsDesc;
   final String mapGuessTitle;
   final String mapGuessDescription;
+  final String phoneCodesTitle;
+  final String phoneCodesDesc;
 
   // Quiz
   final String quizTitle;
@@ -32,6 +34,7 @@ class AppStrings {
   final String capitalsQuestion;
   final String neighboursQuestion;
   final String usCapitalsQuestion;
+  final String phoneCodesQuestion;
   final String score;
   final String next;
   final String seeResults;
@@ -81,6 +84,8 @@ class AppStrings {
   final String countryHint;
   final String countryName;
   final String countryExample;
+  final String unknownCountry;
+  final String submitAnswer;
   final String usMap;
   final String statesMissed;
   final String stateHint;
@@ -184,12 +189,15 @@ class AppStrings {
     required this.usCapitalsDesc,
     required this.mapGuessTitle,
     required this.mapGuessDescription,
+    required this.phoneCodesTitle,
+    required this.phoneCodesDesc,
 
     required this.quizTitle,
     required this.quizQuestion,
     required this.capitalsQuestion,
     required this.neighboursQuestion,
     required this.usCapitalsQuestion,
+    required this.phoneCodesQuestion,
     required this.score,
     required this.next,
     required this.seeResults,
@@ -236,6 +244,8 @@ class AppStrings {
     required this.countryHint,
     required this.countryName,
     required this.countryExample,
+    required this.unknownCountry,
+    required this.submitAnswer,
     required this.usMap,
     required this.statesMissed,
     required this.stateHint,
@@ -356,12 +366,16 @@ class AppStrings {
     usCapitalsDesc: 'Match each state to its capital.',
     mapGuessTitle: 'Countries',
     mapGuessDescription: 'Find every country on the map',
+    phoneCodesTitle: 'Phone Codes',
+    phoneCodesDesc: 'Find the country behind each calling code.',
 
     quizTitle: 'Flags of the World',
     quizQuestion: 'Which country does this flag belong to?',
     capitalsQuestion: 'What is the capital of this country?',
     neighboursQuestion: 'Which of these countries shares a border with it?',
     usCapitalsQuestion: 'What is the capital of this state?',
+    phoneCodesQuestion:
+        'Click a country with this calling code, or type its name.',
     score: 'Score',
     next: 'Next →',
     seeResults: 'See Results',
@@ -410,6 +424,8 @@ class AppStrings {
     countryHint: 'Type the name of any country',
     countryName: 'Country name',
     countryExample: 'e.g. France',
+    unknownCountry: 'No country found with this name.',
+    submitAnswer: 'Submit the answer',
     usMap: 'Map of the US states',
     statesMissed: 'States you missed',
     stateHint: 'Type the name of any US state',
@@ -527,12 +543,16 @@ class AppStrings {
     usCapitalsDesc: 'Associe chaque État à sa capitale.',
     mapGuessTitle: 'Pays du monde',
     mapGuessDescription: 'Trouve tous les pays sur la carte',
+    phoneCodesTitle: 'Indicatifs téléphoniques',
+    phoneCodesDesc: 'Trouve le pays qui se cache derrière chaque indicatif.',
 
     quizTitle: 'Drapeaux du Monde',
     quizQuestion: 'À quel pays appartient ce drapeau ?',
     capitalsQuestion: 'Quelle est la capitale de ce pays ?',
     neighboursQuestion: 'Lequel de ces pays a une frontière commune avec lui ?',
     usCapitalsQuestion: 'Quelle est la capitale de cet État ?',
+    phoneCodesQuestion:
+        'Clique sur un pays qui a cet indicatif, ou écris son nom.',
     score: 'Score',
     next: 'Suivant →',
     seeResults: 'Voir les résultats',
@@ -581,6 +601,8 @@ class AppStrings {
     countryHint: 'Écris le nom de n\'importe quel pays',
     countryName: 'Nom du pays',
     countryExample: 'par ex. France',
+    unknownCountry: 'Aucun pays trouvé avec ce nom.',
+    submitAnswer: 'Valider la réponse',
     usMap: 'Carte des États des États-Unis',
     statesMissed: 'États manqués',
     stateHint: 'Écris en anglais le nom de n\'importe quel État américain',
@@ -701,12 +723,16 @@ class AppStrings {
     usCapitalsDesc: 'Asocia cada estado con su capital.',
     mapGuessTitle: 'Países',
     mapGuessDescription: 'Encuentra todos los países en el mapa',
+    phoneCodesTitle: 'Prefijos telefónicos',
+    phoneCodesDesc: 'Encuentra el país de cada prefijo.',
 
     quizTitle: 'Banderas del Mundo',
     quizQuestion: '¿A qué país pertenece esta bandera?',
     capitalsQuestion: '¿Cuál es la capital de este país?',
     neighboursQuestion: '¿Cuál de estos países comparte frontera con él?',
     usCapitalsQuestion: '¿Cuál es la capital de este estado?',
+    phoneCodesQuestion:
+        'Haz clic en un país con este prefijo o escribe su nombre.',
     score: 'Puntuación',
     next: 'Siguiente →',
     seeResults: 'Ver resultados',
@@ -755,6 +781,8 @@ class AppStrings {
     countryHint: 'Escribe el nombre de cualquier país',
     countryName: 'Nombre del país',
     countryExample: 'p. ej. Francia',
+    unknownCountry: 'No se encontró ningún país con ese nombre.',
+    submitAnswer: 'Enviar la respuesta',
     usMap: 'Mapa de los estados de EE. UU.',
     statesMissed: 'Estados que te faltaron',
     stateHint: 'Escribe en inglés el nombre de cualquier estado de EE. UU.',
@@ -874,12 +902,16 @@ class AppStrings {
     usCapitalsDesc: 'Ordne jedem Bundesstaat seine Hauptstadt zu.',
     mapGuessTitle: 'Länder',
     mapGuessDescription: 'Finde alle Länder auf der Karte',
+    phoneCodesTitle: 'Telefonvorwahlen',
+    phoneCodesDesc: 'Finde das Land zu jeder Vorwahl.',
 
     quizTitle: 'Flaggen der Welt',
     quizQuestion: 'Zu welchem Land gehört diese Flagge?',
     capitalsQuestion: 'Was ist die Hauptstadt dieses Landes?',
     neighboursQuestion: 'Welches dieser Länder grenzt daran?',
     usCapitalsQuestion: 'Was ist die Hauptstadt dieses Bundesstaates?',
+    phoneCodesQuestion:
+        'Klicke auf ein Land mit dieser Vorwahl oder gib seinen Namen ein.',
     score: 'Punkte',
     next: 'Nächste →',
     seeResults: 'Ergebnisse',
@@ -928,6 +960,8 @@ class AppStrings {
     countryHint: 'Gib den Namen eines beliebigen Landes ein',
     countryName: 'Name des Landes',
     countryExample: 'z. B. Frankreich',
+    unknownCountry: 'Kein Land mit diesem Namen gefunden.',
+    submitAnswer: 'Antwort abschicken',
     usMap: 'Karte der US-Bundesstaaten',
     statesMissed: 'Fehlende Bundesstaaten',
     stateHint: 'Gib den englischen Namen eines beliebigen US-Bundesstaates ein',
@@ -1046,12 +1080,16 @@ class AppStrings {
     usCapitalsDesc: 'Associa cada estado à sua capital.',
     mapGuessTitle: 'Países',
     mapGuessDescription: 'Encontra todos os países no mapa',
+    phoneCodesTitle: 'Códigos telefónicos',
+    phoneCodesDesc: 'Encontra o país de cada código.',
 
     quizTitle: 'Bandeiras do Mundo',
     quizQuestion: 'A que país pertence esta bandeira?',
     capitalsQuestion: 'Qual é a capital deste país?',
     neighboursQuestion: 'Qual destes países faz fronteira com ele?',
     usCapitalsQuestion: 'Qual é a capital deste estado?',
+    phoneCodesQuestion:
+        'Clica num país com este código ou escreve o nome dele.',
     score: 'Pontuação',
     next: 'Próxima →',
     seeResults: 'Ver resultados',
@@ -1100,6 +1138,8 @@ class AppStrings {
     countryHint: 'Escreve o nome de qualquer país',
     countryName: 'Nome do país',
     countryExample: 'por ex. França',
+    unknownCountry: 'Nenhum país encontrado com esse nome.',
+    submitAnswer: 'Enviar a resposta',
     usMap: 'Mapa dos estados dos EUA',
     statesMissed: 'Estados que te faltaram',
     stateHint: 'Escreve em inglês o nome de qualquer estado dos EUA',
@@ -1219,12 +1259,15 @@ class AppStrings {
     usCapitalsDesc: 'Найди столицу каждого штата.',
     mapGuessTitle: 'Страны',
     mapGuessDescription: 'Найди все страны на карте',
+    phoneCodesTitle: 'Телефонные коды',
+    phoneCodesDesc: 'Найди страну по её телефонному коду.',
 
     quizTitle: 'Флаги мира',
     quizQuestion: 'Какой стране принадлежит этот флаг?',
     capitalsQuestion: 'Какая столица у этой страны?',
     neighboursQuestion: 'Какая из этих стран граничит с ней?',
     usCapitalsQuestion: 'Какая столица у этого штата?',
+    phoneCodesQuestion: 'Нажми на страну с этим кодом или введи её название.',
     score: 'Счёт',
     next: 'Далее →',
     seeResults: 'Результаты',
@@ -1272,6 +1315,8 @@ class AppStrings {
     countryHint: 'Введи название любой страны',
     countryName: 'Название страны',
     countryExample: 'например, Франция',
+    unknownCountry: 'Страна с таким названием не найдена.',
+    submitAnswer: 'Отправить ответ',
     usMap: 'Карта штатов США',
     statesMissed: 'Пропущенные штаты',
     stateHint: 'Введи название любого штата США на английском',
@@ -1386,12 +1431,15 @@ class AppStrings {
     usCapitalsDesc: 'それぞれの州の州都を当てよう。',
     mapGuessTitle: '世界の国々',
     mapGuessDescription: '地図上のすべての国を見つけよう',
+    phoneCodesTitle: '国番号',
+    phoneCodesDesc: '国番号から国を見つけよう。',
 
     quizTitle: '世界の国旗',
     quizQuestion: 'この国旗はどの国のものですか？',
     capitalsQuestion: 'この国の首都はどこですか？',
     neighboursQuestion: 'この国と国境を接しているのはどの国ですか？',
     usCapitalsQuestion: 'この州の州都はどこですか？',
+    phoneCodesQuestion: 'この国番号の国をクリックするか、国名を入力してください。',
     score: 'スコア',
     next: '次へ →',
     seeResults: '結果を見る',
@@ -1438,6 +1486,8 @@ class AppStrings {
     countryHint: '好きな国の名前を入力しよう',
     countryName: '国名',
     countryExample: '例：フランス',
+    unknownCountry: 'この名前の国は見つかりません。',
+    submitAnswer: '回答する',
     usMap: 'アメリカの州の地図',
     statesMissed: '答えられなかった州',
     stateHint: '好きなアメリカの州の名前を英語で入力しよう',
