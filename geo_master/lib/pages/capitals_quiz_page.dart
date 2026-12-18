@@ -1,11 +1,39 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:geo_master/enums/app_language.dart';
-import 'package:geo_master/widgets/capitals_quiz_page_state.dart';
+import 'package:geo_master/l10n/app_strings.dart';
+import 'package:geo_master/models/country.dart';
+import 'package:geo_master/services/country_service.dart';
+import 'package:geo_master/services/quiz_choices.dart';
+import 'package:geo_master/widgets/choice_quiz.dart';
 
-class CapitalsQuizPage extends StatefulWidget {
+class CapitalsQuizPage extends StatelessWidget {
   final AppLanguage language;
   const CapitalsQuizPage({super.key, required this.language});
 
   @override
-  State<CapitalsQuizPage> createState() => CapitalsQuizPageState();
+  Widget build(BuildContext context) {
+    final l10n = AppStrings.of(language);
+    // The home page only opens the quiz once the countries are loaded.
+    final countries = CountryService.memory!
+        .where((c) => c.isPlayable && c.capital.isNotEmpty)
+        .toList();
+    return ChoiceQuiz(
+      quizType: 'capitals',
+      title: l10n.capitalsTitle,
+      instruction: l10n.capitalsQuestion,
+      questions: countries.map((c) => _question(c, countries)),
+      l10n: l10n,
+    );
+  }
+
+  QuizQuestion _question(Country country, List<Country> countries) {
+    final choices = buildChoices(country, countries, Random());
+    return QuizQuestion(
+      prompt: NamePrompt(country.nameIn(language)),
+      labels: [for (final c in choices) c.capitalIn(language).join(', ')],
+      correctIndex: choices.indexOf(country),
+    );
+  }
 }

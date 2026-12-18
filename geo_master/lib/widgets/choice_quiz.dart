@@ -1,84 +1,109 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
 import 'package:geo_master/l10n/app_strings.dart';
-import 'package:geo_master/models/country.dart';
-import 'package:geo_master/pages/capitals_quiz_page.dart';
-import 'package:geo_master/services/country_service.dart';
-import 'package:geo_master/services/quiz_choices.dart';
 import 'package:geo_master/widgets/answer_choices.dart';
 import 'package:geo_master/widgets/auth_gate.dart';
 
-class CapitalsQuizPageState extends State<CapitalsQuizPage> {
-  // The home page only opens the quiz once the countries are loaded.
-  final List<Country> _allCountries = CountryService.memory!
-      .where((country) => country.capital.isNotEmpty)
-      .toList();
-  List<Country> _quizPool = [];
+class QuizQuestion {
+  /// What the question is about: a flag, a name, ...
+  final Widget prompt;
+  final List<String> labels;
+  final int correctIndex;
+
+  const QuizQuestion({
+    required this.prompt,
+    required this.labels,
+    required this.correctIndex,
+  });
+}
+
+/// The name of a place, as the [QuizQuestion.prompt].
+class NamePrompt extends StatelessWidget {
+  final String name;
+
+  const NamePrompt(this.name, {super.key});
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: Text(
+      name,
+      textAlign: TextAlign.center,
+      style: TextStyle(
+        fontSize: 32,
+        fontWeight: FontWeight.bold,
+        color: Theme.of(context).colorScheme.onSurface,
+      ),
+    ),
+  );
+}
+
+/// A multiple-choice quiz: asks up to 20 of the [questions], in random order.
+class ChoiceQuiz extends StatefulWidget {
+  final String quizType;
+  final String title;
+
+  /// The text shown under every prompt.
+  final String instruction;
+
+  /// Read once, when the quiz opens.
+  final Iterable<QuizQuestion> questions;
+  final AppStrings l10n;
+
+  const ChoiceQuiz({
+    super.key,
+    required this.quizType,
+    required this.title,
+    required this.instruction,
+    required this.questions,
+    required this.l10n,
+  });
+
+  @override
+  State<ChoiceQuiz> createState() => _ChoiceQuizState();
+}
+
+class _ChoiceQuizState extends State<ChoiceQuiz> {
+  static const int _quizSize = 20;
+
+  late final List<QuizQuestion> _questions;
   int _currentIndex = 0;
   int _score = 0;
   int? _selectedAnswer;
-  bool _answered = false;
-  List<Country> _choices = [];
-
-  final Random _random = Random();
-  static const int _quizSize = 20;
-
-  late final l10n = AppStrings.of(widget.language);
 
   @override
   void initState() {
     super.initState();
-    _startNewGame();
+    _questions = (widget.questions.toList()..shuffle())
+        .take(_quizSize)
+        .toList();
   }
 
-  void _startNewGame() {
-    final pool = List<Country>.from(_allCountries.where((c) => c.isPlayable))
-      ..shuffle(_random);
-    setState(() {
-      _quizPool = pool.take(_quizSize).toList();
-      _currentIndex = 0;
-      _score = 0;
-      _answered = false;
-      _selectedAnswer = null;
-    });
-    _buildChoices();
-  }
-
-  Country get _current => _quizPool[_currentIndex];
-
-  void _buildChoices() {
-    _choices = buildChoices(_current, _allCountries, _random);
-  }
+  QuizQuestion get _current => _questions[_currentIndex];
+  bool get _isLast => _currentIndex == _questions.length - 1;
 
   void _selectAnswer(int index) {
-    if (_answered) {
+    if (_selectedAnswer != null) {
       return;
     }
-
     setState(() {
       _selectedAnswer = index;
-      _answered = true;
-      if (_choices[index].cca3 == _current.cca3) {
+      if (index == _current.correctIndex) {
         _score++;
       }
     });
   }
 
   Future<void> _next() async {
-    if (_currentIndex < _quizPool.length - 1) {
+    if (!_isLast) {
       setState(() {
         _currentIndex++;
-        _answered = false;
         _selectedAnswer = null;
-        _buildChoices();
       });
     } else {
       await saveScoreWithAuthGate(
         context: context,
-        quizType: 'capitals',
+        quizType: widget.quizType,
         score: _score,
-        total: _quizPool.length,
+        total: _questions.length,
       );
     }
   }
@@ -94,7 +119,7 @@ class CapitalsQuizPageState extends State<CapitalsQuizPage> {
         elevation: 0,
         leading: BackButton(color: colorScheme.primary),
         title: Text(
-          l10n.capitalsTitle,
+          widget.title,
           style: TextStyle(
             color: colorScheme.primary,
             fontWeight: FontWeight.bold,
@@ -105,7 +130,7 @@ class CapitalsQuizPageState extends State<CapitalsQuizPage> {
             padding: const EdgeInsets.only(right: 16),
             child: Center(
               child: Text(
-                '${_currentIndex + 1} / ${_quizPool.length}',
+                '${_currentIndex + 1} / ${_questions.length}',
                 style: TextStyle(
                   color: colorScheme.onSurfaceVariant,
                   fontSize: 14,
@@ -120,7 +145,7 @@ class CapitalsQuizPageState extends State<CapitalsQuizPage> {
   }
 
   Widget _buildQuiz(ColorScheme colorScheme) {
-    final progress = (_currentIndex + 1) / _quizPool.length;
+    final progress = (_currentIndex + 1) / _questions.length;
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
       child: Column(
@@ -137,15 +162,15 @@ class CapitalsQuizPageState extends State<CapitalsQuizPage> {
           ),
           const SizedBox(height: 8),
           Text(
-            '${l10n.score}: $_score',
+            '${widget.l10n.score}: $_score',
             textAlign: TextAlign.right,
             style: TextStyle(color: colorScheme.onSurfaceVariant, fontSize: 13),
           ),
           const SizedBox(height: 24),
 
-          // Country name
           Container(
-            height: 180,
+            // Grows with long names in a large text size.
+            constraints: const BoxConstraints(minHeight: 180),
             decoration: BoxDecoration(
               color: colorScheme.surface,
               borderRadius: BorderRadius.circular(20),
@@ -157,22 +182,12 @@ class CapitalsQuizPageState extends State<CapitalsQuizPage> {
                 ),
               ],
             ),
-            child: Center(
-              child: Text(
-                _current.nameIn(widget.language),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 32,
-                  fontWeight: FontWeight.bold,
-                  color: colorScheme.onSurface,
-                ),
-              ),
-            ),
+            child: _current.prompt,
           ),
           const SizedBox(height: 24),
 
           Text(
-            l10n.capitalsQuestion,
+            widget.instruction,
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 16,
@@ -183,17 +198,15 @@ class CapitalsQuizPageState extends State<CapitalsQuizPage> {
           const SizedBox(height: 16),
 
           AnswerChoices(
-            labels: [
-              for (final c in _choices) c.capitalIn(widget.language).join(", "),
-            ],
-            correctIndex: _choices.indexOf(_current),
+            labels: _current.labels,
+            correctIndex: _current.correctIndex,
             selectedIndex: _selectedAnswer,
             onSelected: _selectAnswer,
-            l10n: l10n,
+            l10n: widget.l10n,
           ),
           const SizedBox(height: 16),
 
-          if (_answered)
+          if (_selectedAnswer != null)
             ElevatedButton(
               autofocus: true,
               onPressed: _next,
@@ -206,9 +219,7 @@ class CapitalsQuizPageState extends State<CapitalsQuizPage> {
                 ),
               ),
               child: Text(
-                _currentIndex < _quizPool.length - 1
-                    ? l10n.next
-                    : l10n.seeResults,
+                _isLast ? widget.l10n.seeResults : widget.l10n.next,
                 style: const TextStyle(fontSize: 16),
               ),
             ),
