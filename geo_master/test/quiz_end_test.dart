@@ -10,6 +10,7 @@ import 'package:geo_master/models/us_state.dart';
 import 'package:geo_master/pages/capitals_quiz_page.dart';
 import 'package:geo_master/pages/countries_map_page.dart';
 import 'package:geo_master/pages/flags_quiz_page.dart';
+import 'package:geo_master/pages/us_capitals_quiz_page.dart';
 import 'package:geo_master/pages/us_states_quiz_page.dart';
 import 'package:geo_master/services/auth_service.dart';
 import 'package:geo_master/services/country_service.dart';
@@ -141,6 +142,11 @@ void main() {
         'capitals': (
           const CapitalsQuizPage(language: lang),
           'capitals',
+          choose,
+        ),
+        'US capitals': (
+          const USCapitalsQuizPage(language: lang),
+          'us_capitals',
           choose,
         ),
       };

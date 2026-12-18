@@ -4,7 +4,9 @@ import 'package:geo_master/pages/auth_page.dart';
 import 'package:geo_master/pages/capitals_quiz_page.dart';
 import 'package:geo_master/pages/countries_map_page.dart';
 import 'package:geo_master/pages/flags_quiz_page.dart';
+import 'package:geo_master/pages/neighbours_quiz_page.dart';
 import 'package:geo_master/pages/profile_page.dart';
+import 'package:geo_master/pages/us_capitals_quiz_page.dart';
 import 'package:geo_master/pages/us_states_quiz_page.dart';
 import 'package:geo_master/services/auth_service.dart';
 import 'package:geo_master/services/country_service.dart';
@@ -243,6 +245,22 @@ class _HomePageState extends State<HomePage> {
 
                   const SizedBox(height: 14),
                   TopicCard(
+                    icon: 'neighbours',
+                    label: widget.l10n.neighboursTitle,
+                    description: widget.l10n.neighboursDesc,
+                    accentColor: const Color(0xFF6A3FB5),
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => NeighboursQuizPage(
+                          language: widget.currentLanguage,
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 14),
+                  TopicCard(
                     icon: 'states',
                     label: widget.l10n.usTitle,
                     description: widget.l10n.usDescription,
@@ -252,6 +270,22 @@ class _HomePageState extends State<HomePage> {
                       MaterialPageRoute(
                         builder: (_) =>
                             USStatesQuizPage(language: widget.currentLanguage),
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 14),
+                  TopicCard(
+                    icon: 'us_capitals',
+                    label: widget.l10n.usCapitalsTitle,
+                    description: widget.l10n.usCapitalsDesc,
+                    accentColor: const Color(0xFF0B2A5B),
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => USCapitalsQuizPage(
+                          language: widget.currentLanguage,
+                        ),
                       ),
                     ),
                   ),
