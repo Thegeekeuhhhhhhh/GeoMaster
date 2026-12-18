@@ -4,26 +4,33 @@ import 'package:flutter/material.dart';
 import 'package:geo_master/enums/app_language.dart';
 import 'package:geo_master/l10n/app_strings.dart';
 import 'package:geo_master/models/country.dart';
+import 'package:geo_master/models/quiz_setup.dart';
 import 'package:geo_master/services/country_service.dart';
 import 'package:geo_master/services/quiz_choices.dart';
 import 'package:geo_master/widgets/choice_quiz.dart';
 
 class CapitalsQuizPage extends StatelessWidget {
   final AppLanguage language;
-  const CapitalsQuizPage({super.key, required this.language});
+  final QuizSetup setup;
+  const CapitalsQuizPage({
+    super.key,
+    required this.language,
+    this.setup = const QuizSetup(),
+  });
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppStrings.of(language);
     // The home page only opens the quiz once the countries are loaded.
     final countries = CountryService.memory!
-        .where((c) => c.isPlayable && c.capital.isNotEmpty)
+        .where((c) => setup.includes(c) && c.capital.isNotEmpty)
         .toList();
     return ChoiceQuiz(
       quizType: 'capitals',
       title: l10n.capitalsTitle,
       instruction: l10n.capitalsQuestion,
       questions: countries.map((c) => _question(c, countries)),
+      setup: setup,
       l10n: l10n,
     );
   }

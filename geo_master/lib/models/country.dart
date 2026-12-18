@@ -1,4 +1,5 @@
 import 'package:geo_master/enums/app_language.dart';
+import 'package:geo_master/enums/continent.dart';
 
 class Country {
   final String flagLink;
@@ -18,6 +19,9 @@ class Country {
   final Map<String, List<String>> capitalTranslations;
   final List<String> aliases;
 
+  /// Null if the server doesn't send it yet.
+  final Continent? continent;
+
   Country({
     required this.flagLink,
     required this.countryName,
@@ -35,6 +39,7 @@ class Country {
     required this.shortName,
     required this.capitalTranslations,
     required this.aliases,
+    required this.continent,
   });
 
   static const _unObservers = {'PS', 'VA'};
@@ -85,6 +90,9 @@ class Country {
       capitalTranslations: (json['capitalTranslations'] as Map<String, dynamic>)
           .map((key, value) => MapEntry(key, List<String>.from(value))),
       aliases: List<String>.from(json['aliases']),
+      continent: Continent.values
+          .where((c) => c.key == json['continent'])
+          .firstOrNull,
     );
   }
 
@@ -104,6 +112,7 @@ class Country {
     'shortName': shortName,
     'capitalTranslations': capitalTranslations,
     'aliases': aliases,
+    'continent': continent?.key,
   };
 
   static String normalize(String input) {

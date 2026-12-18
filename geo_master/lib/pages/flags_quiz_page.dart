@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:geo_master/enums/app_language.dart';
 import 'package:geo_master/l10n/app_strings.dart';
 import 'package:geo_master/models/country.dart';
+import 'package:geo_master/models/quiz_setup.dart';
 import 'package:geo_master/services/country_service.dart';
 import 'package:geo_master/services/quiz_choices.dart';
 import 'package:geo_master/widgets/choice_quiz.dart';
@@ -11,25 +12,30 @@ import 'package:geo_master/widgets/game_icon.dart';
 
 class FlagsQuizPage extends StatelessWidget {
   final AppLanguage language;
-  const FlagsQuizPage({super.key, required this.language});
+  final QuizSetup setup;
+  const FlagsQuizPage({
+    super.key,
+    required this.language,
+    this.setup = const QuizSetup(),
+  });
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppStrings.of(language);
+    // The home page only opens the quiz once the countries are loaded.
+    final countries = CountryService.memory!.where(setup.includes).toList();
     return ChoiceQuiz(
       quizType: 'flags',
       title: l10n.quizTitle,
       instruction: l10n.quizQuestion,
-      // The home page only opens the quiz once the countries are loaded.
-      questions: CountryService.memory!
-          .where((c) => c.isPlayable)
-          .map(_question),
+      questions: countries.map((c) => _question(c, countries)),
+      setup: setup,
       l10n: l10n,
     );
   }
 
-  QuizQuestion _question(Country country) {
-    final choices = buildChoices(country, CountryService.memory!, Random());
+  QuizQuestion _question(Country country, List<Country> countries) {
+    final choices = buildChoices(country, countries, Random());
     return QuizQuestion(
       prompt: _FlagPrompt(
         country.flagLink,

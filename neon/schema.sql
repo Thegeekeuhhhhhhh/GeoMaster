@@ -29,9 +29,14 @@ CREATE TABLE public.countries_data (
     -- {"fra": ["Paris"], ...}: same order as capital; keys match AppLanguage.translationKey
     "capitalTranslations" jsonb DEFAULT '{}' NOT NULL,
     -- Other accepted answers: USA, RDC, ...
-    aliases text[] DEFAULT '{}' NOT NULL
+    aliases text[] DEFAULT '{}' NOT NULL,
+    continent text NOT NULL,
+    CONSTRAINT countries_data_continent_valid CHECK (continent IN (
+        'africa', 'antarctica', 'asia', 'europe', 'north_america', 'oceania', 'south_america'))
 );
 COMMENT ON TABLE public.countries_data IS 'This table contains everything you need to know about a country';
+-- The rules for countries on two continents are in migrations/005_continents.sql.
+COMMENT ON COLUMN public.countries_data.continent IS 'UN geoscheme (M49), with the Americas split in two';
 
 CREATE TABLE public.us_states_data (
     id text NOT NULL PRIMARY KEY,

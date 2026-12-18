@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:geo_master/l10n/app_strings.dart';
+import 'package:geo_master/models/quiz_setup.dart';
 import 'package:geo_master/widgets/answer_choices.dart';
 import 'package:geo_master/widgets/auth_gate.dart';
 
@@ -36,7 +37,8 @@ class NamePrompt extends StatelessWidget {
   );
 }
 
-/// A multiple-choice quiz: asks up to 20 of the [questions], in random order.
+/// A multiple-choice quiz: asks the [questions] in random order, up to the
+/// number in the [setup].
 class ChoiceQuiz extends StatefulWidget {
   final String quizType;
   final String title;
@@ -46,6 +48,7 @@ class ChoiceQuiz extends StatefulWidget {
 
   /// Read once, when the quiz opens.
   final Iterable<QuizQuestion> questions;
+  final QuizSetup setup;
   final AppStrings l10n;
 
   const ChoiceQuiz({
@@ -54,6 +57,7 @@ class ChoiceQuiz extends StatefulWidget {
     required this.title,
     required this.instruction,
     required this.questions,
+    this.setup = const QuizSetup(),
     required this.l10n,
   });
 
@@ -62,8 +66,6 @@ class ChoiceQuiz extends StatefulWidget {
 }
 
 class _ChoiceQuizState extends State<ChoiceQuiz> {
-  static const int _quizSize = 20;
-
   late final List<QuizQuestion> _questions;
   int _currentIndex = 0;
   int _score = 0;
@@ -72,9 +74,8 @@ class _ChoiceQuizState extends State<ChoiceQuiz> {
   @override
   void initState() {
     super.initState();
-    _questions = (widget.questions.toList()..shuffle())
-        .take(_quizSize)
-        .toList();
+    final all = widget.questions.toList()..shuffle();
+    _questions = all.take(widget.setup.questionCount ?? all.length).toList();
   }
 
   QuizQuestion get _current => _questions[_currentIndex];
@@ -104,6 +105,7 @@ class _ChoiceQuizState extends State<ChoiceQuiz> {
         quizType: widget.quizType,
         score: _score,
         total: _questions.length,
+        practice: !widget.setup.isStandard,
       );
     }
   }
@@ -119,7 +121,7 @@ class _ChoiceQuizState extends State<ChoiceQuiz> {
         elevation: 0,
         leading: BackButton(color: colorScheme.primary),
         title: Text(
-          widget.title,
+          widget.l10n.continents[widget.setup.continent] ?? widget.title,
           style: TextStyle(
             color: colorScheme.primary,
             fontWeight: FontWeight.bold,

@@ -24,6 +24,7 @@ import 'package:geo_master/services/settings_service.dart';
 import 'package:geo_master/services/us_states_service.dart';
 import 'package:geo_master/widgets/answer_choices.dart';
 import 'package:geo_master/widgets/load_error.dart';
+import 'package:geo_master/widgets/quiz_setup_sheet.dart';
 
 void main() {
   List<dynamic> load(String table) =>
@@ -54,6 +55,13 @@ void main() {
     ),
     'load error': Scaffold(
       body: LoadError(l10n: AppStrings.of(lang), onRetry: () {}),
+    ),
+    'game options': Scaffold(
+      body: QuizSetupSheet(
+        title: AppStrings.of(lang).flagsTitle,
+        asksCount: true,
+        l10n: AppStrings.of(lang),
+      ),
     ),
     'sign-in': const AuthPage(),
     'forgotten password': const ResetPasswordPage(),

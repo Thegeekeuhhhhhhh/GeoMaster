@@ -1,4 +1,5 @@
 import '../enums/app_language.dart';
+import '../enums/continent.dart';
 import '../services/settings_service.dart';
 
 class AppStrings {
@@ -78,6 +79,17 @@ class AppStrings {
   final String stateHint;
   final String stateName;
   final String stateExample;
+
+  // Choice of a game
+  final String gameOptions;
+  final String continent;
+  final String wholeWorld;
+  final String questionCount;
+  final String allQuestions;
+  final String standardGame;
+  final String practiceGame;
+  final String play;
+  final Map<Continent, String> continents;
 
   // Sign-in
   final String signIn;
@@ -215,6 +227,15 @@ class AppStrings {
     required this.stateHint,
     required this.stateName,
     required this.stateExample,
+    required this.gameOptions,
+    required this.continent,
+    required this.wholeWorld,
+    required this.questionCount,
+    required this.allQuestions,
+    required this.standardGame,
+    required this.practiceGame,
+    required this.play,
+    required this.continents,
 
     required this.signIn,
     required this.signUp,
@@ -374,6 +395,24 @@ class AppStrings {
     stateName: 'State name',
     stateExample: 'e.g. California',
 
+    gameOptions: 'Game options',
+    continent: 'Continent',
+    wholeWorld: 'Whole world',
+    questionCount: 'Number of questions',
+    allQuestions: 'All ({count})',
+    standardGame: 'Standard game: you can save your score.',
+    practiceGame: 'Practice game: your score is not saved.',
+    play: 'Play',
+    continents: {
+      Continent.africa: 'Africa',
+      Continent.antarctica: 'Antarctica',
+      Continent.asia: 'Asia',
+      Continent.europe: 'Europe',
+      Continent.northAmerica: 'North America',
+      Continent.oceania: 'Oceania',
+      Continent.southAmerica: 'South America',
+    },
+
     signIn: 'Sign In',
     signUp: 'Sign Up',
     signInTitle: 'Welcome back',
@@ -519,6 +558,24 @@ class AppStrings {
     stateHint: 'Écris en anglais le nom de n\'importe quel État américain',
     stateName: 'Nom de l\'État',
     stateExample: 'par ex. California',
+
+    gameOptions: 'Options de jeu',
+    continent: 'Continent',
+    wholeWorld: 'Monde entier',
+    questionCount: 'Nombre de questions',
+    allQuestions: 'Toutes ({count})',
+    standardGame: 'Partie classique : tu peux enregistrer ton score.',
+    practiceGame: 'Partie d\'entraînement : ton score n\'est pas enregistré.',
+    play: 'Jouer',
+    continents: {
+      Continent.africa: 'Afrique',
+      Continent.antarctica: 'Antarctique',
+      Continent.asia: 'Asie',
+      Continent.europe: 'Europe',
+      Continent.northAmerica: 'Amérique du Nord',
+      Continent.oceania: 'Océanie',
+      Continent.southAmerica: 'Amérique du Sud',
+    },
 
     signIn: 'Se connecter',
     signUp: 'S\'inscrire',
@@ -669,6 +726,24 @@ class AppStrings {
     stateName: 'Nombre del estado',
     stateExample: 'p. ej. California',
 
+    gameOptions: 'Opciones de juego',
+    continent: 'Continente',
+    wholeWorld: 'Todo el mundo',
+    questionCount: 'Número de preguntas',
+    allQuestions: 'Todas ({count})',
+    standardGame: 'Partida clásica: puedes guardar tu puntuación.',
+    practiceGame: 'Partida de práctica: tu puntuación no se guarda.',
+    play: 'Jugar',
+    continents: {
+      Continent.africa: 'África',
+      Continent.antarctica: 'Antártida',
+      Continent.asia: 'Asia',
+      Continent.europe: 'Europa',
+      Continent.northAmerica: 'América del Norte',
+      Continent.oceania: 'Oceanía',
+      Continent.southAmerica: 'América del Sur',
+    },
+
     signIn: 'Iniciar sesión',
     signUp: 'Registrarse',
     signInTitle: '¡Hola de nuevo!',
@@ -817,6 +892,24 @@ class AppStrings {
     stateName: 'Name des Bundesstaates',
     stateExample: 'z. B. California',
 
+    gameOptions: 'Spieloptionen',
+    continent: 'Kontinent',
+    wholeWorld: 'Ganze Welt',
+    questionCount: 'Anzahl der Fragen',
+    allQuestions: 'Alle ({count})',
+    standardGame: 'Standardspiel: Du kannst dein Ergebnis speichern.',
+    practiceGame: 'Übungsspiel: Dein Ergebnis wird nicht gespeichert.',
+    play: 'Spielen',
+    continents: {
+      Continent.africa: 'Afrika',
+      Continent.antarctica: 'Antarktis',
+      Continent.asia: 'Asien',
+      Continent.europe: 'Europa',
+      Continent.northAmerica: 'Nordamerika',
+      Continent.oceania: 'Ozeanien',
+      Continent.southAmerica: 'Südamerika',
+    },
+
     signIn: 'Anmelden',
     signUp: 'Registrieren',
     signInTitle: 'Willkommen zurück',
@@ -963,6 +1056,24 @@ class AppStrings {
     stateHint: 'Escreve em inglês o nome de qualquer estado dos EUA',
     stateName: 'Nome do estado',
     stateExample: 'por ex. California',
+
+    gameOptions: 'Opções de jogo',
+    continent: 'Continente',
+    wholeWorld: 'Mundo inteiro',
+    questionCount: 'Número de perguntas',
+    allQuestions: 'Todas ({count})',
+    standardGame: 'Jogo padrão: podes guardar a tua pontuação.',
+    practiceGame: 'Jogo de treino: a tua pontuação não é guardada.',
+    play: 'Jogar',
+    continents: {
+      Continent.africa: 'África',
+      Continent.antarctica: 'Antártida',
+      Continent.asia: 'Ásia',
+      Continent.europe: 'Europa',
+      Continent.northAmerica: 'América do Norte',
+      Continent.oceania: 'Oceânia',
+      Continent.southAmerica: 'América do Sul',
+    },
 
     signIn: 'Iniciar sessão',
     signUp: 'Registar',
@@ -1111,6 +1222,24 @@ class AppStrings {
     stateName: 'Название штата',
     stateExample: 'например, California',
 
+    gameOptions: 'Настройки игры',
+    continent: 'Континент',
+    wholeWorld: 'Весь мир',
+    questionCount: 'Количество вопросов',
+    allQuestions: 'Все ({count})',
+    standardGame: 'Обычная игра: результат можно сохранить.',
+    practiceGame: 'Тренировка: результат не сохраняется.',
+    play: 'Играть',
+    continents: {
+      Continent.africa: 'Африка',
+      Continent.antarctica: 'Антарктида',
+      Continent.asia: 'Азия',
+      Continent.europe: 'Европа',
+      Continent.northAmerica: 'Северная Америка',
+      Continent.oceania: 'Океания',
+      Continent.southAmerica: 'Южная Америка',
+    },
+
     signIn: 'Войти',
     signUp: 'Зарегистрироваться',
     signInTitle: 'С возвращением!',
@@ -1251,6 +1380,24 @@ class AppStrings {
     stateHint: '好きなアメリカの州の名前を英語で入力しよう',
     stateName: '州名',
     stateExample: '例：California',
+
+    gameOptions: 'ゲームの設定',
+    continent: '大陸',
+    wholeWorld: '全世界',
+    questionCount: '問題数',
+    allQuestions: 'すべて（{count}問）',
+    standardGame: '通常のゲーム：スコアを保存できます。',
+    practiceGame: '練習ゲーム：スコアは保存されません。',
+    play: 'プレイ',
+    continents: {
+      Continent.africa: 'アフリカ',
+      Continent.antarctica: '南極大陸',
+      Continent.asia: 'アジア',
+      Continent.europe: 'ヨーロッパ',
+      Continent.northAmerica: '北アメリカ',
+      Continent.oceania: 'オセアニア',
+      Continent.southAmerica: '南アメリカ',
+    },
 
     signIn: 'ログイン',
     signUp: '新規登録',
