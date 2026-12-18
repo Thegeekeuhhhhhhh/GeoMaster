@@ -106,7 +106,10 @@ void main() {
 
   Future<void> giveUp(WidgetTester tester) async {
     await tap(tester, 'Give Up');
+    await tester.tap(find.widgetWithText(TextButton, 'Give Up').last);
+    await settle(tester);
     await tap(tester, 'Close');
+    await tap(tester, 'See Results');
   }
 
   Future<void> Function(WidgetTester) type(String answer) => (tester) async {
