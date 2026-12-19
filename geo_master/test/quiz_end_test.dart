@@ -292,7 +292,7 @@ void main() {
       tester,
       const CountriesMapPage(
         language: lang,
-        setup: QuizSetup(continent: Continent.europe),
+        setup: QuizSetup.all(continent: Continent.europe),
       ),
     );
     await type('France')(tester);

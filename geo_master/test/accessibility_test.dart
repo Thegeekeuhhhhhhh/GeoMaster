@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:geo_master/enums/app_language.dart';
 import 'package:geo_master/l10n/app_strings.dart';
 import 'package:geo_master/models/country.dart';
+import 'package:geo_master/models/game.dart';
 import 'package:geo_master/models/us_state.dart';
 import 'package:geo_master/pages/auth_page.dart';
 import 'package:geo_master/pages/capitals_quiz_page.dart';
@@ -62,8 +63,15 @@ void main() {
     ),
     'game options': Scaffold(
       body: QuizSetupSheet(
-        title: AppStrings.of(lang).flagsTitle,
-        asksCount: true,
+        game: Game(
+          icon: 'flags',
+          title: AppStrings.of(lang).flagsTitle,
+          description: AppStrings.of(lang).flagsDesc,
+          color: Colors.blue,
+          hasContinents: true,
+          total: (_) => 195,
+          page: (_) => const SizedBox(),
+        ),
         l10n: AppStrings.of(lang),
       ),
     ),
