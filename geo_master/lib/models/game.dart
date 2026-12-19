@@ -20,6 +20,13 @@ class Game {
   /// It is 20 in the other modes.
   final int? standardCount;
 
+  /// The numbers of questions to choose from. If null: the usual ones that the
+  /// [total] allows, and all of them.
+  final List<int>? counts;
+
+  /// False for what is only meant to learn.
+  final bool hasScore;
+
   /// How many questions there are for this setup.
   final int Function(QuizSetup setup) total;
   final Widget Function(QuizSetup setup) page;
@@ -32,6 +39,8 @@ class Game {
     this.modes = const [],
     this.hasContinents = false,
     this.standardCount = 20,
+    this.counts,
+    this.hasScore = true,
     required this.total,
     required this.page,
   });

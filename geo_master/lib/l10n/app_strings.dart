@@ -128,6 +128,55 @@ class AppStrings {
   final String verifyEmailHelp;
   final String verificationCode;
   final String wrongCode;
+  final String higherTitle;
+  final String higherDesc;
+  final String morePeople;
+  final String moreLand;
+  final String journeyTitle;
+  final String journeyDesc;
+  final String journeyGoal;
+  final String journeyHelp;
+  final String notNeighbours;
+  final String goBack;
+  final String steps;
+  final String shortestRoute;
+  final String mysteryTitle;
+  final String mysteryDesc;
+  final String nextClue;
+  final String triesTitle;
+  final String triesDesc;
+  final String triesLeft;
+  final String alreadyTried;
+  final String population;
+  final String area;
+  final String languages;
+  final String currency;
+  final String neighbours;
+  final String noNeighbours;
+  final String capital;
+  final String flag;
+  final String distance;
+  final String sharesBorder;
+  final String yes;
+  final String no;
+  final String matchExact;
+  final String matchPartial;
+  final String matchNone;
+  final String matchHigher;
+  final String matchLower;
+  final String directions;
+  final String modeRandom;
+  final String modeDaily;
+  final String cardsTitle;
+  final String cardsDesc;
+  final String deckMap;
+  final String showAnswer;
+  final String knewIt;
+  final String notYet;
+  final String cardsDone;
+  final String cardsFirstTry;
+  final String cardsLater;
+  final String notThisOne;
 
   // Sign-in
   final String signIn;
@@ -330,6 +379,55 @@ class AppStrings {
     required this.verifyEmailHelp,
     required this.verificationCode,
     required this.wrongCode,
+    required this.higherTitle,
+    required this.higherDesc,
+    required this.morePeople,
+    required this.moreLand,
+    required this.journeyTitle,
+    required this.journeyDesc,
+    required this.journeyGoal,
+    required this.journeyHelp,
+    required this.notNeighbours,
+    required this.goBack,
+    required this.steps,
+    required this.shortestRoute,
+    required this.mysteryTitle,
+    required this.mysteryDesc,
+    required this.nextClue,
+    required this.triesTitle,
+    required this.triesDesc,
+    required this.triesLeft,
+    required this.alreadyTried,
+    required this.population,
+    required this.area,
+    required this.languages,
+    required this.currency,
+    required this.neighbours,
+    required this.noNeighbours,
+    required this.capital,
+    required this.flag,
+    required this.distance,
+    required this.sharesBorder,
+    required this.yes,
+    required this.no,
+    required this.matchExact,
+    required this.matchPartial,
+    required this.matchNone,
+    required this.matchHigher,
+    required this.matchLower,
+    required this.directions,
+    required this.modeRandom,
+    required this.modeDaily,
+    required this.cardsTitle,
+    required this.cardsDesc,
+    required this.deckMap,
+    required this.showAnswer,
+    required this.knewIt,
+    required this.notYet,
+    required this.cardsDone,
+    required this.cardsFirstTry,
+    required this.cardsLater,
+    required this.notThisOne,
 
     required this.signIn,
     required this.signUp,
@@ -568,6 +666,59 @@ class AppStrings {
     verificationCode: 'Code',
     wrongCode:
         'This code is wrong or too old. Close this window to get a new one.',
+    higherTitle: 'Higher or Lower',
+    higherDesc:
+        'Which country has more people, or more land? One mistake ends the game.',
+    morePeople: 'Which country has more people?',
+    moreLand: 'Which country is larger?',
+    journeyTitle: 'Border Journey',
+    journeyDesc: 'Go from one country to another, one neighbour at a time.',
+    journeyGoal: 'From {a} to {b}',
+    journeyHelp: 'Name a country that borders {name}.',
+    notNeighbours: '{a} and {b} have no common border.',
+    goBack: 'Go back one country',
+    steps: 'Steps: {n}',
+    shortestRoute: 'A shortest route:',
+    mysteryTitle: 'Mystery Country',
+    mysteryDesc: 'Guess the country with as few clues as possible.',
+    nextClue: 'Next clue',
+    triesTitle: 'Country in 7 Tries',
+    triesDesc:
+        'Guess a country and see what it has in common with the secret one.',
+    triesLeft: 'Tries left: {n}',
+    alreadyTried: 'You already tried this country.',
+    population: 'Population',
+    area: 'Area',
+    languages: 'Languages',
+    currency: 'Currency',
+    neighbours: 'Neighbours',
+    noNeighbours: 'None',
+    capital: 'Capital',
+    flag: 'Flag',
+    distance: 'Distance',
+    sharesBorder: 'Common border',
+    yes: 'Yes',
+    no: 'No',
+    matchExact: 'the same',
+    matchPartial: 'partly the same',
+    matchNone: 'different',
+    matchHigher: 'the secret country has more',
+    matchLower: 'the secret country has less',
+    directions:
+        'north,north-east,east,south-east,south,south-west,west,north-west',
+    modeRandom: 'Random countries',
+    modeDaily: 'Country of the day',
+    cardsTitle: 'Flashcards',
+    cardsDesc: 'Learn at your own pace: the cards you miss come back sooner.',
+    deckMap: 'Place on the map',
+    showAnswer: 'Show the answer',
+    knewIt: 'I knew it',
+    notYet: 'Not yet',
+    cardsDone: 'Well done! You know all these cards.',
+    cardsFirstTry: 'Known the first time: {n} of {total}',
+    cardsLater:
+        'The cards you missed come back tomorrow, the others later. Your progress stays on this device.',
+    notThisOne: 'It is not {name}.',
 
     signIn: 'Sign In',
     signUp: 'Sign Up',
@@ -653,7 +804,7 @@ class AppStrings {
         'You are not on the leaderboard unless you join it and choose a public name. Then everyone, even without an account, can see that name with your best score of each quiz, its time and its date. Your email and your player name are never shown there.\n\nTo leave, open the leaderboard and choose "Leave the leaderboard". Your public name is deleted and you disappear from it right away.',
     privacyDeviceTitle: 'On your device',
     privacyDevice:
-        'Your browser keeps your sign-in, your language, your theme, whether you hide the timer, a copy of the quiz data and the scores that are not saved yet. GeoMaster has no ads and no tracking tools.',
+        'Your browser keeps your sign-in, your language, your theme, whether you hide the timer, a copy of the quiz data, your progress in the flashcards and the scores that are not saved yet. GeoMaster has no ads and no tracking tools.',
     privacyServicesTitle: 'Where the data is',
     privacyServices:
         'Accounts and scores are in a Neon database in Frankfurt, Germany. Neon also sends the password emails. Vercel hosts the site, flagcdn.com provides the flags, and Google provides the fonts and a part of the app. Like any site, these services see your IP address.',
@@ -799,6 +950,59 @@ class AppStrings {
     verificationCode: 'Code',
     wrongCode:
         'Ce code est incorrect ou trop ancien. Ferme cette fenêtre pour en recevoir un nouveau.',
+    higherTitle: 'Plus ou moins',
+    higherDesc:
+        'Quel pays est le plus peuplé, ou le plus grand ? Une erreur et c\'est fini.',
+    morePeople: 'Quel pays a le plus d\'habitants ?',
+    moreLand: 'Quel pays est le plus grand ?',
+    journeyTitle: 'Voyage aux frontières',
+    journeyDesc: 'Va d\'un pays à un autre, de voisin en voisin.',
+    journeyGoal: '{a} → {b}',
+    journeyHelp: 'Tu es ici : {name}. Nomme un pays voisin.',
+    notNeighbours: '{a} et {b} n\'ont pas de frontière commune.',
+    goBack: 'Revenir au pays précédent',
+    steps: 'Étapes : {n}',
+    shortestRoute: 'Un chemin le plus court :',
+    mysteryTitle: 'Pays mystère',
+    mysteryDesc: 'Devine le pays avec le moins d\'indices possible.',
+    nextClue: 'Indice suivant',
+    triesTitle: 'Un pays en 7 essais',
+    triesDesc:
+        'Propose un pays et découvre ce qu\'il a en commun avec le pays secret.',
+    triesLeft: 'Essais restants : {n}',
+    alreadyTried: 'Tu as déjà essayé ce pays.',
+    population: 'Population',
+    area: 'Superficie',
+    languages: 'Langues',
+    currency: 'Monnaie',
+    neighbours: 'Voisins',
+    noNeighbours: 'Aucun',
+    capital: 'Capitale',
+    flag: 'Drapeau',
+    distance: 'Distance',
+    sharesBorder: 'Frontière commune',
+    yes: 'Oui',
+    no: 'Non',
+    matchExact: 'identique',
+    matchPartial: 'en partie identique',
+    matchNone: 'différent',
+    matchHigher: 'le pays secret a plus',
+    matchLower: 'le pays secret a moins',
+    directions: 'nord,nord-est,est,sud-est,sud,sud-ouest,ouest,nord-ouest',
+    modeRandom: 'Pays au hasard',
+    modeDaily: 'Pays du jour',
+    cardsTitle: 'Cartes mémoire',
+    cardsDesc:
+        'Apprends à ton rythme : les cartes ratées reviennent plus vite.',
+    deckMap: 'Place sur la carte',
+    showAnswer: 'Voir la réponse',
+    knewIt: 'Je le savais',
+    notYet: 'Pas encore',
+    cardsDone: 'Bravo ! Tu connais toutes ces cartes.',
+    cardsFirstTry: 'Connues du premier coup : {n} sur {total}',
+    cardsLater:
+        'Les cartes ratées reviennent demain, les autres plus tard. Ta progression reste sur cet appareil.',
+    notThisOne: 'Ce n\'est pas {name}.',
 
     signIn: 'Se connecter',
     signUp: 'S\'inscrire',
@@ -887,7 +1091,7 @@ class AppStrings {
         'Tu n\'es pas dans le classement, sauf si tu le rejoins et choisis un nom public. Tout le monde, même sans compte, peut alors voir ce nom avec ton meilleur score à chaque quiz, son temps et sa date. Ton e-mail et ton nom de joueur n\'y sont jamais affichés.\n\nPour le quitter, ouvre le classement et choisis « Quitter le classement ». Ton nom public est supprimé et tu disparais tout de suite du classement.',
     privacyDeviceTitle: 'Sur ton appareil',
     privacyDevice:
-        'Ton navigateur garde ta connexion, ta langue, ton thème, ton choix d\'afficher ou non le chronomètre, une copie des données des quiz et les scores pas encore enregistrés. GeoMaster n\'a ni publicité ni outil de suivi.',
+        'Ton navigateur garde ta connexion, ta langue, ton thème, ton choix d\'afficher ou non le chronomètre, une copie des données des quiz, ta progression dans les cartes mémoire et les scores pas encore enregistrés. GeoMaster n\'a ni publicité ni outil de suivi.',
     privacyServicesTitle: 'Où sont les données',
     privacyServices:
         'Les comptes et les scores sont dans une base de données Neon à Francfort, en Allemagne. Neon envoie aussi les e-mails de mot de passe. Vercel héberge le site, flagcdn.com fournit les drapeaux, et Google fournit les polices et une partie de l\'application. Comme pour tout site, ces services voient ton adresse IP.',
@@ -1033,6 +1237,58 @@ class AppStrings {
     verificationCode: 'Código',
     wrongCode:
         'Este código es incorrecto o ha caducado. Cierra esta ventana para recibir otro.',
+    higherTitle: 'Más o menos',
+    higherDesc:
+        '¿Qué país tiene más habitantes, o más superficie? Un error y se acabó.',
+    morePeople: '¿Qué país tiene más habitantes?',
+    moreLand: '¿Qué país es más grande?',
+    journeyTitle: 'Viaje por las fronteras',
+    journeyDesc: 'Ve de un país a otro, de vecino en vecino.',
+    journeyGoal: '{a} → {b}',
+    journeyHelp: 'Estás aquí: {name}. Nombra un país vecino.',
+    notNeighbours: '{a} y {b} no tienen frontera común.',
+    goBack: 'Volver al país anterior',
+    steps: 'Pasos: {n}',
+    shortestRoute: 'Una ruta más corta:',
+    mysteryTitle: 'País misterioso',
+    mysteryDesc: 'Adivina el país con el menor número de pistas.',
+    nextClue: 'Siguiente pista',
+    triesTitle: 'Un país en 7 intentos',
+    triesDesc:
+        'Propón un país y descubre qué tiene en común con el país secreto.',
+    triesLeft: 'Intentos restantes: {n}',
+    alreadyTried: 'Ya has probado este país.',
+    population: 'Población',
+    area: 'Superficie',
+    languages: 'Idiomas',
+    currency: 'Moneda',
+    neighbours: 'Vecinos',
+    noNeighbours: 'Ninguno',
+    capital: 'Capital',
+    flag: 'Bandera',
+    distance: 'Distancia',
+    sharesBorder: 'Frontera común',
+    yes: 'Sí',
+    no: 'No',
+    matchExact: 'igual',
+    matchPartial: 'igual en parte',
+    matchNone: 'diferente',
+    matchHigher: 'el país secreto tiene más',
+    matchLower: 'el país secreto tiene menos',
+    directions: 'norte,noreste,este,sureste,sur,suroeste,oeste,noroeste',
+    modeRandom: 'Países al azar',
+    modeDaily: 'País del día',
+    cardsTitle: 'Tarjetas de memoria',
+    cardsDesc: 'Aprende a tu ritmo: las tarjetas falladas vuelven antes.',
+    deckMap: 'Lugar en el mapa',
+    showAnswer: 'Ver la respuesta',
+    knewIt: 'Lo sabía',
+    notYet: 'Todavía no',
+    cardsDone: '¡Muy bien! Conoces todas estas tarjetas.',
+    cardsFirstTry: 'Sabidas a la primera: {n} de {total}',
+    cardsLater:
+        'Las tarjetas falladas vuelven mañana, las demás más tarde. Tu progreso se queda en este dispositivo.',
+    notThisOne: 'No es {name}.',
 
     signIn: 'Iniciar sesión',
     signUp: 'Registrarse',
@@ -1120,7 +1376,7 @@ class AppStrings {
         'No estás en la clasificación, salvo si te unes y eliges un nombre público. Entonces todo el mundo, incluso sin cuenta, puede ver ese nombre con tu mejor puntuación en cada quiz, su tiempo y su fecha. Tu correo y tu nombre de jugador nunca aparecen ahí.\n\nPara salir, abre la clasificación y elige «Salir de la clasificación». Tu nombre público se elimina y desapareces al momento.',
     privacyDeviceTitle: 'En tu dispositivo',
     privacyDevice:
-        'Tu navegador guarda tu sesión, tu idioma, tu tema, si ocultas el cronómetro, una copia de los datos de los quiz y las puntuaciones que aún no se han guardado. GeoMaster no tiene anuncios ni herramientas de seguimiento.',
+        'Tu navegador guarda tu sesión, tu idioma, tu tema, si ocultas el cronómetro, una copia de los datos de los quiz, tu progreso en las tarjetas de memoria y las puntuaciones que aún no se han guardado. GeoMaster no tiene anuncios ni herramientas de seguimiento.',
     privacyServicesTitle: 'Dónde están los datos',
     privacyServices:
         'Las cuentas y las puntuaciones están en una base de datos de Neon en Fráncfort, Alemania. Neon también envía los correos de contraseña. Vercel aloja el sitio, flagcdn.com ofrece las banderas, y Google ofrece las fuentes y una parte de la aplicación. Como en cualquier sitio, estos servicios ven tu dirección IP.',
@@ -1267,6 +1523,60 @@ class AppStrings {
     verificationCode: 'Code',
     wrongCode:
         'Dieser Code ist falsch oder abgelaufen. Schließe dieses Fenster, um einen neuen zu erhalten.',
+    higherTitle: 'Mehr oder weniger',
+    higherDesc:
+        'Welches Land hat mehr Einwohner oder mehr Fläche? Ein Fehler beendet das Spiel.',
+    morePeople: 'Welches Land hat mehr Einwohner?',
+    moreLand: 'Welches Land ist größer?',
+    journeyTitle: 'Reise über Grenzen',
+    journeyDesc: 'Reise von einem Land zum anderen, von Nachbar zu Nachbar.',
+    journeyGoal: '{a} → {b}',
+    journeyHelp: 'Du bist hier: {name}. Nenne ein Nachbarland.',
+    notNeighbours: '{a} und {b} haben keine gemeinsame Grenze.',
+    goBack: 'Ein Land zurück',
+    steps: 'Schritte: {n}',
+    shortestRoute: 'Ein kürzester Weg:',
+    mysteryTitle: 'Geheimnisvolles Land',
+    mysteryDesc: 'Errate das Land mit möglichst wenigen Hinweisen.',
+    nextClue: 'Nächster Hinweis',
+    triesTitle: 'Ein Land in 7 Versuchen',
+    triesDesc:
+        'Nenne ein Land und sieh, was es mit dem geheimen Land gemeinsam hat.',
+    triesLeft: 'Verbleibende Versuche: {n}',
+    alreadyTried: 'Dieses Land hast du schon versucht.',
+    population: 'Einwohner',
+    area: 'Fläche',
+    languages: 'Sprachen',
+    currency: 'Währung',
+    neighbours: 'Nachbarn',
+    noNeighbours: 'Keine',
+    capital: 'Hauptstadt',
+    flag: 'Flagge',
+    distance: 'Entfernung',
+    sharesBorder: 'Gemeinsame Grenze',
+    yes: 'Ja',
+    no: 'Nein',
+    matchExact: 'gleich',
+    matchPartial: 'teilweise gleich',
+    matchNone: 'anders',
+    matchHigher: 'das geheime Land hat mehr',
+    matchLower: 'das geheime Land hat weniger',
+    directions:
+        'Norden,Nordosten,Osten,Südosten,Süden,Südwesten,Westen,Nordwesten',
+    modeRandom: 'Zufällige Länder',
+    modeDaily: 'Land des Tages',
+    cardsTitle: 'Lernkarten',
+    cardsDesc:
+        'Lerne in deinem Tempo: Karten, die du nicht weißt, kommen früher zurück.',
+    deckMap: 'Lage auf der Karte',
+    showAnswer: 'Antwort zeigen',
+    knewIt: 'Wusste ich',
+    notYet: 'Noch nicht',
+    cardsDone: 'Gut gemacht! Du kennst alle diese Karten.',
+    cardsFirstTry: 'Auf Anhieb gewusst: {n} von {total}',
+    cardsLater:
+        'Die nicht gewussten Karten kommen morgen zurück, die anderen später. Dein Fortschritt bleibt auf diesem Gerät.',
+    notThisOne: 'Es ist nicht {name}.',
 
     signIn: 'Anmelden',
     signUp: 'Registrieren',
@@ -1354,7 +1664,7 @@ class AppStrings {
         'Du bist nicht auf der Rangliste, außer du trittst ihr bei und wählst einen öffentlichen Namen. Dann können alle, auch ohne Konto, diesen Namen mit deinem besten Ergebnis in jedem Quiz, der Zeit und dem Datum sehen. Deine E-Mail und dein Spielername werden dort nie angezeigt.\n\nUm sie zu verlassen, öffne die Rangliste und wähle „Die Rangliste verlassen“. Dein öffentlicher Name wird gelöscht und du verschwindest sofort von der Rangliste.',
     privacyDeviceTitle: 'Auf deinem Gerät',
     privacyDevice:
-        'Dein Browser behält deine Anmeldung, deine Sprache, dein Design, ob du die Stoppuhr ausblendest, eine Kopie der Quizdaten und die noch nicht gespeicherten Ergebnisse. GeoMaster hat keine Werbung und keine Tracking-Werkzeuge.',
+        'Dein Browser behält deine Anmeldung, deine Sprache, dein Design, ob du die Stoppuhr ausblendest, eine Kopie der Quizdaten, deinen Fortschritt bei den Lernkarten und die noch nicht gespeicherten Ergebnisse. GeoMaster hat keine Werbung und keine Tracking-Werkzeuge.',
     privacyServicesTitle: 'Wo die Daten sind',
     privacyServices:
         'Konten und Ergebnisse liegen in einer Neon-Datenbank in Frankfurt, Deutschland. Neon sendet auch die Passwort-E-Mails. Vercel hostet die Seite, flagcdn.com liefert die Flaggen, und Google liefert die Schriften und einen Teil der App. Wie bei jeder Website sehen diese Dienste deine IP-Adresse.',
@@ -1500,6 +1810,57 @@ class AppStrings {
     verificationCode: 'Código',
     wrongCode:
         'Este código está errado ou expirou. Fecha esta janela para receberes outro.',
+    higherTitle: 'Mais ou menos',
+    higherDesc:
+        'Que país tem mais habitantes, ou mais território? Um erro e o jogo acaba.',
+    morePeople: 'Que país tem mais habitantes?',
+    moreLand: 'Que país é maior?',
+    journeyTitle: 'Viagem pelas fronteiras',
+    journeyDesc: 'Vai de um país a outro, de vizinho em vizinho.',
+    journeyGoal: '{a} → {b}',
+    journeyHelp: 'Estás aqui: {name}. Diz um país vizinho.',
+    notNeighbours: '{a} e {b} não têm fronteira comum.',
+    goBack: 'Voltar ao país anterior',
+    steps: 'Passos: {n}',
+    shortestRoute: 'Um caminho mais curto:',
+    mysteryTitle: 'País mistério',
+    mysteryDesc: 'Adivinha o país com o mínimo de pistas.',
+    nextClue: 'Próxima pista',
+    triesTitle: 'Um país em 7 tentativas',
+    triesDesc: 'Propõe um país e vê o que tem em comum com o país secreto.',
+    triesLeft: 'Tentativas restantes: {n}',
+    alreadyTried: 'Já tentaste este país.',
+    population: 'População',
+    area: 'Área',
+    languages: 'Línguas',
+    currency: 'Moeda',
+    neighbours: 'Vizinhos',
+    noNeighbours: 'Nenhum',
+    capital: 'Capital',
+    flag: 'Bandeira',
+    distance: 'Distância',
+    sharesBorder: 'Fronteira comum',
+    yes: 'Sim',
+    no: 'Não',
+    matchExact: 'igual',
+    matchPartial: 'igual em parte',
+    matchNone: 'diferente',
+    matchHigher: 'o país secreto tem mais',
+    matchLower: 'o país secreto tem menos',
+    directions: 'norte,nordeste,este,sudeste,sul,sudoeste,oeste,noroeste',
+    modeRandom: 'Países ao acaso',
+    modeDaily: 'País do dia',
+    cardsTitle: 'Cartões de memória',
+    cardsDesc: 'Aprende ao teu ritmo: os cartões que falhas voltam mais cedo.',
+    deckMap: 'Lugar no mapa',
+    showAnswer: 'Ver a resposta',
+    knewIt: 'Eu sabia',
+    notYet: 'Ainda não',
+    cardsDone: 'Muito bem! Conheces todos estes cartões.',
+    cardsFirstTry: 'Sabidos à primeira: {n} de {total}',
+    cardsLater:
+        'Os cartões falhados voltam amanhã, os outros mais tarde. O teu progresso fica neste dispositivo.',
+    notThisOne: 'Não é {name}.',
 
     signIn: 'Iniciar sessão',
     signUp: 'Registar',
@@ -1587,7 +1948,7 @@ class AppStrings {
         'Não estás na classificação, a não ser que entres e escolhas um nome público. Nesse caso, toda a gente, mesmo sem conta, pode ver esse nome com a tua melhor pontuação em cada quiz, o seu tempo e a sua data. O teu e-mail e o teu nome de jogador nunca aparecem lá.\n\nPara sair, abre a classificação e escolhe «Sair da classificação». O teu nome público é eliminado e desapareces de imediato.',
     privacyDeviceTitle: 'No teu dispositivo',
     privacyDevice:
-        'O teu navegador guarda a tua sessão, o teu idioma, o teu tema, se ocultas o cronómetro, uma cópia dos dados dos quizzes e as pontuações ainda não guardadas. O GeoMaster não tem publicidade nem ferramentas de rastreio.',
+        'O teu navegador guarda a tua sessão, o teu idioma, o teu tema, se ocultas o cronómetro, uma cópia dos dados dos quizzes, o teu progresso nos cartões de memória e as pontuações ainda não guardadas. O GeoMaster não tem publicidade nem ferramentas de rastreio.',
     privacyServicesTitle: 'Onde estão os dados',
     privacyServices:
         'As contas e as pontuações estão numa base de dados Neon em Frankfurt, na Alemanha. A Neon também envia os e-mails de palavra-passe. A Vercel aloja o site, o flagcdn.com fornece as bandeiras, e a Google fornece os tipos de letra e uma parte da aplicação. Como em qualquer site, estes serviços veem o teu endereço IP.',
@@ -1730,6 +2091,58 @@ class AppStrings {
     verificationCode: 'Код',
     wrongCode:
         'Код неверный или устарел. Закрой это окно, чтобы получить новый.',
+    higherTitle: 'Больше или меньше',
+    higherDesc:
+        'В какой стране больше людей или больше территория? Одна ошибка – и игра окончена.',
+    morePeople: 'В какой стране больше жителей?',
+    moreLand: 'Какая страна больше по площади?',
+    journeyTitle: 'Путешествие по границам',
+    journeyDesc: 'Доберись из одной страны в другую через соседей.',
+    journeyGoal: '{a} → {b}',
+    journeyHelp: 'Ты здесь: {name}. Назови соседнюю страну.',
+    notNeighbours: 'У {a} и {b} нет общей границы.',
+    goBack: 'Вернуться на одну страну',
+    steps: 'Шаги: {n}',
+    shortestRoute: 'Один из кратчайших путей:',
+    mysteryTitle: 'Загадочная страна',
+    mysteryDesc: 'Угадай страну, используя как можно меньше подсказок.',
+    nextClue: 'Следующая подсказка',
+    triesTitle: 'Страна за 7 попыток',
+    triesDesc: 'Назови страну и узнай, что у неё общего с загаданной.',
+    triesLeft: 'Осталось попыток: {n}',
+    alreadyTried: 'Ты уже называл эту страну.',
+    population: 'Население',
+    area: 'Площадь',
+    languages: 'Языки',
+    currency: 'Валюта',
+    neighbours: 'Соседи',
+    noNeighbours: 'Нет',
+    capital: 'Столица',
+    flag: 'Флаг',
+    distance: 'Расстояние',
+    sharesBorder: 'Общая граница',
+    yes: 'Да',
+    no: 'Нет',
+    matchExact: 'совпадает',
+    matchPartial: 'частично совпадает',
+    matchNone: 'отличается',
+    matchHigher: 'у загаданной страны больше',
+    matchLower: 'у загаданной страны меньше',
+    directions:
+        'север,северо-восток,восток,юго-восток,юг,юго-запад,запад,северо-запад',
+    modeRandom: 'Случайные страны',
+    modeDaily: 'Страна дня',
+    cardsTitle: 'Карточки',
+    cardsDesc: 'Учись в своём темпе: незнакомые карточки возвращаются чаще.',
+    deckMap: 'Место на карте',
+    showAnswer: 'Показать ответ',
+    knewIt: 'Я знал(а)',
+    notYet: 'Ещё нет',
+    cardsDone: 'Молодец! Ты знаешь все эти карточки.',
+    cardsFirstTry: 'Сразу: {n} из {total}',
+    cardsLater:
+        'Незнакомые карточки вернутся завтра, остальные позже. Прогресс хранится на этом устройстве.',
+    notThisOne: 'Это не {name}.',
 
     signIn: 'Войти',
     signUp: 'Зарегистрироваться',
@@ -1812,7 +2225,7 @@ class AppStrings {
         'Тебя нет в таблице лидеров, пока ты не вступишь в неё и не выберешь публичное имя. Тогда все, даже без аккаунта, увидят это имя с твоим лучшим результатом в каждой викторине, его временем и датой. Твоя почта и имя игрока там никогда не показываются.\n\nЧтобы выйти, открой таблицу лидеров и выбери «Выйти из таблицы лидеров». Публичное имя удаляется, и ты сразу исчезаешь из таблицы.',
     privacyDeviceTitle: 'На твоём устройстве',
     privacyDevice:
-        'Браузер хранит твой вход, язык, тему, выбор, показывать ли секундомер, копию данных викторин и ещё не сохранённые результаты. В GeoMaster нет рекламы и средств слежения.',
+        'Браузер хранит твой вход, язык, тему, выбор, показывать ли секундомер, копию данных викторин, прогресс в карточках и ещё не сохранённые результаты. В GeoMaster нет рекламы и средств слежения.',
     privacyServicesTitle: 'Где хранятся данные',
     privacyServices:
         'Аккаунты и результаты хранятся в базе данных Neon во Франкфурте, Германия. Neon также отправляет письма для смены пароля. Сайт размещён на Vercel, флаги предоставляет flagcdn.com, а шрифты и часть приложения — Google. Как и на любом сайте, эти сервисы видят твой IP-адрес.',
@@ -1948,6 +2361,55 @@ class AppStrings {
     verifyEmailHelp: '別のアカウントと連携する前に、{email}に送られたコードを入力してください。',
     verificationCode: 'コード',
     wrongCode: 'コードが間違っているか、期限切れです。この画面を閉じて新しいコードを受け取ってください。',
+    higherTitle: '多い？少ない？',
+    higherDesc: '人口が多いのは？面積が広いのは？1回間違えたら終了。',
+    morePeople: '人口が多いのはどちらの国？',
+    moreLand: '面積が広いのはどちらの国？',
+    journeyTitle: '国境の旅',
+    journeyDesc: '隣の国をたどって、別の国まで旅しよう。',
+    journeyGoal: '{a} → {b}',
+    journeyHelp: '{name}の隣の国を答えよう。',
+    notNeighbours: '{a}と{b}は国境を接していません。',
+    goBack: '1つ前の国に戻る',
+    steps: 'ステップ：{n}',
+    shortestRoute: '最短ルートの例：',
+    mysteryTitle: 'ミステリーカントリー',
+    mysteryDesc: 'できるだけ少ないヒントで国を当てよう。',
+    nextClue: '次のヒント',
+    triesTitle: '7回で国当て',
+    triesDesc: '国を答えて、正解の国との共通点を見つけよう。',
+    triesLeft: '残り回数：{n}',
+    alreadyTried: 'この国はもう答えました。',
+    population: '人口',
+    area: '面積',
+    languages: '言語',
+    currency: '通貨',
+    neighbours: '隣国',
+    noNeighbours: 'なし',
+    capital: '首都',
+    flag: '国旗',
+    distance: '距離',
+    sharesBorder: '国境を接する',
+    yes: 'はい',
+    no: 'いいえ',
+    matchExact: '同じ',
+    matchPartial: '一部同じ',
+    matchNone: '違う',
+    matchHigher: '正解の国のほうが多い',
+    matchLower: '正解の国のほうが少ない',
+    directions: '北,北東,東,南東,南,南西,西,北西',
+    modeRandom: 'ランダム',
+    modeDaily: '今日の国',
+    cardsTitle: '暗記カード',
+    cardsDesc: '自分のペースで学ぼう。間違えたカードは早くまた出ます。',
+    deckMap: '地図上の位置',
+    showAnswer: '答えを見る',
+    knewIt: '知っていた',
+    notYet: 'まだ',
+    cardsDone: 'よくできました！全部覚えました。',
+    cardsFirstTry: '1回目で正解：{total}枚中{n}枚',
+    cardsLater: '間違えたカードは明日、その他はもっと後に出ます。進み具合はこの端末に保存されます。',
+    notThisOne: '{name}ではありません。',
 
     signIn: 'ログイン',
     signUp: '新規登録',
@@ -2026,7 +2488,7 @@ class AppStrings {
         '参加して公開名を選ばない限り、ランキングには表示されません。参加すると、その名前と各クイズのベストスコア、タイム、日付が、アカウントのない人を含む全員に公開されます。メールアドレスとプレイヤー名が表示されることはありません。\n\n抜けるには、ランキングを開いて「ランキングから抜ける」を選んでください。公開名は削除され、すぐにランキングから消えます。',
     privacyDeviceTitle: 'お使いの端末',
     privacyDevice:
-        'ブラウザには、ログイン状態、言語、テーマ、タイマーの表示設定、クイズのデータのコピー、まだ保存されていないスコアが保存されます。GeoMasterには広告も追跡ツールもありません。',
+        'ブラウザには、ログイン状態、言語、テーマ、タイマーの表示設定、クイズのデータのコピー、暗記カードの進み具合、まだ保存されていないスコアが保存されます。GeoMasterには広告も追跡ツールもありません。',
     privacyServicesTitle: 'データの保存場所',
     privacyServices:
         'アカウントとスコアは、ドイツのフランクフルトにあるNeonのデータベースに保存されます。パスワードのメールもNeonが送信します。サイトはVercelで公開され、国旗はflagcdn.com、フォントとアプリの一部はGoogleから提供されます。ほかのサイトと同じように、これらのサービスにはIPアドレスが伝わります。',
