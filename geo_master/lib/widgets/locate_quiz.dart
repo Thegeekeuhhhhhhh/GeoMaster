@@ -350,7 +350,7 @@ class _LocateQuizState extends State<LocateQuiz> {
                         l10n: l10n,
                         transform: _transform,
                         onTap: _onMapTap,
-                        marks: (transform) => _ResultPainter(
+                        marks: (transform) => PlaceMarksPainter(
                           dotPositions: _map!.dots,
                           marks: _marks,
                           transform: transform,
@@ -402,6 +402,8 @@ class _LocateQuizState extends State<LocateQuiz> {
                         onPressed: _onNameSubmitted,
                       ),
                     ),
+                    // The default action makes the browser lose the next letters.
+                    textInputAction: TextInputAction.unspecified,
                     onSubmitted: (_) => _onNameSubmitted(),
                   ),
               ] else
@@ -431,11 +433,11 @@ class _LocateQuizState extends State<LocateQuiz> {
 
 /// The dots of the small countries, then a check or a cross on the answers:
 /// a small country would not be seen, nor the colors by everyone.
-class _ResultPainter extends SmallCountryDotPainter {
+class PlaceMarksPainter extends SmallCountryDotPainter {
   /// Whether the country at each point is right.
   final Map<Offset, bool> marks;
 
-  _ResultPainter({
+  PlaceMarksPainter({
     required super.dotPositions,
     required this.marks,
     required super.transform,
