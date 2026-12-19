@@ -5,6 +5,7 @@ import 'package:geo_master/pages/profile_page.dart';
 import 'package:geo_master/services/score_service.dart';
 import '../services/auth_service.dart';
 import 'account_dialog.dart';
+import 'connected_accounts.dart';
 import 'game_icon.dart';
 import 'load_error.dart';
 import 'quiz_timer.dart';
@@ -255,6 +256,8 @@ class ProfilePageState extends State<ProfilePage> {
                     ..._history.map((e) => _HistoryTile(entry: e)),
 
                   const SizedBox(height: 28),
+                  const ConnectedAccounts(),
+                  const SizedBox(height: 16),
                   TextButton(
                     onPressed: () => Navigator.push(
                       context,

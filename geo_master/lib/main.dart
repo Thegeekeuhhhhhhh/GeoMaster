@@ -6,6 +6,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:geo_master/enums/app_language.dart';
 import 'package:geo_master/l10n/app_strings.dart';
 import 'package:geo_master/pages/home_page.dart';
+import 'package:geo_master/pages/profile_page.dart';
 import 'package:geo_master/pages/reset_password_page.dart';
 import 'package:geo_master/services/auth_service.dart';
 import 'package:geo_master/services/settings_service.dart';
@@ -45,6 +46,20 @@ class _GeoMasterAppState extends State<GeoMasterApp> {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _navigator.currentState?.push(
           MaterialPageRoute(builder: (_) => ResetPasswordPage(token: token)),
+        );
+      });
+    }
+    final linkMessage = AuthService.linkMessage;
+    if (linkMessage != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        // Back to where the player left the app.
+        if (AuthService.isLoggedIn) {
+          _navigator.currentState?.push(
+            MaterialPageRoute(builder: (_) => const ProfilePage()),
+          );
+        }
+        _messengerKey.currentState?.showSnackBar(
+          SnackBar(content: Text(linkMessage)),
         );
       });
     }
