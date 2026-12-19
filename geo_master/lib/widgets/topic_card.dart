@@ -1,144 +1,125 @@
 import 'package:flutter/material.dart';
+import 'package:geo_master/models/game.dart';
+
 import 'game_icon.dart';
 
 class TopicCard extends StatelessWidget {
-  final String icon;
-  final String label;
-  final String description;
-  final Color accentColor;
-  final bool comingSoon;
-  final String comingSoonLabel;
-  final VoidCallback onTap;
-  final String optionsLabel;
+  final Game game;
 
-  /// Opens other ways to play, from a button on the card.
-  final VoidCallback? onOptions;
+  /// False on phones, where the description is only shown once it is opened.
+  final bool showDescription;
+  final VoidCallback onTap;
 
   const TopicCard({
     super.key,
-    required this.icon,
-    required this.label,
-    required this.description,
-    required this.accentColor,
+    required this.game,
+    required this.showDescription,
     required this.onTap,
-    this.comingSoon = false,
-    this.comingSoonLabel = '',
-    this.optionsLabel = '',
-    this.onOptions,
   });
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    final card = Semantics(
+    return Semantics(
       button: true,
-      enabled: !comingSoon,
-      child: Container(
-        decoration: BoxDecoration(
-          color: colorScheme.surface,
-          borderRadius: BorderRadius.circular(16),
-          border: Border(left: BorderSide(color: accentColor, width: 5)),
-          boxShadow: [
-            BoxShadow(
-              color: colorScheme.shadow.withOpacity(0.06),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
-            ),
-          ],
+      child: Material(
+        color: colorScheme.surfaceContainerLow,
+        clipBehavior: Clip.antiAlias,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(color: colorScheme.outlineVariant),
         ),
-        child: Material(
-          type: MaterialType.transparency,
-          child: InkWell(
-            onTap: comingSoon ? null : onTap,
-            focusColor: colorScheme.primary.withValues(alpha: 0.25),
-            borderRadius: BorderRadius.circular(16),
-            child: Padding(
-              padding: const EdgeInsets.all(18),
-              child: Row(
-                children: [
-                  GameIcon(icon, height: 44),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Wrap(
-                          spacing: 8,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          children: [
-                            Text(
-                              label,
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                                color: comingSoon
-                                    ? colorScheme.onSurfaceVariant
-                                    : colorScheme.onSurface,
-                              ),
-                            ),
-                            if (comingSoon) ...[
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 7,
-                                  vertical: 2,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: colorScheme.surfaceContainerHighest,
-                                  borderRadius: BorderRadius.circular(6),
-                                ),
-                                child: Text(
-                                  comingSoonLabel,
-                                  style: TextStyle(
-                                    fontSize: 11,
-                                    color: colorScheme.onSurfaceVariant,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ],
-                        ),
-                        const SizedBox(height: 3),
-                        Text(
-                          description,
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  if (onOptions != null)
-                    const SizedBox(width: 40)
-                  else if (!comingSoon)
-                    Icon(
-                      Icons.arrow_forward_ios,
-                      size: 14,
-                      color: colorScheme.onSurfaceVariant,
-                    ),
-                ],
+        child: InkWell(
+          onTap: onTap,
+          focusColor: colorScheme.primary.withValues(alpha: 0.25),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Container(
+                color: game.color.withValues(alpha: 0.18),
+                padding: const EdgeInsets.symmetric(vertical: 20),
+                child: GameIcon(game.icon, height: 64),
               ),
-            ),
+              Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  children: [
+                    Text(
+                      game.title,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: colorScheme.onSurface,
+                      ),
+                    ),
+                    if (showDescription) ...[
+                      const SizedBox(height: 6),
+                      Text(
+                        game.description,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ],
           ),
         ),
       ),
     );
-    if (onOptions == null) return card;
-
-    return Stack(
-      alignment: Alignment.centerRight,
-      children: [
-        card,
-        Padding(
-          padding: const EdgeInsets.only(right: 8),
-          child: IconButton(
-            tooltip: optionsLabel,
-            icon: const Icon(Icons.tune),
-            onPressed: onOptions,
-          ),
-        ),
-      ],
-    );
   }
+}
+
+/// The [games] in rows of 3 cards, or 2 on a phone.
+class GameGrid extends StatelessWidget {
+  final List<Game> games;
+  final ValueChanged<Game> onOpen;
+
+  const GameGrid({super.key, required this.games, required this.onOpen});
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      const gap = 14.0;
+      final wide = constraints.maxWidth >= 600;
+      final columns = wide
+          ? 3
+          // Very large text needs the whole width.
+          : MediaQuery.textScalerOf(context).scale(1) > 1.5
+          ? 1
+          : 2;
+      return Column(
+        children: [
+          for (var start = 0; start < games.length; start += columns)
+            Padding(
+              padding: const EdgeInsets.only(bottom: gap),
+              child: IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: gap,
+                  children: [
+                    for (var i = start; i < start + columns; i++)
+                      Expanded(
+                        child: i < games.length
+                            ? TopicCard(
+                                game: games[i],
+                                showDescription: wide,
+                                onTap: () => onOpen(games[i]),
+                              )
+                            : const SizedBox(),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      );
+    },
+  );
 }

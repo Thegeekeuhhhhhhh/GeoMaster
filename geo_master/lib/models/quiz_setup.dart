@@ -3,20 +3,34 @@ import 'package:geo_master/models/country.dart';
 
 /// What the player chose to be asked about.
 class QuizSetup {
-  static const _standardCount = 20;
-  static const questionCounts = [10, _standardCount];
+  static const questionCounts = [10, 20, 50];
 
   /// The whole world if null.
   final Continent? continent;
 
-  /// Every question if null. The Countries quiz always asks them all.
+  /// Every question if null.
   final int? questionCount;
 
-  const QuizSetup({this.continent, this.questionCount = _standardCount});
+  /// The number of questions of the games that can be compared.
+  final int? standardCount;
+
+  const QuizSetup({
+    this.continent,
+    this.questionCount = 20,
+    this.standardCount = 20,
+  });
+
+  /// For the games that normally ask everything.
+  const QuizSetup.all({this.continent, this.questionCount})
+    : standardCount = null;
 
   /// Any other game is a practice game: its score can't be compared, so it is
   /// not saved.
-  bool get isStandard => continent == null && questionCount == _standardCount;
+  bool get isStandard => continent == null && questionCount == standardCount;
+
+  /// How many of [total] questions to ask.
+  int countOf(int total) =>
+      questionCount == null || questionCount! > total ? total : questionCount!;
 
   bool includes(Country country) =>
       country.isPlayable &&

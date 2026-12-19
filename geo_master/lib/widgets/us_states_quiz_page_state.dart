@@ -24,6 +24,10 @@ class USStatesQuizPageState extends State<USStatesQuizPage> {
   bool _quizFinished = false;
   bool _resultsShown = false;
 
+  /// How many names end the game.
+  late final _target = widget.setup.countOf(_usStates.length);
+  bool get _gaveUp => _quizFinished && _score < _target;
+
   late final l10n = AppStrings.of(widget.language);
 
   late ColorScheme _colorScheme;
@@ -113,7 +117,7 @@ class USStatesQuizPageState extends State<USStatesQuizPage> {
         _textController.clear();
       });
 
-      if (_correctCodes.length == _usStates.length) {
+      if (_correctCodes.length == _target) {
         _stopwatch.stop();
         _quizFinished = true;
         await _showResults();
@@ -133,7 +137,7 @@ class USStatesQuizPageState extends State<USStatesQuizPage> {
 
       final fill = isCorrect
           ? guessedColor.svgHex
-          : _quizFinished
+          : _gaveUp
           ? missedColor.svgHex
           : unguessedHex;
 
@@ -160,8 +164,9 @@ class USStatesQuizPageState extends State<USStatesQuizPage> {
       context: context,
       quizType: 'states',
       score: _score,
-      total: _usStates.length,
+      total: _target,
       time: _stopwatch.elapsed,
+      practice: !widget.setup.isStandard,
     );
   }
 
@@ -217,8 +222,7 @@ class USStatesQuizPageState extends State<USStatesQuizPage> {
     _colorScheme = Theme.of(context).colorScheme;
     final colorScheme = _colorScheme;
 
-    final progress =
-        _correctCodes.length / (_usStates.isEmpty ? 1 : _usStates.length);
+    final progress = _correctCodes.length / (_target == 0 ? 1 : _target);
 
     return PopScope(
       canPop: _resultsShown || (_score == 0 && !_quizFinished),
@@ -276,12 +280,11 @@ class USStatesQuizPageState extends State<USStatesQuizPage> {
                     children: [
                       QuizTimer(stopwatch: _stopwatch, l10n: l10n),
                       MapLegend(guessedColor, l10n.guessed),
-                      if (_quizFinished && _score < _usStates.length)
-                        MapLegend(missedColor, l10n.missed),
+                      if (_gaveUp) MapLegend(missedColor, l10n.missed),
                       Semantics(
                         liveRegion: true,
                         child: Text(
-                          '${l10n.score}: $_score / ${_usStates.length}',
+                          '${l10n.score}: $_score / $_target',
                           style: TextStyle(
                             fontSize: 13,
                             color: colorScheme.onSurfaceVariant,

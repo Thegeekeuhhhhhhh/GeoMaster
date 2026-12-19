@@ -10,7 +10,7 @@ class CountriesMapPage extends StatefulWidget {
   const CountriesMapPage({
     super.key,
     required this.language,
-    this.setup = const QuizSetup(),
+    this.setup = const QuizSetup.all(),
   });
 
   @override

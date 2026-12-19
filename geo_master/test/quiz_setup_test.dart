@@ -22,6 +22,7 @@ import 'package:geo_master/services/us_states_service.dart';
 import 'package:geo_master/widgets/answer_choices.dart';
 import 'package:geo_master/widgets/choice_quiz.dart';
 import 'package:geo_master/widgets/small_country_dot_painter.dart';
+import 'package:geo_master/widgets/topic_card.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -155,17 +156,66 @@ void main() {
     await settle(tester);
   }
 
-  testWidgets('one tap starts the standard game', (tester) async {
+  testWidgets('Play starts the standard game', (tester) async {
     await openHome(tester);
     await tap(tester, find.text('Flags of the World'));
+    await tap(tester, find.text('Play'));
     final quiz = tester.widget<ChoiceQuiz>(find.byType(ChoiceQuiz));
     expect(quiz.setup.isStandard, isTrue);
     expect(find.text('1 / 20'), findsOneWidget);
   });
 
+  testWidgets('every game has question counts', (tester) async {
+    USStatesService.memory = [
+      for (final row
+          in jsonDecode(File('../data/us_states_data.json').readAsStringSync())
+              as List)
+        USState.fromJson({
+          ...row,
+          'population': (row['population'] as num).toDouble(),
+        }),
+    ];
+    await openHome(tester);
+    final cards = tester.widgetList<TopicCard>(find.byType(TopicCard)).toList();
+    for (final card in cards) {
+      await tap(tester, find.text(card.game.title));
+      await tap(tester, find.widgetWithText(ChoiceChip, '10'));
+      expect(find.textContaining('Practice game'), findsOneWidget);
+      await tap(tester, find.text('Play'));
+      expect(
+        find.textContaining(RegExp(r'/ 10$')),
+        findsOneWidget,
+        reason: card.game.title,
+      );
+      await tap(tester, find.byType(BackButton));
+    }
+  });
+
+  for (final (width, columns) in [(360.0, 2), (800.0, 3), (1400.0, 3)]) {
+    testWidgets('the home page has $columns cards a row at $width', (
+      tester,
+    ) async {
+      tester.view.physicalSize = Size(width, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await openHome(tester);
+      final rows = <double, int>{};
+      for (final card in find.byType(TopicCard).evaluate()) {
+        final box = card.renderObject! as RenderBox;
+        rows.update(
+          box.localToGlobal(Offset.zero).dy,
+          (n) => n + 1,
+          ifAbsent: () => 1,
+        );
+      }
+      expect(rows.values.first, columns);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets('the sheet tells which games are saved', (tester) async {
     await openHome(tester);
-    await tap(tester, find.byTooltip('World Capitals: Game options'));
+    await tap(tester, find.text('World Capitals'));
     final standard = find.textContaining('Standard game');
     final practice = find.textContaining('Practice game');
     bool isSelected(String label) => tester
@@ -206,7 +256,7 @@ void main() {
       for (final row in json) Country.fromJson({...row, 'continent': null}),
     ];
     await openHome(tester);
-    await tap(tester, find.byTooltip('Flags of the World: Game options'));
+    await tap(tester, find.text('Flags of the World'));
     expect(find.text('Africa'), findsNothing);
     await tap(tester, find.text('Play'));
     expect(find.text('1 / 20'), findsOneWidget);
@@ -218,7 +268,7 @@ void main() {
       (tester) async {
         await (signedIn ? signIn() : AuthService.signOut());
         await openHome(tester);
-        await tap(tester, find.byTooltip('Flags of the World: Game options'));
+        await tap(tester, find.text('Flags of the World'));
         await tap(tester, find.text('South America'));
         await tap(tester, find.text('10'));
         await tap(tester, find.text('Play'));
@@ -241,6 +291,8 @@ void main() {
   }
 
   testWidgets('a continent map leaves the other countries out', (tester) async {
+    // An earlier test may have left without waiting for the map.
+    rootBundle.clear();
     await tester.runAsync(() => rootBundle.loadString('assets/world_map.svg'));
     await tester.pumpWidget(
       const MaterialApp(

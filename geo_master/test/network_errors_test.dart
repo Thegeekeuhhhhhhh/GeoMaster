@@ -131,6 +131,8 @@ void main() {
 
     await tester.tap(find.text(l10n.flagsTitle));
     await settle(tester);
+    await tester.tap(find.text(l10n.play));
+    await settle(tester);
     expect(find.textContaining('1 / '), findsOneWidget);
   });
 
