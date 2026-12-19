@@ -4,28 +4,42 @@ import 'package:flutter/material.dart';
 import 'package:geo_master/enums/app_language.dart';
 import 'package:geo_master/l10n/app_strings.dart';
 import 'package:geo_master/models/country.dart';
+import 'package:geo_master/models/quiz_setup.dart';
 import 'package:geo_master/services/country_service.dart';
 import 'package:geo_master/services/quiz_choices.dart';
 import 'package:geo_master/widgets/choice_quiz.dart';
 
 class NeighboursQuizPage extends StatelessWidget {
   final AppLanguage language;
-  const NeighboursQuizPage({super.key, required this.language});
+  final QuizSetup setup;
+  const NeighboursQuizPage({
+    super.key,
+    required this.language,
+    this.setup = const QuizSetup(),
+  });
+
+  // The home page only opens the quiz once the countries are loaded.
+  static List<Country> _playable() =>
+      CountryService.memory!.where((c) => c.isPlayable).toList();
+
+  /// Islands have no neighbour.
+  static List<Country> askedCountries() {
+    final countries = _playable();
+    return countries
+        .where((c) => countries.any((other) => areNeighbours(c, other)))
+        .toList();
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppStrings.of(language);
-    // The home page only opens the quiz once the countries are loaded.
-    final countries = CountryService.memory!
-        .where((c) => c.isPlayable)
-        .toList();
+    final countries = _playable();
     return ChoiceQuiz(
       quizType: 'neighbours',
       title: l10n.neighboursTitle,
       instruction: l10n.neighboursQuestion,
-      questions: countries
-          .where((c) => countries.any((other) => areNeighbours(c, other)))
-          .map((c) => _question(c, countries)),
+      questions: askedCountries().map((c) => _question(c, countries)),
+      setup: setup,
       l10n: l10n,
     );
   }

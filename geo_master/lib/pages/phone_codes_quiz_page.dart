@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:geo_master/enums/app_language.dart';
 import 'package:geo_master/l10n/app_strings.dart';
 import 'package:geo_master/models/country.dart';
+import 'package:geo_master/models/quiz_setup.dart';
 import 'package:geo_master/services/country_names.dart';
 import 'package:geo_master/services/country_service.dart';
 import 'package:geo_master/widgets/auth_gate.dart';
@@ -15,15 +16,24 @@ import 'package:geo_master/widgets/zoomable_map.dart';
 
 class PhoneCodesQuizPage extends StatefulWidget {
   final AppLanguage language;
-  const PhoneCodesQuizPage({super.key, required this.language});
+  final QuizSetup setup;
+  const PhoneCodesQuizPage({
+    super.key,
+    required this.language,
+    this.setup = const QuizSetup(),
+  });
+
+  /// Each code once, even when several countries share it.
+  static Set<String> askedCodes() => {
+    for (final c in CountryService.memory!)
+      if (c.isPlayable) c.callingCode,
+  };
 
   @override
   State<PhoneCodesQuizPage> createState() => _PhoneCodesQuizPageState();
 }
 
 class _PhoneCodesQuizPageState extends State<PhoneCodesQuizPage> {
-  static const int _quizSize = 20;
-
   late final l10n = AppStrings.of(widget.language);
   // The home page only opens the quiz once the countries are loaded.
   final List<Country> _countries = CountryService.memory!
@@ -31,10 +41,10 @@ class _PhoneCodesQuizPageState extends State<PhoneCodesQuizPage> {
       .toList();
   late final _names = CountryNames(_countries, widget.language);
 
-  /// Each code once, even when several countries share it.
-  late final List<String> _codes = ({
-    for (final c in _countries) c.callingCode,
-  }.toList()..shuffle()).take(_quizSize).toList();
+  late final List<String> _codes =
+      (PhoneCodesQuizPage.askedCodes().toList()..shuffle())
+          .take(widget.setup.questionCount ?? _countries.length)
+          .toList();
   int _currentIndex = 0;
   int _score = 0;
   Country? _selected;
@@ -150,6 +160,7 @@ class _PhoneCodesQuizPageState extends State<PhoneCodesQuizPage> {
           score: _score,
           total: _codes.length,
           time: _stopwatch.elapsed,
+          practice: !widget.setup.isStandard,
         );
       } finally {
         _saving = false;

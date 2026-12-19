@@ -32,6 +32,10 @@ class CountriesMapPageState extends State<CountriesMapPage>
   bool _quizFinished = false;
   bool _resultsShown = false;
 
+  /// How many names end the game.
+  late final _target = widget.setup.countOf(_countries.length);
+  bool get _gaveUp => _quizFinished && _score < _target;
+
   late final l10n = AppStrings.of(widget.language);
   late final CountryNames _names;
 
@@ -84,7 +88,7 @@ class CountriesMapPageState extends State<CountriesMapPage>
       for (final country in _countries) {
         if (_correctCodes.contains(country.cca2.toLowerCase())) {
           _patchCachedSvg(country.cca2, guessedColor);
-        } else if (_quizFinished) {
+        } else if (_gaveUp) {
           _patchCachedSvg(country.cca2, missedColor);
         }
       }
@@ -131,7 +135,7 @@ class CountriesMapPageState extends State<CountriesMapPage>
       _textController.clear();
     });
 
-    if (_correctCodes.length == _countries.length) {
+    if (_correctCodes.length == _target) {
       _stopwatch.stop();
       _quizFinished = true;
       await _showResults();
@@ -144,7 +148,7 @@ class CountriesMapPageState extends State<CountriesMapPage>
       context: context,
       quizType: 'countries',
       score: _score,
-      total: _countries.length,
+      total: _target,
       time: _stopwatch.elapsed,
       practice: !widget.setup.isStandard,
     );
@@ -208,8 +212,7 @@ class CountriesMapPageState extends State<CountriesMapPage>
   @override
   Widget build(BuildContext context) {
     final colorScheme = _colorScheme;
-    final progress =
-        _correctCodes.length / (_countries.isEmpty ? 1 : _countries.length);
+    final progress = _correctCodes.length / (_target == 0 ? 1 : _target);
 
     return PopScope(
       canPop: _resultsShown || (_score == 0 && !_quizFinished),
@@ -269,12 +272,11 @@ class CountriesMapPageState extends State<CountriesMapPage>
                       MapLegend(guessedColor, l10n.guessed),
                       if (!_quizFinished)
                         MapLegend(smallCountryColor, l10n.smallCountry),
-                      if (_quizFinished && _score < _countries.length)
-                        MapLegend(missedColor, l10n.missed),
+                      if (_gaveUp) MapLegend(missedColor, l10n.missed),
                       Semantics(
                         liveRegion: true,
                         child: Text(
-                          '${l10n.score}: $_score / ${_countries.length}',
+                          '${l10n.score}: $_score / $_target',
                           style: TextStyle(
                             fontSize: 13,
                             color: colorScheme.onSurfaceVariant,
@@ -307,7 +309,7 @@ class CountriesMapPageState extends State<CountriesMapPage>
                         marks: (transform) => SmallCountryDotPainter(
                           dotPositions: _map!.dots,
                           correctCodes: _correctCodes,
-                          finished: _quizFinished,
+                          finished: _gaveUp,
                           pulse: _pulseAnim,
                           transform: transform,
                         ),
