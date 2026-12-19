@@ -3,7 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:geo_master/services/cached_table.dart';
 
 class CountryService {
-  static const _cacheKey = 'countries_cache_v4';
+  static const _cacheKey = 'countries_cache_v5';
   static const _tsKey = 'countries_cache_timestamp';
 
   static List<Country>? memory;
