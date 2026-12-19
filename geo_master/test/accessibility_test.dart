@@ -23,7 +23,9 @@ import 'package:geo_master/services/country_service.dart';
 import 'package:geo_master/services/settings_service.dart';
 import 'package:geo_master/services/us_states_service.dart';
 import 'package:geo_master/widgets/answer_choices.dart';
+import 'package:geo_master/widgets/choice_quiz.dart';
 import 'package:geo_master/widgets/load_error.dart';
+import 'package:geo_master/widgets/quiz_results.dart';
 import 'package:geo_master/widgets/quiz_setup_sheet.dart';
 
 void main() {
@@ -72,6 +74,26 @@ void main() {
     'capitals': const CapitalsQuizPage(language: lang),
     'neighbours': const NeighboursQuizPage(language: lang),
     'US capitals': const USCapitalsQuizPage(language: lang),
+    'quiz results': Scaffold(
+      body: QuizResults(
+        score: 18,
+        total: 20,
+        mistakes: const [
+          (
+            QuizQuestion(
+              prompt: NamePrompt('Saint-Vincent-et-les-Grenadines'),
+              labels: ['Kingstown', 'Sri Jayawardenepura Kotte'],
+              correctIndex: 0,
+            ),
+            1,
+          ),
+        ],
+        practice: true,
+        onPlayAgain: () {},
+        onPracticeMistakes: () {},
+        l10n: AppStrings.of(lang),
+      ),
+    ),
     'countries': const CountriesMapPage(language: lang),
     'states': const USStatesQuizPage(language: lang),
   };

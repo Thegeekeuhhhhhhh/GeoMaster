@@ -41,6 +41,10 @@ class AppStrings {
   final String outOf;
   final String backHome;
   final String playAgain;
+  final String yourMistakes;
+  final String practiceMistakes;
+  final String yourAnswer;
+  final String correctAnswer;
 
   // Accessibility
   final String language;
@@ -195,6 +199,10 @@ class AppStrings {
     required this.outOf,
     required this.backHome,
     required this.playAgain,
+    required this.yourMistakes,
+    required this.practiceMistakes,
+    required this.yourAnswer,
+    required this.correctAnswer,
 
     required this.language,
     required this.lightTheme,
@@ -363,6 +371,10 @@ class AppStrings {
     outOf: 'out of',
     backHome: 'Back to Home',
     playAgain: 'Play Again',
+    yourMistakes: 'Your mistakes',
+    practiceMistakes: 'Practice my mistakes',
+    yourAnswer: 'Your answer:',
+    correctAnswer: 'Correct answer:',
 
     language: 'Language',
     lightTheme: 'Light theme',
@@ -530,6 +542,10 @@ class AppStrings {
     outOf: 'sur',
     backHome: 'Retour à l\'accueil',
     playAgain: 'Rejouer',
+    yourMistakes: 'Tes erreurs',
+    practiceMistakes: 'Réviser mes erreurs',
+    yourAnswer: 'Ta réponse :',
+    correctAnswer: 'Bonne réponse :',
 
     language: 'Langue',
     lightTheme: 'Thème clair',
@@ -700,6 +716,10 @@ class AppStrings {
     outOf: 'de',
     backHome: 'Volver al inicio',
     playAgain: 'Jugar de nuevo',
+    yourMistakes: 'Tus errores',
+    practiceMistakes: 'Practicar mis errores',
+    yourAnswer: 'Tu respuesta:',
+    correctAnswer: 'Respuesta correcta:',
 
     language: 'Idioma',
     lightTheme: 'Tema claro',
@@ -869,6 +889,10 @@ class AppStrings {
     outOf: 'von',
     backHome: 'Zur Startseite',
     playAgain: 'Nochmal spielen',
+    yourMistakes: 'Deine Fehler',
+    practiceMistakes: 'Meine Fehler üben',
+    yourAnswer: 'Deine Antwort:',
+    correctAnswer: 'Richtige Antwort:',
 
     language: 'Sprache',
     lightTheme: 'Helles Design',
@@ -1037,6 +1061,10 @@ class AppStrings {
     outOf: 'de',
     backHome: 'Voltar ao início',
     playAgain: 'Jogar novamente',
+    yourMistakes: 'Os teus erros',
+    practiceMistakes: 'Praticar os meus erros',
+    yourAnswer: 'A tua resposta:',
+    correctAnswer: 'Resposta certa:',
 
     language: 'Idioma',
     lightTheme: 'Tema claro',
@@ -1206,6 +1234,10 @@ class AppStrings {
     outOf: 'из',
     backHome: 'На главную',
     playAgain: 'Играть снова',
+    yourMistakes: 'Твои ошибки',
+    practiceMistakes: 'Повторить мои ошибки',
+    yourAnswer: 'Твой ответ:',
+    correctAnswer: 'Правильный ответ:',
 
     language: 'Язык',
     lightTheme: 'Светлая тема',
@@ -1369,6 +1401,10 @@ class AppStrings {
     outOf: '/',
     backHome: 'ホームに戻る',
     playAgain: 'もう一度プレイ',
+    yourMistakes: '間違えた問題',
+    practiceMistakes: '間違えた問題を練習',
+    yourAnswer: 'あなたの答え：',
+    correctAnswer: '正解：',
 
     language: '言語',
     lightTheme: 'ライトテーマ',

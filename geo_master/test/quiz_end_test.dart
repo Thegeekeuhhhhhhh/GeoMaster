@@ -5,7 +5,9 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geo_master/enums/app_language.dart';
+import 'package:geo_master/enums/continent.dart';
 import 'package:geo_master/models/country.dart';
+import 'package:geo_master/models/quiz_setup.dart';
 import 'package:geo_master/models/us_state.dart';
 import 'package:geo_master/pages/capitals_quiz_page.dart';
 import 'package:geo_master/pages/countries_map_page.dart';
@@ -17,6 +19,7 @@ import 'package:geo_master/services/country_service.dart';
 import 'package:geo_master/services/score_service.dart';
 import 'package:geo_master/services/us_states_service.dart';
 import 'package:geo_master/widgets/answer_choices.dart';
+import 'package:geo_master/widgets/quiz_results.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -130,6 +133,13 @@ void main() {
     expect(find.byType(quiz), findsNothing);
   }
 
+  /// The multiple-choice quizzes show their results before the home page.
+  Future<void> leaveResults(WidgetTester tester, Widget quiz) async {
+    if (quiz is CountriesMapPage || quiz is USStatesQuizPage) return;
+    expect(find.byType(QuizResults), findsOneWidget);
+    await tap(tester, 'Back to Home');
+  }
+
   const countries = CountriesMapPage(language: lang);
   const states = USStatesQuizPage(language: lang);
   final endings =
@@ -158,6 +168,7 @@ void main() {
       await open(tester, quiz);
       await finish(tester);
       await tap(tester, 'Continue');
+      await leaveResults(tester, quiz);
       expectHome(quiz.runtimeType);
       expect(savedQuizzes, [type]);
     });
@@ -168,6 +179,7 @@ void main() {
       await finish(tester);
       await tap(tester, 'Continue');
       await tap(tester, 'Skip for now');
+      await leaveResults(tester, quiz);
       expectHome(quiz.runtimeType);
       expect(savedQuizzes, isEmpty);
     });
@@ -181,6 +193,7 @@ void main() {
       await tap(tester, 'Continue');
       await tap(tester, 'Sign In / Sign Up');
       await tap(tester, 'Sign In');
+      await leaveResults(tester, quiz);
       expectHome(quiz.runtimeType);
       expect(savedQuizzes, [type]);
     });
@@ -195,12 +208,69 @@ void main() {
       await tester.tapAt(const Offset(400, 10));
       await settle(tester);
       expect(find.text('Skip for now'), findsNothing);
+      expect(find.byType(QuizResults), findsNothing);
       expect(find.byWidget(quiz), findsOneWidget);
       await tester.tap(find.byType(BackButton));
       await settle(tester);
       expectHome(quiz.runtimeType);
     });
   }
+
+  for (final signedIn in [true, false]) {
+    testWidgets('See Results does nothing during a slow save '
+        '(${signedIn ? 'signed in' : 'guest who signs in'})', (tester) async {
+      await (signedIn ? signIn() : AuthService.signOut());
+      await open(tester, const FlagsQuizPage(language: lang));
+      await choose(tester);
+      final save = slowSave = Completer();
+      await tap(tester, 'Continue');
+      if (!signedIn) {
+        await tap(tester, 'Sign In / Sign Up');
+        await tap(tester, 'Sign In');
+      }
+      await tap(tester, 'See Results');
+      expect(find.text('Continue'), findsNothing);
+      save.complete();
+      await settle(tester);
+      expect(find.byType(QuizResults), findsOneWidget);
+      expect(savedQuizzes, ['flags']);
+    });
+  }
+
+  testWidgets('a guest who cancels the sign-in can see the results again', (
+    tester,
+  ) async {
+    await AuthService.signOut();
+    await open(tester, const FlagsQuizPage(language: lang));
+    await choose(tester);
+    await tap(tester, 'Continue');
+    await tap(tester, 'Sign In / Sign Up');
+    await tester.tap(find.byType(BackButton));
+    await settle(tester);
+    await tap(tester, 'See Results');
+    await tap(tester, 'Continue');
+    await tap(tester, 'Skip for now');
+    expect(find.byType(QuizResults), findsOneWidget);
+    expect(savedQuizzes, isEmpty);
+  });
+
+  testWidgets('a practice map shows the result, then goes back home', (
+    tester,
+  ) async {
+    await signIn();
+    await open(
+      tester,
+      const CountriesMapPage(
+        language: lang,
+        setup: QuizSetup(continent: Continent.europe),
+      ),
+    );
+    await type('France')(tester);
+    expect(find.textContaining('not saved'), findsOneWidget);
+    await tap(tester, 'Continue');
+    expectHome(CountriesMapPage);
+    expect(savedQuizzes, isEmpty);
+  });
 
   testWidgets('leaving while the score is saving does not close the home', (
     tester,

@@ -231,8 +231,9 @@ void main() {
         }
         expect(find.textContaining('out of 10'), findsOneWidget);
         expect(find.textContaining('not saved'), findsOneWidget);
-        await tap(tester, find.text('Continue'));
+        expect(find.text('Continue'), findsNothing);
         expect(find.text('Save your score?'), findsNothing);
+        await tap(tester, find.text('Back to Home'));
         expect(find.byType(HomePage), findsOneWidget);
         expect(saved, isEmpty);
       },
