@@ -112,6 +112,22 @@ class AppStrings {
   final String capitalName;
   final String unknownCapital;
   final String dontKnow;
+  final String connectedAccounts;
+  final String connectedAccountsHelp;
+  final String connect;
+  final String disconnect;
+  final String disconnectQuestion;
+  final String disconnectWarning;
+  final String onlySignIn;
+  final String accountConnected;
+  final String linkUsed;
+  final String linkEmailMismatch;
+  final String linkFailed;
+  final String signInAgain;
+  final String verifyEmail;
+  final String verifyEmailHelp;
+  final String verificationCode;
+  final String wrongCode;
 
   // Sign-in
   final String signIn;
@@ -298,6 +314,22 @@ class AppStrings {
     required this.capitalName,
     required this.unknownCapital,
     required this.dontKnow,
+    required this.connectedAccounts,
+    required this.connectedAccountsHelp,
+    required this.connect,
+    required this.disconnect,
+    required this.disconnectQuestion,
+    required this.disconnectWarning,
+    required this.onlySignIn,
+    required this.accountConnected,
+    required this.linkUsed,
+    required this.linkEmailMismatch,
+    required this.linkFailed,
+    required this.signInAgain,
+    required this.verifyEmail,
+    required this.verifyEmailHelp,
+    required this.verificationCode,
+    required this.wrongCode,
 
     required this.signIn,
     required this.signUp,
@@ -514,6 +546,28 @@ class AppStrings {
     capitalName: 'Capital name',
     unknownCapital: 'No capital found with this name. Check the spelling.',
     dontKnow: 'I don\'t know',
+    connectedAccounts: 'Connected accounts',
+    connectedAccountsHelp:
+        'Connect an account to sign in with it too. You keep the same profile and scores.',
+    connect: 'Connect',
+    disconnect: 'Disconnect',
+    disconnectQuestion: 'Disconnect {name}?',
+    disconnectWarning:
+        'You will no longer be able to sign in with {name}. Your profile and scores stay.',
+    onlySignIn: 'Your only way to sign in',
+    accountConnected: '{name} is now connected.',
+    linkUsed:
+        'This {name} account already belongs to another GeoMaster account.',
+    linkEmailMismatch:
+        '{name} was not connected: it must use the same email as your GeoMaster account.',
+    linkFailed: '{name} was not connected. Please try again.',
+    signInAgain: 'For your security, sign out, sign in again, then retry.',
+    verifyEmail: 'Confirm your email',
+    verifyEmailHelp:
+        'Before you connect another account, enter the code sent to {email}.',
+    verificationCode: 'Code',
+    wrongCode:
+        'This code is wrong or too old. Close this window to get a new one.',
 
     signIn: 'Sign In',
     signUp: 'Sign Up',
@@ -723,6 +777,28 @@ class AppStrings {
     unknownCapital:
         'Aucune capitale trouvée avec ce nom. Vérifie l\'orthographe.',
     dontKnow: 'Je ne sais pas',
+    connectedAccounts: 'Comptes connectés',
+    connectedAccountsHelp:
+        'Connecte un compte pour pouvoir aussi te connecter avec lui. Tu gardes le même profil et les mêmes scores.',
+    connect: 'Connecter',
+    disconnect: 'Déconnecter',
+    disconnectQuestion: 'Déconnecter {name} ?',
+    disconnectWarning:
+        'Tu ne pourras plus te connecter avec {name}. Ton profil et tes scores restent.',
+    onlySignIn: 'Ton seul moyen de connexion',
+    accountConnected: '{name} est maintenant connecté.',
+    linkUsed: 'Ce compte {name} appartient déjà à un autre compte GeoMaster.',
+    linkEmailMismatch:
+        '{name} n\'a pas été connecté : il doit utiliser le même e-mail que ton compte GeoMaster.',
+    linkFailed: '{name} n\'a pas été connecté. Réessaie.',
+    signInAgain:
+        'Pour ta sécurité, déconnecte-toi, reconnecte-toi, puis réessaie.',
+    verifyEmail: 'Confirme ton e-mail',
+    verifyEmailHelp:
+        'Avant de connecter un autre compte, saisis le code envoyé à {email}.',
+    verificationCode: 'Code',
+    wrongCode:
+        'Ce code est incorrect ou trop ancien. Ferme cette fenêtre pour en recevoir un nouveau.',
 
     signIn: 'Se connecter',
     signUp: 'S\'inscrire',
@@ -935,6 +1011,28 @@ class AppStrings {
     unknownCapital:
         'No hay ninguna capital con este nombre. Revisa la ortografía.',
     dontKnow: 'No lo sé',
+    connectedAccounts: 'Cuentas conectadas',
+    connectedAccountsHelp:
+        'Conecta una cuenta para iniciar sesión también con ella. Conservas el mismo perfil y las mismas puntuaciones.',
+    connect: 'Conectar',
+    disconnect: 'Desconectar',
+    disconnectQuestion: '¿Desconectar {name}?',
+    disconnectWarning:
+        'Ya no podrás iniciar sesión con {name}. Tu perfil y tus puntuaciones se conservan.',
+    onlySignIn: 'Tu única forma de iniciar sesión',
+    accountConnected: '{name} ya está conectado.',
+    linkUsed: 'Esta cuenta de {name} ya pertenece a otra cuenta de GeoMaster.',
+    linkEmailMismatch:
+        '{name} no se ha conectado: debe usar el mismo correo que tu cuenta de GeoMaster.',
+    linkFailed: '{name} no se ha conectado. Inténtalo de nuevo.',
+    signInAgain:
+        'Por tu seguridad, cierra sesión, vuelve a iniciarla e inténtalo de nuevo.',
+    verifyEmail: 'Confirma tu correo',
+    verifyEmailHelp:
+        'Antes de conectar otra cuenta, introduce el código enviado a {email}.',
+    verificationCode: 'Código',
+    wrongCode:
+        'Este código es incorrecto o ha caducado. Cierra esta ventana para recibir otro.',
 
     signIn: 'Iniciar sesión',
     signUp: 'Registrarse',
@@ -1146,6 +1244,29 @@ class AppStrings {
     unknownCapital:
         'Keine Hauptstadt mit diesem Namen gefunden. Prüfe die Schreibweise.',
     dontKnow: 'Ich weiß es nicht',
+    connectedAccounts: 'Verknüpfte Konten',
+    connectedAccountsHelp:
+        'Verknüpfe ein Konto, um dich auch damit anzumelden. Dein Profil und deine Ergebnisse bleiben gleich.',
+    connect: 'Verknüpfen',
+    disconnect: 'Trennen',
+    disconnectQuestion: '{name} trennen?',
+    disconnectWarning:
+        'Du kannst dich dann nicht mehr mit {name} anmelden. Dein Profil und deine Ergebnisse bleiben.',
+    onlySignIn: 'Deine einzige Anmeldemöglichkeit',
+    accountConnected: '{name} ist jetzt verknüpft.',
+    linkUsed:
+        'Dieses {name}-Konto gehört schon zu einem anderen GeoMaster-Konto.',
+    linkEmailMismatch:
+        '{name} wurde nicht verknüpft: Es muss dieselbe E-Mail wie dein GeoMaster-Konto verwenden.',
+    linkFailed: '{name} wurde nicht verknüpft. Versuche es erneut.',
+    signInAgain:
+        'Melde dich zu deiner Sicherheit ab und wieder an und versuche es dann erneut.',
+    verifyEmail: 'Bestätige deine E-Mail',
+    verifyEmailHelp:
+        'Gib den Code ein, der an {email} gesendet wurde, bevor du ein anderes Konto verknüpfst.',
+    verificationCode: 'Code',
+    wrongCode:
+        'Dieser Code ist falsch oder abgelaufen. Schließe dieses Fenster, um einen neuen zu erhalten.',
 
     signIn: 'Anmelden',
     signUp: 'Registrieren',
@@ -1357,6 +1478,28 @@ class AppStrings {
     unknownCapital:
         'Nenhuma capital encontrada com este nome. Verifica a ortografia.',
     dontKnow: 'Não sei',
+    connectedAccounts: 'Contas ligadas',
+    connectedAccountsHelp:
+        'Liga uma conta para também poderes entrar com ela. Manténs o mesmo perfil e as mesmas pontuações.',
+    connect: 'Ligar',
+    disconnect: 'Desligar',
+    disconnectQuestion: 'Desligar {name}?',
+    disconnectWarning:
+        'Deixarás de poder entrar com {name}. O teu perfil e as tuas pontuações mantêm-se.',
+    onlySignIn: 'A tua única forma de entrar',
+    accountConnected: '{name} já está ligado.',
+    linkUsed: 'Esta conta {name} já pertence a outra conta GeoMaster.',
+    linkEmailMismatch:
+        '{name} não foi ligado: tem de usar o mesmo e-mail que a tua conta GeoMaster.',
+    linkFailed: '{name} não foi ligado. Tenta novamente.',
+    signInAgain:
+        'Para tua segurança, sai da conta, entra de novo e tenta outra vez.',
+    verifyEmail: 'Confirma o teu e-mail',
+    verifyEmailHelp:
+        'Antes de ligares outra conta, introduz o código enviado para {email}.',
+    verificationCode: 'Código',
+    wrongCode:
+        'Este código está errado ou expirou. Fecha esta janela para receberes outro.',
 
     signIn: 'Iniciar sessão',
     signUp: 'Registar',
@@ -1565,6 +1708,28 @@ class AppStrings {
     capitalName: 'Название столицы',
     unknownCapital: 'Столица с таким названием не найдена. Проверь написание.',
     dontKnow: 'Не знаю',
+    connectedAccounts: 'Связанные аккаунты',
+    connectedAccountsHelp:
+        'Свяжи аккаунт, чтобы входить и через него. Профиль и результаты останутся прежними.',
+    connect: 'Связать',
+    disconnect: 'Отвязать',
+    disconnectQuestion: 'Отвязать {name}?',
+    disconnectWarning:
+        'Ты больше не сможешь входить через {name}. Профиль и результаты сохранятся.',
+    onlySignIn: 'Единственный способ входа',
+    accountConnected: '{name} теперь связан.',
+    linkUsed: 'Этот аккаунт {name} уже связан с другим аккаунтом GeoMaster.',
+    linkEmailMismatch:
+        '{name} не связан: у него должен быть тот же email, что и у аккаунта GeoMaster.',
+    linkFailed: '{name} не связан. Попробуй ещё раз.',
+    signInAgain:
+        'Для безопасности выйди из аккаунта, войди снова и повтори попытку.',
+    verifyEmail: 'Подтверди email',
+    verifyEmailHelp:
+        'Прежде чем связать другой аккаунт, введи код, отправленный на {email}.',
+    verificationCode: 'Код',
+    wrongCode:
+        'Код неверный или устарел. Закрой это окно, чтобы получить новый.',
 
     signIn: 'Войти',
     signUp: 'Зарегистрироваться',
@@ -1767,6 +1932,22 @@ class AppStrings {
     capitalName: '首都の名前',
     unknownCapital: 'この名前の首都は見つかりません。つづりを確認してください。',
     dontKnow: 'わからない',
+    connectedAccounts: '連携アカウント',
+    connectedAccountsHelp: 'アカウントを連携すると、それでもログインできます。プロフィールとスコアはそのままです。',
+    connect: '連携する',
+    disconnect: '連携を解除',
+    disconnectQuestion: '{name}の連携を解除しますか？',
+    disconnectWarning: '{name}ではログインできなくなります。プロフィールとスコアは残ります。',
+    onlySignIn: '唯一のログイン方法',
+    accountConnected: '{name}と連携しました。',
+    linkUsed: 'この{name}アカウントは、すでに別のGeoMasterアカウントで使われています。',
+    linkEmailMismatch: '{name}と連携できませんでした。GeoMasterアカウントと同じメールアドレスが必要です。',
+    linkFailed: '{name}と連携できませんでした。もう一度お試しください。',
+    signInAgain: '安全のため、一度ログアウトしてログインし直してから、もう一度お試しください。',
+    verifyEmail: 'メールアドレスの確認',
+    verifyEmailHelp: '別のアカウントと連携する前に、{email}に送られたコードを入力してください。',
+    verificationCode: 'コード',
+    wrongCode: 'コードが間違っているか、期限切れです。この画面を閉じて新しいコードを受け取ってください。',
 
     signIn: 'ログイン',
     signUp: '新規登録',

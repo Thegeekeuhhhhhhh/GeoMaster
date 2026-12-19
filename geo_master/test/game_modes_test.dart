@@ -196,6 +196,8 @@ void main() {
             .nonNulls
             .first;
         final zoomable = tester.widget<ZoomableMap>(find.byType(ZoomableMap));
+        // Zoomed in: a dot can hide a neighbour on the whole map.
+        zoomable.transform!.zoomBy(16);
         zoomable.onTap!(map.anchor(code ?? asked)!);
         await tester.pumpAndSettle();
         return asked;

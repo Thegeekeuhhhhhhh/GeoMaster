@@ -31,6 +31,7 @@ void main() {
       ),
       'token' || 'anonymous' => http.Response('{"token":"x"}', 200),
       'delete_my_account' => http.Response('', 204, request: request),
+      'list-accounts' ||
       'best_scores' ||
       'score_history' => http.Response('[]', 200, request: request),
       _ => http.Response('{"status":true}', 200),
@@ -173,6 +174,11 @@ void main() {
   testWidgets('deletes the account only once confirmed', (tester) async {
     await open(tester, const ProfilePage());
     Future<void> askToDelete() async {
+      await tester.scrollUntilVisible(
+        find.text(l10n.deleteAccount),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.tap(find.text(l10n.deleteAccount));
       await tester.pumpAndSettle();
     }

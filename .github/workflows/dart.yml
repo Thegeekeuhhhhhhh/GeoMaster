@@ -76,4 +76,4 @@ jobs:
         run: |
           psql -v ON_ERROR_STOP=1 \
             -f neon/tests/setup.sql -f neon/schema.sql \
-            -f neon/tests/scores.sql -f neon/tests/leaderboard.sql
+            -f neon/tests/scores.sql -f neon/tests/leaderboard.sql -f neon/tests/account.sql
