@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:geo_master/widgets/map_quiz.dart';
 
 class SmallCountryDotPainter extends CustomPainter {
   final Map<String, Offset> dotPositions;
   final Set<String> correctCodes;
+  final bool finished;
   final double pulseValue;
   final Offset svgOffset;
   final double svgScale;
@@ -10,6 +12,7 @@ class SmallCountryDotPainter extends CustomPainter {
   const SmallCountryDotPainter({
     required this.dotPositions,
     required this.correctCodes,
+    required this.finished,
     required this.pulseValue,
     required this.svgOffset,
     required this.svgScale,
@@ -27,12 +30,12 @@ class SmallCountryDotPainter extends CustomPainter {
         svgPos.dy * svgScale + svgOffset.dy,
       );
 
-      if (!isCorrect) {
+      if (!isCorrect && !finished) {
         canvas.drawCircle(
           screenPos,
           8 * pulseValue,
           Paint()
-            ..color = const Color(0xFFf59e0b).withOpacity(pulseValue * 0.4)
+            ..color = smallCountryColor.withOpacity(pulseValue * 0.4)
             ..style = PaintingStyle.fill,
         );
       }
@@ -42,8 +45,10 @@ class SmallCountryDotPainter extends CustomPainter {
         5,
         Paint()
           ..color = isCorrect
-              ? const Color(0xFF22c55e)
-              : const Color(0xFFf59e0b)
+              ? guessedColor
+              : finished
+              ? missedColor
+              : smallCountryColor
           ..style = PaintingStyle.fill,
       );
 
@@ -58,10 +63,7 @@ class SmallCountryDotPainter extends CustomPainter {
     }
   }
 
+  // The page updates correctCodes in place: comparing it finds no difference.
   @override
-  bool shouldRepaint(SmallCountryDotPainter old) =>
-      old.correctCodes != correctCodes ||
-      old.pulseValue != pulseValue ||
-      old.svgOffset != svgOffset ||
-      old.svgScale != svgScale;
+  bool shouldRepaint(SmallCountryDotPainter old) => true;
 }

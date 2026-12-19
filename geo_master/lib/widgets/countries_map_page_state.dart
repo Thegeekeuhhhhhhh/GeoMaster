@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -8,13 +6,13 @@ import 'package:geo_master/models/country.dart';
 import 'package:geo_master/pages/countries_map_page.dart';
 import 'package:geo_master/services/country_service.dart';
 import 'package:geo_master/widgets/auth_gate.dart';
+import 'package:geo_master/widgets/map_quiz.dart';
 import 'package:geo_master/widgets/small_country_dot_painter.dart';
 import 'package:path_drawing/path_drawing.dart';
 import 'package:xml/xml.dart';
 
 class CountriesMapPageState extends State<CountriesMapPage>
     with SingleTickerProviderStateMixin {
-  late List<Country> _shuffled;
   int _score = 0;
   List<Country> _countries = [];
 
@@ -25,11 +23,11 @@ class CountriesMapPageState extends State<CountriesMapPage>
 
   String? _cachedSvg;
 
-  final Random _random = Random();
   final TextEditingController _textController = TextEditingController();
   final FocusNode _focusNode = FocusNode();
 
   bool _quizFinished = false;
+  bool _resultsShown = false;
 
   late final l10n = AppStrings.of(widget.language);
 
@@ -75,7 +73,6 @@ class CountriesMapPageState extends State<CountriesMapPage>
       CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
     );
 
-    _shuffled = List.from(_countries)..shuffle(_random);
     _loadSvg();
   }
 
@@ -223,15 +220,7 @@ class CountriesMapPageState extends State<CountriesMapPage>
   }
 
   String get _unguessedCountryHex {
-    final c = _colorScheme.surfaceContainerHighest;
-    return '#${c.toARGB32().toRadixString(16).substring(2).toUpperCase()}';
-  }
-
-  Country? get _currentTarget {
-    for (final state in _shuffled) {
-      if (!_correctCodes.contains(state.cca2.toLowerCase())) return state;
-    }
-    return null;
+    return _colorScheme.surfaceContainerHighest.svgHex;
   }
 
   // Builds the full SVG string from scratch, only called once
@@ -244,7 +233,9 @@ class CountriesMapPageState extends State<CountriesMapPage>
     for (final state in _countries) {
       final code = state.cca2.toUpperCase();
       final fill = _correctCodes.contains(state.cca2.toLowerCase())
-          ? '#22c55e'
+          ? guessedColor.svgHex
+          : _quizFinished
+          ? missedColor.svgHex
           : unguessedHex;
 
       svg = svg.replaceFirst(
@@ -260,22 +251,22 @@ class CountriesMapPageState extends State<CountriesMapPage>
     return svg;
   }
 
-  void _patchCachedSvg(String cca2) {
+  void _patchCachedSvg(String cca2, Color color) {
     if (_cachedSvg == null) return;
     final code = cca2.toUpperCase();
     const stroke =
         'stroke="#000000" stroke-width="0.4" stroke-linejoin="round"';
-    const green = '#22c55e';
+    final fill = color.svgHex;
     final unguessedHex = _unguessedCountryHex;
 
     var svg = _cachedSvg!;
     svg = svg.replaceFirst(
       'id="$code" fill="$unguessedHex" $stroke',
-      'id="$code" fill="$green" $stroke',
+      'id="$code" fill="$fill" $stroke',
     );
     svg = svg.replaceFirst(
       'id="$code" fill="$unguessedHex" $stroke />',
-      'id="$code" fill="$green" $stroke />',
+      'id="$code" fill="$fill" $stroke />',
     );
     _cachedSvg = svg;
   }
@@ -308,7 +299,7 @@ class CountriesMapPageState extends State<CountriesMapPage>
       return;
 
     _correctCodes.add(match.cca2.toLowerCase());
-    _patchCachedSvg(match.cca2);
+    _patchCachedSvg(match.cca2, guessedColor);
 
     setState(() {
       _score++;
@@ -316,302 +307,316 @@ class CountriesMapPageState extends State<CountriesMapPage>
     });
 
     if (_correctCodes.length == _countries.length) {
-      await saveScoreWithAuthGate(
-        context: context,
-        quizType: 'countries',
-        score: _score,
-        total: _countries.length,
-      );
-
-      if (!mounted) return;
-      setState(() => _quizFinished = true);
+      _quizFinished = true;
+      await _showResults();
     }
   }
 
-  Widget _legend(Color color, String label) => Row(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Container(
-        width: 10,
-        height: 10,
-        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-      ),
-      const SizedBox(width: 4),
-      Text(
-        label,
-        style: TextStyle(
-          fontSize: 11,
-          color: Theme.of(context).colorScheme.onSurfaceVariant,
+  Future<void> _showResults() {
+    setState(() => _resultsShown = true);
+    return saveScoreWithAuthGate(
+      context: context,
+      quizType: 'countries',
+      score: _score,
+      total: _countries.length,
+    );
+  }
+
+  Future<void> _onBack() async {
+    // Leaving the map after giving up must not lose the score.
+    if (_quizFinished) return _showResults();
+    if (await confirmLeave(context, l10n) && mounted) Navigator.pop(context);
+  }
+
+  Future<void> _giveUp() async {
+    if (!await confirmGiveUp(context, l10n) || !mounted) return;
+
+    final missedCountries =
+        _countries
+            .where(
+              (country) => !_correctCodes.contains(country.cca2.toLowerCase()),
+            )
+            .toList()
+          ..sort(
+            (a, b) =>
+                a.nameIn(widget.language).compareTo(b.nameIn(widget.language)),
+          );
+
+    setState(() {
+      _quizFinished = true;
+      for (final country in missedCountries) {
+        _patchCachedSvg(country.cca2, missedColor);
+      }
+    });
+
+    await showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.countriesMissed),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: missedCountries.isEmpty
+              ? Text(l10n.guessedAll)
+              : ListView.builder(
+                  shrinkWrap: true,
+                  itemCount: missedCountries.length,
+                  itemBuilder: (context, index) => ListTile(
+                    dense: true,
+                    title: Text(missedCountries[index].nameIn(widget.language)),
+                  ),
+                ),
         ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(l10n.close),
+          ),
+        ],
       ),
-    ],
-  );
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = _colorScheme;
     final progress =
         _correctCodes.length / (_countries.isEmpty ? 1 : _countries.length);
-    final currentTarget = _currentTarget;
     const svgViewBoxSize = Size(1009.6727, 665.96301);
 
-    return Scaffold(
-      backgroundColor: colorScheme.surface,
-      appBar: AppBar(
+    return PopScope(
+      canPop: _resultsShown || (_score == 0 && !_quizFinished),
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _onBack();
+      },
+      child: Scaffold(
         backgroundColor: colorScheme.surface,
-        elevation: 0,
-        leading: BackButton(color: colorScheme.primary),
-        title: Text(
-          l10n.mapGuessTitle,
-          style: TextStyle(
-            color: colorScheme.primary,
-            fontWeight: FontWeight.bold,
+        appBar: AppBar(
+          backgroundColor: colorScheme.surface,
+          elevation: 0,
+          leading: BackButton(color: colorScheme.primary),
+          title: Text(
+            l10n.mapGuessTitle,
+            style: TextStyle(
+              color: colorScheme.primary,
+              fontWeight: FontWeight.bold,
+            ),
           ),
-        ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 12),
-            child: TextButton(
-              onPressed: _quizFinished
-                  ? null
-                  : () async {
-                      final missedCountries =
-                          _countries
-                              .where(
-                                (country) => !_correctCodes.contains(
-                                  country.cca2.toLowerCase(),
-                                ),
-                              )
-                              .toList()
-                            ..sort(
-                              (a, b) => a
-                                  .nameIn(widget.language)
-                                  .compareTo(b.nameIn(widget.language)),
-                            );
-
-                      await showDialog(
-                        context: context,
-                        builder: (context) => AlertDialog(
-                          title: Text(l10n.countriesMissed),
-                          content: SizedBox(
-                            width: double.maxFinite,
-                            child: missedCountries.isEmpty
-                                ? Text(l10n.guessedAll)
-                                : ListView.builder(
-                                    shrinkWrap: true,
-                                    itemCount: missedCountries.length,
-                                    itemBuilder: (context, index) => ListTile(
-                                      dense: true,
-                                      title: Text(
-                                        missedCountries[index].nameIn(
-                                          widget.language,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                          ),
-                          actions: [
-                            TextButton(
-                              onPressed: () => Navigator.pop(context),
-                              child: Text(l10n.close),
-                            ),
-                          ],
-                        ),
-                      );
-
-                      await saveScoreWithAuthGate(
-                        context: context,
-                        quizType: 'countries',
-                        score: _score,
-                        total: _countries.length,
-                      );
-
-                      if (!mounted) return;
-                      setState(() => _quizFinished = true);
-                    },
-              child: Text(
-                l10n.giveUp,
-                style: TextStyle(
-                  color: colorScheme.error,
-                  fontWeight: FontWeight.bold,
+          actions: [
+            Padding(
+              padding: const EdgeInsets.only(right: 12),
+              child: TextButton(
+                onPressed: _quizFinished ? null : _giveUp,
+                child: Text(
+                  l10n.giveUp,
+                  style: TextStyle(
+                    color: colorScheme.error,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
             ),
-          ),
-        ],
-      ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
-            child: Column(
-              children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(4),
-                  child: LinearProgressIndicator(
-                    value: progress,
-                    minHeight: 6,
-                    backgroundColor: colorScheme.surfaceContainerHighest,
-                    valueColor: AlwaysStoppedAnimation(colorScheme.primary),
+          ],
+        ),
+        body: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Column(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(4),
+                    child: LinearProgressIndicator(
+                      value: progress,
+                      minHeight: 6,
+                      backgroundColor: colorScheme.surfaceContainerHighest,
+                      valueColor: AlwaysStoppedAnimation(colorScheme.primary),
+                    ),
                   ),
-                ),
-                const SizedBox(height: 6),
-                Wrap(
-                  alignment: WrapAlignment.spaceBetween,
-                  spacing: 12,
-                  children: [
-                    _legend(Colors.green.shade500, l10n.guessed),
-                    Semantics(
-                      liveRegion: true,
-                      child: Text(
-                        '${l10n.score}: $_score / ${_countries.length}',
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: colorScheme.onSurfaceVariant,
+                  const SizedBox(height: 6),
+                  Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    spacing: 12,
+                    children: [
+                      MapLegend(guessedColor, l10n.guessed),
+                      if (!_quizFinished)
+                        MapLegend(smallCountryColor, l10n.smallCountry),
+                      if (_quizFinished && _score < _countries.length)
+                        MapLegend(missedColor, l10n.missed),
+                      Semantics(
+                        liveRegion: true,
+                        child: Text(
+                          '${l10n.score}: $_score / ${_countries.length}',
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 8),
+
+            Expanded(
+              flex: 5,
+              child: _cachedSvg == null
+                  ? Center(
+                      child: CircularProgressIndicator(
+                        color: colorScheme.primary,
+                      ),
+                    )
+                  : Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: LayoutBuilder(
+                        builder: (context, constraints) {
+                          final scaleX =
+                              constraints.maxWidth / svgViewBoxSize.width;
+                          final scaleY =
+                              constraints.maxHeight / svgViewBoxSize.height;
+                          final scale = scaleX < scaleY ? scaleX : scaleY;
+
+                          final renderedW = svgViewBoxSize.width * scale;
+                          final renderedH = svgViewBoxSize.height * scale;
+                          final offsetX =
+                              (constraints.maxWidth - renderedW) / 2;
+                          final offsetY =
+                              (constraints.maxHeight - renderedH) / 2;
+
+                          return Stack(
+                            children: [
+                              Positioned(
+                                left: offsetX,
+                                top: offsetY,
+                                width: renderedW,
+                                height: renderedH,
+                                child: SvgPicture.string(
+                                  _cachedSvg!,
+                                  semanticsLabel: l10n.worldMap,
+                                  fit: BoxFit.fill,
+                                  alignment: Alignment.topLeft,
+                                ),
+                              ),
+                              AnimatedBuilder(
+                                animation: _pulseAnim,
+                                builder: (_, __) => CustomPaint(
+                                  size: Size(
+                                    constraints.maxWidth,
+                                    constraints.maxHeight,
+                                  ),
+                                  painter: SmallCountryDotPainter(
+                                    dotPositions: _smallCountryDots,
+                                    correctCodes: _correctCodes,
+                                    finished: _quizFinished,
+                                    pulseValue: _pulseAnim.value,
+                                    svgOffset: Offset(offsetX, offsetY),
+                                    svgScale: scale,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          );
+                        },
+                      ),
+                    ),
+            ),
+
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+              child: Column(
+                children: [
+                  if (_quizFinished && !_resultsShown)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: ElevatedButton(
+                        onPressed: _showResults,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: colorScheme.primary,
+                          foregroundColor: colorScheme.onPrimary,
+                          minimumSize: const Size(double.infinity, 48),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        child: Text(l10n.seeResults),
+                      ),
+                    ),
+                  if (!_quizFinished)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 10,
+                          horizontal: 16,
+                        ),
+                        decoration: BoxDecoration(
+                          color: colorScheme.primary,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Text(
+                          l10n.countryHint,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: colorScheme.onPrimary,
+                            fontSize: 14,
+                            fontStyle: FontStyle.italic,
+                          ),
                         ),
                       ),
                     ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-
-          const SizedBox(height: 8),
-
-          Expanded(
-            flex: 5,
-            child: _cachedSvg == null
-                ? Center(
-                    child: CircularProgressIndicator(
-                      color: colorScheme.primary,
-                    ),
-                  )
-                : Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: LayoutBuilder(
-                      builder: (context, constraints) {
-                        final scaleX =
-                            constraints.maxWidth / svgViewBoxSize.width;
-                        final scaleY =
-                            constraints.maxHeight / svgViewBoxSize.height;
-                        final scale = scaleX < scaleY ? scaleX : scaleY;
-
-                        final renderedW = svgViewBoxSize.width * scale;
-                        final renderedH = svgViewBoxSize.height * scale;
-                        final offsetX = (constraints.maxWidth - renderedW) / 2;
-                        final offsetY = (constraints.maxHeight - renderedH) / 2;
-
-                        return Stack(
-                          children: [
-                            Positioned(
-                              left: offsetX,
-                              top: offsetY,
-                              width: renderedW,
-                              height: renderedH,
-                              child: SvgPicture.string(
-                                _cachedSvg!,
-                                semanticsLabel: l10n.worldMap,
-                                fit: BoxFit.fill,
-                                alignment: Alignment.topLeft,
-                              ),
-                            ),
-                            AnimatedBuilder(
-                              animation: _pulseAnim,
-                              builder: (_, __) => CustomPaint(
-                                size: Size(
-                                  constraints.maxWidth,
-                                  constraints.maxHeight,
-                                ),
-                                painter: SmallCountryDotPainter(
-                                  dotPositions: _smallCountryDots,
-                                  correctCodes: _correctCodes,
-                                  pulseValue: _pulseAnim.value,
-                                  svgOffset: Offset(offsetX, offsetY),
-                                  svgScale: scale,
-                                ),
-                              ),
-                            ),
-                          ],
-                        );
-                      },
-                    ),
-                  ),
-          ),
-
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-            child: Column(
-              children: [
-                if (currentTarget != null)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.symmetric(
-                        vertical: 10,
+                  TextField(
+                    controller: _textController,
+                    focusNode: _focusNode,
+                    autofocus: true,
+                    enabled: !_quizFinished,
+                    textCapitalization: TextCapitalization.words,
+                    decoration: InputDecoration(
+                      labelText: l10n.countryName,
+                      hintText: l10n.countryExample,
+                      filled: true,
+                      fillColor: colorScheme.surfaceContainerLow,
+                      contentPadding: const EdgeInsets.symmetric(
                         horizontal: 16,
+                        vertical: 14,
                       ),
-                      decoration: BoxDecoration(
-                        color: colorScheme.primary,
+                      border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Text(
-                        l10n.countryHint,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: colorScheme.onPrimary,
-                          fontSize: 14,
-                          fontStyle: FontStyle.italic,
+                        borderSide: BorderSide(
+                          color: colorScheme.outlineVariant,
                         ),
                       ),
-                    ),
-                  ),
-                TextField(
-                  controller: _textController,
-                  focusNode: _focusNode,
-                  autofocus: true,
-                  enabled: !_quizFinished,
-                  textCapitalization: TextCapitalization.words,
-                  decoration: InputDecoration(
-                    labelText: l10n.countryName,
-                    hintText: l10n.countryExample,
-                    filled: true,
-                    fillColor: colorScheme.surfaceContainerLow,
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 14,
-                    ),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(color: colorScheme.outlineVariant),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(color: colorScheme.outlineVariant),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(
-                        color: colorScheme.primary,
-                        width: 2,
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(
+                          color: colorScheme.outlineVariant,
+                        ),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(
+                          color: colorScheme.primary,
+                          width: 2,
+                        ),
+                      ),
+                      suffixIcon: Icon(
+                        Icons.edit,
+                        color: colorScheme.onSurfaceVariant,
                       ),
                     ),
-                    suffixIcon: Icon(
-                      Icons.edit,
-                      color: colorScheme.onSurfaceVariant,
-                    ),
+                    onChanged: _onTextChanged,
+                    onSubmitted: (value) {
+                      _onTextChanged(value, submitted: true);
+                      _focusNode.requestFocus();
+                    },
                   ),
-                  onChanged: _onTextChanged,
-                  onSubmitted: (value) {
-                    _onTextChanged(value, submitted: true);
-                    _focusNode.requestFocus();
-                  },
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

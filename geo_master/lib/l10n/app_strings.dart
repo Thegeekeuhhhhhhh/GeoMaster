@@ -50,6 +50,14 @@ class AppStrings {
 
   // Map quizzes
   final String giveUp;
+  final String giveUpQuestion;
+  final String giveUpWarning;
+  final String leaveQuestion;
+  final String leaveWarning;
+  final String leave;
+  final String keepPlaying;
+  final String missed;
+  final String smallCountry;
   final String close;
   final String guessed;
   final String guessedAll;
@@ -142,6 +150,14 @@ class AppStrings {
     required this.skipForNow,
 
     required this.giveUp,
+    required this.giveUpQuestion,
+    required this.giveUpWarning,
+    required this.leaveQuestion,
+    required this.leaveWarning,
+    required this.leave,
+    required this.keepPlaying,
+    required this.missed,
+    required this.smallCountry,
     required this.close,
     required this.guessed,
     required this.guessedAll,
@@ -254,6 +270,15 @@ class AppStrings {
     skipForNow: 'Skip for now',
 
     giveUp: 'Give Up',
+    giveUpQuestion: 'Give up?',
+    giveUpWarning:
+        'The game will end and the map will show the answers you missed.',
+    leaveQuestion: 'Leave the game?',
+    leaveWarning: 'Your progress in this game will be lost.',
+    leave: 'Leave',
+    keepPlaying: 'Keep playing',
+    missed: 'Missed',
+    smallCountry: 'Small country',
     close: 'Close',
     guessed: 'Guessed',
     guessedAll: 'You guessed them all!',
@@ -346,6 +371,15 @@ class AppStrings {
     skipForNow: 'Plus tard',
 
     giveUp: 'Abandonner',
+    giveUpQuestion: 'Abandonner la partie ?',
+    giveUpWarning:
+        'La partie s\'arrêtera et la carte montrera les réponses manquées.',
+    leaveQuestion: 'Quitter la partie ?',
+    leaveWarning: 'Ta progression dans cette partie sera perdue.',
+    leave: 'Quitter',
+    keepPlaying: 'Continuer à jouer',
+    missed: 'Manqués',
+    smallCountry: 'Petit pays',
     close: 'Fermer',
     guessed: 'Trouvés',
     guessedAll: 'Tu les as tous trouvés !',
@@ -440,6 +474,15 @@ class AppStrings {
     skipForNow: 'Ahora no',
 
     giveUp: 'Rendirse',
+    giveUpQuestion: '¿Rendirte?',
+    giveUpWarning:
+        'La partida terminará y el mapa mostrará las respuestas que te faltaron.',
+    leaveQuestion: '¿Salir de la partida?',
+    leaveWarning: 'Perderás tu progreso en esta partida.',
+    leave: 'Salir',
+    keepPlaying: 'Seguir jugando',
+    missed: 'Sin acertar',
+    smallCountry: 'País pequeño',
     close: 'Cerrar',
     guessed: 'Acertados',
     guessedAll: '¡Los acertaste todos!',
@@ -533,6 +576,15 @@ class AppStrings {
     skipForNow: 'Jetzt nicht',
 
     giveUp: 'Aufgeben',
+    giveUpQuestion: 'Wirklich aufgeben?',
+    giveUpWarning:
+        'Das Spiel endet und die Karte zeigt dir die fehlenden Antworten.',
+    leaveQuestion: 'Spiel verlassen?',
+    leaveWarning: 'Dein Fortschritt in diesem Spiel geht verloren.',
+    leave: 'Verlassen',
+    keepPlaying: 'Weiterspielen',
+    missed: 'Verpasst',
+    smallCountry: 'Kleines Land',
     close: 'Schließen',
     guessed: 'Gefunden',
     guessedAll: 'Du hast alle gefunden!',
@@ -625,6 +677,15 @@ class AppStrings {
     skipForNow: 'Agora não',
 
     giveUp: 'Desistir',
+    giveUpQuestion: 'Queres desistir?',
+    giveUpWarning:
+        'O jogo vai terminar e o mapa vai mostrar as respostas que te faltaram.',
+    leaveQuestion: 'Sair do jogo?',
+    leaveWarning: 'Vais perder o teu progresso neste jogo.',
+    leave: 'Sair',
+    keepPlaying: 'Continuar a jogar',
+    missed: 'Em falta',
+    smallCountry: 'País pequeno',
     close: 'Fechar',
     guessed: 'Acertados',
     guessedAll: 'Acertaste em todos!',
@@ -718,6 +779,14 @@ class AppStrings {
     skipForNow: 'Не сейчас',
 
     giveUp: 'Сдаться',
+    giveUpQuestion: 'Сдаться?',
+    giveUpWarning: 'Игра закончится, и карта покажет пропущенные ответы.',
+    leaveQuestion: 'Выйти из игры?',
+    leaveWarning: 'Твой прогресс в этой игре будет потерян.',
+    leave: 'Выйти',
+    keepPlaying: 'Продолжить игру',
+    missed: 'Пропущенные',
+    smallCountry: 'Маленькая страна',
     close: 'Закрыть',
     guessed: 'Угаданные',
     guessedAll: 'Всё угадано!',
@@ -808,6 +877,14 @@ class AppStrings {
     skipForNow: '今はしない',
 
     giveUp: 'あきらめる',
+    giveUpQuestion: 'あきらめますか？',
+    giveUpWarning: 'ゲームが終了し、答えられなかった場所が地図に表示されます。',
+    leaveQuestion: 'ゲームをやめますか？',
+    leaveWarning: 'このゲームの進行状況は失われます。',
+    leave: 'やめる',
+    keepPlaying: '続ける',
+    missed: '未正解',
+    smallCountry: '小さな国',
     close: '閉じる',
     guessed: '正解済み',
     guessedAll: 'すべて正解しました！',
