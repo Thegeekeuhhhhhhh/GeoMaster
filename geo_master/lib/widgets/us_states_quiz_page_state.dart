@@ -120,7 +120,7 @@ class USStatesQuizPageState extends State<USStatesQuizPage> {
       });
 
       if (_correctCodes.length == _usStates.length) {
-        final close = await saveScoreWithAuthGate(
+        await saveScoreWithAuthGate(
           context: context,
           quizType: 'states',
           score: _score,
@@ -129,10 +129,6 @@ class USStatesQuizPageState extends State<USStatesQuizPage> {
 
         if (!mounted) {
           return;
-        }
-
-        if (close) {
-          Navigator.pop(context);
         }
 
         setState(() => _quizFinished = true);
@@ -262,7 +258,7 @@ class USStatesQuizPageState extends State<USStatesQuizPage> {
                           ],
                         ),
                       );
-                      final close = await saveScoreWithAuthGate(
+                      await saveScoreWithAuthGate(
                         context: context,
                         quizType: 'states',
                         score: _score,
@@ -271,10 +267,6 @@ class USStatesQuizPageState extends State<USStatesQuizPage> {
 
                       if (!mounted) {
                         return;
-                      }
-
-                      if (close) {
-                        Navigator.pop(context);
                       }
 
                       setState(() => _quizFinished = true);
