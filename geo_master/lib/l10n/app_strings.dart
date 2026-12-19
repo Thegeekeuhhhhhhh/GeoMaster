@@ -23,6 +23,7 @@ class AppStrings {
   // Quiz
   final String quizTitle;
   final String quizQuestion;
+  final String capitalsQuestion;
   final String score;
   final String next;
   final String seeResults;
@@ -61,6 +62,7 @@ class AppStrings {
 
     required this.quizTitle,
     required this.quizQuestion,
+    required this.capitalsQuestion,
     required this.score,
     required this.next,
     required this.seeResults,
@@ -118,8 +120,9 @@ class AppStrings {
 
     quizTitle: 'Flags of the World',
     quizQuestion: 'Which country does this flag belong to?',
+    capitalsQuestion: 'What is the capital of this country?',
     score: 'Score',
-    next: 'Next Flag →',
+    next: 'Next →',
     seeResults: 'See Results',
     loading: 'Loading countries…',
     retry: 'Retry',
@@ -156,8 +159,9 @@ class AppStrings {
 
     quizTitle: 'Drapeaux du Monde',
     quizQuestion: 'À quel pays appartient ce drapeau ?',
+    capitalsQuestion: 'Quelle est la capitale de ce pays ?',
     score: 'Score',
-    next: 'Drapeau suivant →',
+    next: 'Suivant →',
     seeResults: 'Voir les résultats',
     loading: 'Chargement des pays…',
     retry: 'Réessayer',
@@ -194,6 +198,7 @@ class AppStrings {
 
     quizTitle: 'Banderas del Mundo',
     quizQuestion: '¿A qué país pertenece esta bandera?',
+    capitalsQuestion: '¿Cuál es la capital de este país?',
     score: 'Puntuación',
     next: 'Siguiente →',
     seeResults: 'Ver resultados',
@@ -232,6 +237,7 @@ class AppStrings {
 
     quizTitle: 'Flaggen der Welt',
     quizQuestion: 'Zu welchem Land gehört diese Flagge?',
+    capitalsQuestion: 'Was ist die Hauptstadt dieses Landes?',
     score: 'Punkte',
     next: 'Nächste →',
     seeResults: 'Ergebnisse',
@@ -270,6 +276,7 @@ class AppStrings {
 
     quizTitle: 'Bandeiras do Mundo',
     quizQuestion: 'A que país pertence esta bandeira?',
+    capitalsQuestion: 'Qual é a capital deste país?',
     score: 'Pontuação',
     next: 'Próxima →',
     seeResults: 'Ver resultados',
@@ -308,8 +315,9 @@ class AppStrings {
 
     quizTitle: 'Флаги мира',
     quizQuestion: 'Какой стране принадлежит этот флаг?',
+    capitalsQuestion: 'Какая столица у этой страны?',
     score: 'Счёт',
-    next: 'Следующий флаг →',
+    next: 'Далее →',
     seeResults: 'Результаты',
     loading: 'Загрузка стран…',
     retry: 'Повторить',
@@ -346,8 +354,9 @@ class AppStrings {
 
     quizTitle: '世界の国旗',
     quizQuestion: 'この国旗はどの国のものですか？',
+    capitalsQuestion: 'この国の首都はどこですか？',
     score: 'スコア',
-    next: '次の国旗 →',
+    next: '次へ →',
     seeResults: '結果を見る',
     loading: '国データを読み込み中…',
     retry: '再試行',

@@ -118,7 +118,7 @@ class CapitalsQuizPageState extends State<CapitalsQuizPage> {
         elevation: 0,
         leading: BackButton(color: colorScheme.primary),
         title: Text(
-          l10n.quizTitle,
+          l10n.capitalsTitle,
           style: TextStyle(
             color: colorScheme.primary,
             fontWeight: FontWeight.bold,
@@ -232,7 +232,7 @@ class CapitalsQuizPageState extends State<CapitalsQuizPage> {
           const SizedBox(height: 24),
 
           Text(
-            l10n.quizQuestion,
+            l10n.capitalsQuestion,
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 16,
