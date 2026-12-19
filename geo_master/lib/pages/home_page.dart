@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:geo_master/enums/continent.dart';
 import 'package:geo_master/l10n/app_strings.dart';
+import 'package:geo_master/models/game.dart';
 import 'package:geo_master/models/quiz_setup.dart';
 import 'package:geo_master/pages/auth_page.dart';
 import 'package:geo_master/pages/capitals_quiz_page.dart';
@@ -47,21 +49,89 @@ class _HomePageState extends State<HomePage> {
   Future<void> _load() =>
       Future.wait([CountryService.fetchAll(), USStatesService.fetchAll()]);
 
-  String _optionsLabel(String title) => '$title: ${widget.l10n.gameOptions}';
-
-  Future<void> _chooseGame(
-    String title,
-    Widget Function(QuizSetup) quiz, {
-    bool asksCount = true,
-  }) async {
+  Future<void> _open(Game game) async {
     final setup = await showModalBottomSheet<QuizSetup>(
       context: context,
       isScrollControlled: true,
-      builder: (_) =>
-          QuizSetupSheet(title: title, asksCount: asksCount, l10n: widget.l10n),
+      builder: (_) => QuizSetupSheet(game: game, l10n: widget.l10n),
     );
     if (setup == null || !mounted) return;
-    Navigator.push(context, MaterialPageRoute(builder: (_) => quiz(setup)));
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => game.page(setup)),
+    );
+  }
+
+  /// Only once the data is loaded.
+  List<Game> get _games {
+    final l10n = widget.l10n;
+    final language = widget.currentLanguage;
+    int countriesIn(Continent? continent) => CountryService.memory!
+        .where(QuizSetup(continent: continent).includes)
+        .length;
+    return [
+      Game(
+        icon: 'flags',
+        title: l10n.flagsTitle,
+        description: l10n.flagsDesc,
+        color: const Color(0xFF1A5FD0),
+        hasContinents: true,
+        total: countriesIn,
+        page: (setup) => FlagsQuizPage(language: language, setup: setup),
+      ),
+      Game(
+        icon: 'capitals',
+        title: l10n.capitalsTitle,
+        description: l10n.capitalsDesc,
+        color: const Color(0xFF2E7D32),
+        hasContinents: true,
+        total: countriesIn,
+        page: (setup) => CapitalsQuizPage(language: language, setup: setup),
+      ),
+      Game(
+        icon: 'countries',
+        title: l10n.mapGuessTitle,
+        description: l10n.mapGuessDescription,
+        color: const Color(0xFF0B7A75),
+        hasContinents: true,
+        standardCount: null,
+        total: countriesIn,
+        page: (setup) => CountriesMapPage(language: language, setup: setup),
+      ),
+      Game(
+        icon: 'neighbours',
+        title: l10n.neighboursTitle,
+        description: l10n.neighboursDesc,
+        color: const Color(0xFF6A3FB5),
+        total: (_) => NeighboursQuizPage.askedCountries().length,
+        page: (setup) => NeighboursQuizPage(language: language, setup: setup),
+      ),
+      Game(
+        icon: 'states',
+        title: l10n.usTitle,
+        description: l10n.usDescription,
+        color: const Color(0xFFA50620),
+        standardCount: null,
+        total: (_) => USStatesService.memory!.length,
+        page: (setup) => USStatesQuizPage(language: language, setup: setup),
+      ),
+      Game(
+        icon: 'us_capitals',
+        title: l10n.usCapitalsTitle,
+        description: l10n.usCapitalsDesc,
+        color: const Color(0xFF0B2A5B),
+        total: (_) => USCapitalsQuizPage.askedStates().length,
+        page: (setup) => USCapitalsQuizPage(language: language, setup: setup),
+      ),
+      Game(
+        icon: 'phone_codes',
+        title: l10n.phoneCodesTitle,
+        description: l10n.phoneCodesDesc,
+        color: const Color(0xFF9A3412),
+        total: (_) => PhoneCodesQuizPage.askedCodes().length,
+        page: (setup) => PhoneCodesQuizPage(language: language, setup: setup),
+      ),
+    ];
   }
 
   @override
@@ -94,305 +164,172 @@ class _HomePageState extends State<HomePage> {
           body: SafeArea(
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(
-                    width: double.infinity,
-                    child: Wrap(
-                      alignment: WrapAlignment.spaceBetween,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        Semantics(
-                          header: true,
-                          child: Text(
-                            'GeoMaster',
-                            style: TextStyle(
-                              fontSize: 38,
-                              fontWeight: FontWeight.w900,
-                              color: colorScheme.primary,
-                              letterSpacing: -1,
-                            ),
-                          ),
-                        ),
-                        Wrap(
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 1000),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        width: double.infinity,
+                        child: Wrap(
+                          alignment: WrapAlignment.spaceBetween,
                           crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
-                            MergeSemantics(
-                              child: Semantics(
-                                label: widget.l10n.lightTheme,
-                                child: Switch(
-                                  value: widget.currentTheme,
-                                  onChanged: widget.onThemeChanged,
-                                  thumbIcon: WidgetStateProperty.resolveWith((
-                                    states,
-                                  ) {
-                                    if (states.contains(WidgetState.selected)) {
-                                      return const Icon(
-                                        Icons.light_mode,
-                                        size: 16,
-                                        color: Colors.orange,
-                                      );
-                                    }
-                                    return const Icon(
-                                      Icons.dark_mode,
-                                      size: 16,
-                                      color: Colors.indigo,
-                                    );
-                                  }),
+                            Semantics(
+                              header: true,
+                              child: Text(
+                                'GeoMaster',
+                                style: TextStyle(
+                                  fontSize: 38,
+                                  fontWeight: FontWeight.w900,
+                                  color: colorScheme.primary,
+                                  letterSpacing: -1,
                                 ),
                               ),
                             ),
-                            LanguagePicker(
-                              current: widget.currentLanguage,
-                              onChanged: widget.onLanguageChanged,
-                            ),
-                            IconButton(
-                              tooltip: widget.l10n.profile,
-                              icon: Icon(
-                                AuthService.isLoggedIn
-                                    ? Icons.person
-                                    : Icons.person_outline,
-                                color: colorScheme.primary,
-                              ),
-                              onPressed: () async {
-                                await Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (_) => AuthService.isLoggedIn
-                                        ? const ProfilePage()
-                                        : const AuthPage(),
+                            Wrap(
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              children: [
+                                MergeSemantics(
+                                  child: Semantics(
+                                    label: widget.l10n.lightTheme,
+                                    child: Switch(
+                                      value: widget.currentTheme,
+                                      onChanged: widget.onThemeChanged,
+                                      thumbIcon:
+                                          WidgetStateProperty.resolveWith((
+                                            states,
+                                          ) {
+                                            if (states.contains(
+                                              WidgetState.selected,
+                                            )) {
+                                              return const Icon(
+                                                Icons.light_mode,
+                                                size: 16,
+                                                color: Colors.orange,
+                                              );
+                                            }
+                                            return const Icon(
+                                              Icons.dark_mode,
+                                              size: 16,
+                                              color: Colors.indigo,
+                                            );
+                                          }),
+                                    ),
                                   ),
-                                );
-                                setState(() {});
-                              },
+                                ),
+                                LanguagePicker(
+                                  current: widget.currentLanguage,
+                                  onChanged: widget.onLanguageChanged,
+                                ),
+                                IconButton(
+                                  tooltip: widget.l10n.profile,
+                                  icon: Icon(
+                                    AuthService.isLoggedIn
+                                        ? Icons.person
+                                        : Icons.person_outline,
+                                    color: colorScheme.primary,
+                                  ),
+                                  onPressed: () async {
+                                    await Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (_) => AuthService.isLoggedIn
+                                            ? const ProfilePage()
+                                            : const AuthPage(),
+                                      ),
+                                    );
+                                    setState(() {});
+                                  },
+                                ),
+                              ],
                             ),
                           ],
                         ),
-                      ],
-                    ),
-                  ),
+                      ),
 
-                  Text(
-                    widget.l10n.tagline,
-                    style: TextStyle(
-                      fontSize: 15,
-                      color: colorScheme.onSurfaceVariant,
-                      fontStyle: FontStyle.italic,
-                    ),
-                  ),
-                  const SizedBox(height: 28),
+                      Text(
+                        widget.l10n.tagline,
+                        style: TextStyle(
+                          fontSize: 15,
+                          color: colorScheme.onSurfaceVariant,
+                          fontStyle: FontStyle.italic,
+                        ),
+                      ),
+                      const SizedBox(height: 28),
 
-                  Container(
-                    padding: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(
-                      color: colorScheme.primary,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Row(
-                      children: [
-                        const GameIcon('logo', height: 48),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                widget.l10n.welcomeTitle,
-                                style: TextStyle(
-                                  color: colorScheme.onPrimary,
-                                  fontSize: 17,
-                                  fontWeight: FontWeight.bold,
-                                ),
+                      Container(
+                        padding: const EdgeInsets.all(20),
+                        decoration: BoxDecoration(
+                          color: colorScheme.primary,
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: Row(
+                          children: [
+                            const GameIcon('logo', height: 48),
+                            const SizedBox(width: 16),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    widget.l10n.welcomeTitle,
+                                    style: TextStyle(
+                                      color: colorScheme.onPrimary,
+                                      fontSize: 17,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    widget.l10n.welcomeSubtitle,
+                                    style: TextStyle(
+                                      color: colorScheme.onPrimary,
+                                      fontSize: 13,
+                                    ),
+                                  ),
+                                ],
                               ),
-                              const SizedBox(height: 4),
-                              Text(
-                                widget.l10n.welcomeSubtitle,
-                                style: TextStyle(
-                                  color: colorScheme.onPrimary,
-                                  fontSize: 13,
-                                ),
-                              ),
-                            ],
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      FilledButton.tonalIcon(
+                        onPressed: () async {
+                          await Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const LeaderboardPage(),
+                            ),
+                          );
+                          // The player may have signed in there.
+                          if (mounted) setState(() {});
+                        },
+                        icon: const Icon(Icons.leaderboard),
+                        label: Text(widget.l10n.leaderboard),
+                      ),
+                      const SizedBox(height: 28),
+
+                      Semantics(
+                        header: true,
+                        child: Text(
+                          widget.l10n.topicsHeader,
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            letterSpacing: 1.5,
+                            color: colorScheme.onSurface,
                           ),
                         ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  FilledButton.tonalIcon(
-                    onPressed: () async {
-                      await Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const LeaderboardPage(),
-                        ),
-                      );
-                      // The player may have signed in there.
-                      if (mounted) setState(() {});
-                    },
-                    icon: const Icon(Icons.leaderboard),
-                    label: Text(widget.l10n.leaderboard),
-                  ),
-                  const SizedBox(height: 28),
+                      ),
+                      const SizedBox(height: 16),
 
-                  Semantics(
-                    header: true,
-                    child: Text(
-                      widget.l10n.topicsHeader,
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 1.5,
-                        color: colorScheme.onSurface,
-                      ),
-                    ),
+                      GameGrid(games: _games, onOpen: _open),
+                    ],
                   ),
-                  const SizedBox(height: 16),
-
-                  TopicCard(
-                    icon: 'flags',
-                    label: widget.l10n.flagsTitle,
-                    description: widget.l10n.flagsDesc,
-                    accentColor: const Color(0xFF1A5FD0),
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) =>
-                            FlagsQuizPage(language: widget.currentLanguage),
-                      ),
-                    ),
-                    optionsLabel: _optionsLabel(widget.l10n.flagsTitle),
-                    onOptions: () => _chooseGame(
-                      widget.l10n.flagsTitle,
-                      (setup) => FlagsQuizPage(
-                        language: widget.currentLanguage,
-                        setup: setup,
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 14),
-                  TopicCard(
-                    icon: 'capitals',
-                    label: widget.l10n.capitalsTitle,
-                    description: widget.l10n.capitalsDesc,
-                    accentColor: const Color.fromRGBO(46, 125, 50, 1),
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) =>
-                            CapitalsQuizPage(language: widget.currentLanguage),
-                      ),
-                    ),
-                    optionsLabel: _optionsLabel(widget.l10n.capitalsTitle),
-                    onOptions: () => _chooseGame(
-                      widget.l10n.capitalsTitle,
-                      (setup) => CapitalsQuizPage(
-                        language: widget.currentLanguage,
-                        setup: setup,
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 14),
-                  TopicCard(
-                    icon: 'neighbours',
-                    label: widget.l10n.neighboursTitle,
-                    description: widget.l10n.neighboursDesc,
-                    accentColor: const Color(0xFF6A3FB5),
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => NeighboursQuizPage(
-                          language: widget.currentLanguage,
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 14),
-                  TopicCard(
-                    icon: 'states',
-                    label: widget.l10n.usTitle,
-                    description: widget.l10n.usDescription,
-                    accentColor: const Color.fromARGB(255, 165, 6, 32),
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) =>
-                            USStatesQuizPage(language: widget.currentLanguage),
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 14),
-                  TopicCard(
-                    icon: 'us_capitals',
-                    label: widget.l10n.usCapitalsTitle,
-                    description: widget.l10n.usCapitalsDesc,
-                    accentColor: const Color(0xFF0B2A5B),
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => USCapitalsQuizPage(
-                          language: widget.currentLanguage,
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 14),
-                  TopicCard(
-                    icon: 'countries',
-                    label: widget.l10n.mapGuessTitle,
-                    description: widget.l10n.mapGuessDescription,
-                    accentColor: const Color(0xFF0B7A75),
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) =>
-                            CountriesMapPage(language: widget.currentLanguage),
-                      ),
-                    ),
-                    optionsLabel: _optionsLabel(widget.l10n.mapGuessTitle),
-                    onOptions: () => _chooseGame(
-                      widget.l10n.mapGuessTitle,
-                      (setup) => CountriesMapPage(
-                        language: widget.currentLanguage,
-                        setup: setup,
-                      ),
-                      asksCount: false,
-                    ),
-                  ),
-
-                  const SizedBox(height: 14),
-                  TopicCard(
-                    icon: 'phone_codes',
-                    label: widget.l10n.phoneCodesTitle,
-                    description: widget.l10n.phoneCodesDesc,
-                    accentColor: const Color(0xFF9A3412),
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => PhoneCodesQuizPage(
-                          language: widget.currentLanguage,
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 14),
-                  TopicCard(
-                    icon: 'soon',
-                    label: widget.l10n.soon,
-                    description: widget.l10n.soon,
-                    accentColor: const Color(0xFF44546E),
-                    comingSoon: true,
-                    comingSoonLabel: widget.l10n.soon,
-                    onTap: () {},
-                  ),
-                ],
+                ),
               ),
             ),
           ),

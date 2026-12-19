@@ -4,7 +4,6 @@ import '../services/settings_service.dart';
 
 class AppStrings {
   // Common
-  final String soon;
   final String tagline;
   final String welcomeTitle;
   final String welcomeSubtitle;
@@ -96,7 +95,6 @@ class AppStrings {
   final String stateExample;
 
   // Choice of a game
-  final String gameOptions;
   final String continent;
   final String wholeWorld;
   final String questionCount;
@@ -190,7 +188,6 @@ class AppStrings {
   final String privacyDelete;
 
   const AppStrings({
-    required this.soon,
     required this.tagline,
     required this.welcomeTitle,
     required this.welcomeSubtitle,
@@ -275,7 +272,6 @@ class AppStrings {
     required this.stateHint,
     required this.stateName,
     required this.stateExample,
-    required this.gameOptions,
     required this.continent,
     required this.wholeWorld,
     required this.questionCount,
@@ -387,7 +383,6 @@ class AppStrings {
   }
 
   static const _en = AppStrings(
-    soon: 'Soon',
     tagline: 'Explore the world, one quiz at a time.',
     welcomeTitle: 'Welcome, Explorer!',
     welcomeSubtitle: 'Start a topic below to begin your journey.',
@@ -476,7 +471,6 @@ class AppStrings {
     stateName: 'State name',
     stateExample: 'e.g. California',
 
-    gameOptions: 'Game options',
     continent: 'Continent',
     wholeWorld: 'Whole world',
     questionCount: 'Number of questions',
@@ -588,7 +582,6 @@ class AppStrings {
   );
 
   static const _fr = AppStrings(
-    soon: 'Bientôt',
     tagline: 'Explore le monde, un quiz à la fois.',
     welcomeTitle: 'Bienvenue, Explorateur !',
     welcomeSubtitle: 'Commence un sujet ci-dessous pour partir à l\'aventure.',
@@ -677,7 +670,6 @@ class AppStrings {
     stateName: 'Nom de l\'État',
     stateExample: 'par ex. California',
 
-    gameOptions: 'Options de jeu',
     continent: 'Continent',
     wholeWorld: 'Monde entier',
     questionCount: 'Nombre de questions',
@@ -792,7 +784,6 @@ class AppStrings {
   );
 
   static const _es = AppStrings(
-    soon: 'Próximamente',
     tagline: 'Explora el mundo, un quiz a la vez.',
     welcomeTitle: '¡Bienvenido, Explorador!',
     welcomeSubtitle: 'Empieza un tema abajo para comenzar tu viaje.',
@@ -881,7 +872,6 @@ class AppStrings {
     stateName: 'Nombre del estado',
     stateExample: 'p. ej. California',
 
-    gameOptions: 'Opciones de juego',
     continent: 'Continente',
     wholeWorld: 'Todo el mundo',
     questionCount: 'Número de preguntas',
@@ -995,7 +985,6 @@ class AppStrings {
   );
 
   static const _de = AppStrings(
-    soon: 'Demnächst',
     tagline: 'Erkunde die Welt, ein Quiz nach dem anderen.',
     welcomeTitle: 'Willkommen, Entdecker!',
     welcomeSubtitle: 'Wähle unten ein Thema, um deine Reise zu beginnen.',
@@ -1084,7 +1073,6 @@ class AppStrings {
     stateName: 'Name des Bundesstaates',
     stateExample: 'z. B. California',
 
-    gameOptions: 'Spieloptionen',
     continent: 'Kontinent',
     wholeWorld: 'Ganze Welt',
     questionCount: 'Anzahl der Fragen',
@@ -1198,7 +1186,6 @@ class AppStrings {
   );
 
   static const _pt = AppStrings(
-    soon: 'Em breve',
     tagline: 'Explora o mundo, um quiz de cada vez.',
     welcomeTitle: 'Bem-vindo, Explorador!',
     welcomeSubtitle: 'Começa um tema abaixo para iniciar a tua jornada.',
@@ -1287,7 +1274,6 @@ class AppStrings {
     stateName: 'Nome do estado',
     stateExample: 'por ex. California',
 
-    gameOptions: 'Opções de jogo',
     continent: 'Continente',
     wholeWorld: 'Mundo inteiro',
     questionCount: 'Número de perguntas',
@@ -1401,7 +1387,6 @@ class AppStrings {
   );
 
   static const _ru = AppStrings(
-    soon: 'Скоро',
     tagline: 'Исследуй мир, викторина за викториной.',
     welcomeTitle: 'Добро пожаловать, путешественник!',
     welcomeSubtitle: 'Выбери тему ниже, чтобы начать путешествие.',
@@ -1488,7 +1473,6 @@ class AppStrings {
     stateName: 'Название штата',
     stateExample: 'например, California',
 
-    gameOptions: 'Настройки игры',
     continent: 'Континент',
     wholeWorld: 'Весь мир',
     questionCount: 'Количество вопросов',
@@ -1597,7 +1581,6 @@ class AppStrings {
   );
 
   static const _ja = AppStrings(
-    soon: '近日公開',
     tagline: 'クイズで世界を探検しよう。',
     welcomeTitle: 'ようこそ、探検家さん！',
     welcomeSubtitle: '下のトピックを選んで旅を始めましょう。',
@@ -1683,7 +1666,6 @@ class AppStrings {
     stateName: '州名',
     stateExample: '例：California',
 
-    gameOptions: 'ゲームの設定',
     continent: '大陸',
     wholeWorld: '全世界',
     questionCount: '問題数',
