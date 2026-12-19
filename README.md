@@ -13,7 +13,13 @@ Learn geography one quiz at a time. GeoMaster is a Flutter app backed by [Neon](
 - **Countries:** type every country you can and watch the map fill in.
 - **US States:** type every state on the US map.
 - **Phone Codes:** click the country behind each calling code.
-- **Game options:** in Flags, Capitals and Countries, practice one continent. Flags and Capitals can also ask 10, 20 or all questions. Only the standard game (whole world, 20 questions) saves a score.
+- **Country in 7 Tries:** each guess tells you what it has in common with the secret country, how far it is and in which direction.
+- **Mystery Country:** seven clues, from the continent to the flag. The fewer you need, the more points you get. There is also a country of the day.
+- **Border Journey:** go from one country to another, one neighbour at a time.
+- **Higher or Lower:** which country has more people, or more land? One mistake ends the game.
+- **Flashcards:** learn flags, capitals or places on the map. Cards you miss come back sooner. The progress stays in your browser.
+- **Two modes:** type the names or click on the map (Countries, US States), choose or type the answer (Flags, Capitals, US State Capitals).
+- **Game options:** choose the number of questions, and one continent in most games. Only the standard game of each mode saves a score.
 - **Scores:** sign in to save your best scores and history.
 - **Leaderboard:** join with a public name you choose, compare your best scores in each quiz, and leave at any time. Equal scores are ranked by time.
 - **Quiz timer:** every quiz is timed. You can hide the timer.
@@ -94,6 +100,8 @@ INSERT INTO us_states_data SELECT * FROM jsonb_populate_recordset(NULL::us_state
 ### Updating the data
 
 The exports are snapshots: update them when the database changes. The app caches countries for two days, so data changes can take that long to reach players.
+
+`geo_master/assets/facts.json` has the names of languages and currencies, from [Unicode CLDR](https://cldr.unicode.org), and the coordinates of the countries, from [mledoze/countries](https://github.com/mledoze/countries) (ODbL).
 
 ### Sign-in providers
 
