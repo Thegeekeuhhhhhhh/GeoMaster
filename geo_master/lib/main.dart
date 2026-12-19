@@ -7,13 +7,14 @@ import 'package:geo_master/enums/app_language.dart';
 import 'package:geo_master/l10n/app_strings.dart';
 import 'package:geo_master/pages/home_page.dart';
 import 'package:geo_master/services/auth_service.dart';
+import 'package:geo_master/services/settings_service.dart';
 
 Future<void> main() async {
   final binding = WidgetsFlutterBinding.ensureInitialized();
   // Flutter web hides the app from screen readers until this is on.
   if (kIsWeb) binding.ensureSemantics();
 
-  await AuthService.initialize();
+  await Future.wait([AuthService.initialize(), SettingsService.initialize()]);
 
   runApp(const GeoMasterApp());
 }
@@ -26,8 +27,6 @@ class GeoMasterApp extends StatefulWidget {
 }
 
 class _GeoMasterAppState extends State<GeoMasterApp> {
-  AppLanguage _language = AppLanguage.english;
-  bool _theme = true;
   late final StreamSubscription<AuthUser?> _authSubscription;
 
   @override
@@ -44,15 +43,28 @@ class _GeoMasterAppState extends State<GeoMasterApp> {
     super.dispose();
   }
 
-  void _setLanguage(AppLanguage lang) => setState(() => _language = lang);
-  void _setTheme(bool theme) => setState(() => _theme = theme);
+  void _setLanguage(AppLanguage lang) => setState(() {
+    SettingsService.setLanguage(lang);
+  });
+
+  void _setTheme(bool light) => setState(() {
+    SettingsService.setTheme(light ? ThemeMode.light : ThemeMode.dark);
+  });
 
   @override
   Widget build(BuildContext context) {
+    final language = SettingsService.language;
+    final light = switch (SettingsService.theme) {
+      ThemeMode.light => true,
+      ThemeMode.dark => false,
+      ThemeMode.system =>
+        MediaQuery.platformBrightnessOf(context) == Brightness.light,
+    };
+
     return MaterialApp(
       title: 'GeoMaster',
       debugShowCheckedModeBanner: false,
-      locale: Locale(_language.localeCode),
+      locale: Locale(language.localeCode),
       supportedLocales: [
         for (final lang in AppLanguage.values) Locale(lang.localeCode),
       ],
@@ -73,13 +85,13 @@ class _GeoMasterAppState extends State<GeoMasterApp> {
         fontFamily: 'Georgia',
         useMaterial3: true,
       ),
-      themeMode: _theme ? ThemeMode.light : ThemeMode.dark,
+      themeMode: light ? ThemeMode.light : ThemeMode.dark,
       home: HomePage(
-        currentLanguage: _language,
+        currentLanguage: language,
         onLanguageChanged: _setLanguage,
-        currentTheme: _theme,
+        currentTheme: light,
         onThemeChanged: _setTheme,
-        l10n: AppStrings.of(_language),
+        l10n: AppStrings.of(language),
       ),
     );
   }
