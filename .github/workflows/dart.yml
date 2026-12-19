@@ -4,7 +4,7 @@ on:
   push:
     branches: [ "main" ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ "main", "dev" ]
   workflow_dispatch:
 
 permissions:
@@ -54,3 +54,26 @@ jobs:
           flutter build web --release \
             --dart-define=NEON_AUTH_URL="$NEON_AUTH_URL" \
             --dart-define=NEON_DATA_API_URL="$NEON_DATA_API_URL"
+
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: [ "5432:5432" ]
+        options: --health-cmd pg_isready --health-interval 2s --health-retries 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Test the schema
+        env:
+          PGHOST: localhost
+          PGUSER: postgres
+          PGPASSWORD: postgres
+        run: |
+          psql -v ON_ERROR_STOP=1 \
+            -f neon/tests/setup.sql -f neon/schema.sql \
+            -f neon/tests/scores.sql -f neon/tests/leaderboard.sql

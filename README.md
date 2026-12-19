@@ -8,9 +8,15 @@ Learn geography one quiz at a time. GeoMaster is a Flutter app backed by [Neon](
 
 - **Flags of the World:** match a flag to its country.
 - **World Capitals:** match a country to its capital.
+- **Neighbours:** find the country that shares a border with another.
+- **US State Capitals:** match a state to its capital.
 - **Countries:** type every country you can and watch the map fill in.
 - **US States:** type every state on the US map.
+- **Phone Codes:** click the country behind each calling code.
+- **Game options:** in Flags, Capitals and Countries, practice one continent. Flags and Capitals can also ask 10, 20 or all questions. Only the standard game (whole world, 20 questions) saves a score.
 - **Scores:** sign in to save your best scores and history.
+- **Leaderboard:** join with a public name you choose, compare your best scores in each quiz, and leave at any time. Equal scores are ranked by time.
+- **Quiz timer:** every quiz is timed. You can hide the timer.
 - **7 languages:** English, French, Spanish, German, Portuguese, Russian and Japanese.
 
 In the Countries quiz, answers count as you type, in any supported language. Shortcuts such as `USA` or `RDC` work too. If a shortcut also starts another country's name (`UK` / `Ukraine`), press Enter to confirm it.
@@ -79,6 +85,13 @@ INSERT INTO us_states_data SELECT * FROM jsonb_populate_recordset(NULL::us_state
 | `countries_data` | Countries and territories, with translations, capitals and aliases | [`countries_data.json`](data/countries_data.json) |
 | `us_states_data` | US states and their capitals | [`us_states_data.json`](data/us_states_data.json) |
 | `best_scores`, `score_history` | Player scores, readable only by their owner | Not exported |
+| `public_names` | Names of the players who joined the leaderboard. Everyone reads the leaderboard through the `leaderboard()` function | Not exported |
+
+### Migrations
+
+`neon/schema.sql` and the exports are for new databases, and already include every change. On an existing database, run the files in [`neon/migrations/`](neon/migrations) that you have not run yet, in order.
+
+### Updating the data
 
 The exports are snapshots: update them when the database changes. The app caches countries for two days, so data changes can take that long to reach players.
 
@@ -90,7 +103,7 @@ Players can sign in with email, Google, GitHub or Discord. GitHub and Discord ea
    - **GitHub:** go to Settings > Developer settings > OAuth Apps > New OAuth App. Set the homepage to your site, and the authorization callback URL to `<NEON_AUTH_URL>/callback/github`.
    - **Discord:** create an application in the [Developer Portal](https://discord.com/developers/applications). Under OAuth2, add the redirect `<NEON_AUTH_URL>/callback/discord`.
 2. In the Neon Console, go to Settings > Auth > OAuth providers, add the provider, and paste the client ID and secret. Never put the secret in this repository.
-3. On the same page, add your site (for example `https://example.com`) to the trusted domains. Without it, Neon Auth rejects sign-ins from that site.
+3. On the same page, add your site (for example `https://example.com`) to the trusted domains. Without it, Neon Auth rejects sign-ins and password reset links from that site.
 
 Google works out of the box with Neon's shared keys, which are for development only. Add your own Google client before going live.
 
@@ -106,7 +119,7 @@ Google works out of the box with Neon's shared keys, which are for development o
 
 ```
 data/         Exports of the reference tables
-neon/         Database schema
+neon/         Database schema and migrations
 geo_master/   Flutter app
   lib/pages/      Screens
   lib/widgets/    Screen logic and shared widgets

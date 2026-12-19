@@ -14,6 +14,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/ad.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "cat"
     ],
@@ -103,6 +104,7 @@
     "iddRoot": "+9",
     "flagLink": "https://flagcdn.com/w320/ae.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "ara"
     ],
@@ -186,8 +188,9 @@
       "Kabul"
     ],
     "iddRoot": "+9",
-    "flagLink": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Flag_of_the_Taliban.svg/320px-Flag_of_the_Taliban.svg.png",
+    "flagLink": "https://flagcdn.com/w320/af.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "prs",
       "pus",
@@ -271,6 +274,7 @@
     "iddRoot": "+1",
     "flagLink": "https://flagcdn.com/w320/ag.png",
     "unMember": true,
+    "continent": "north_america",
     "languages": [
       "eng"
     ],
@@ -348,6 +352,7 @@
     "iddRoot": "+1",
     "flagLink": "https://flagcdn.com/w320/ai.png",
     "unMember": false,
+    "continent": "north_america",
     "languages": [
       "eng"
     ],
@@ -430,6 +435,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/al.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "sqi"
     ],
@@ -512,6 +518,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/am.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "hye"
     ],
@@ -594,6 +601,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/ao.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "por"
     ],
@@ -669,6 +677,7 @@
     "iddRoot": "",
     "flagLink": "https://flagcdn.com/w320/aq.png",
     "unMember": false,
+    "continent": "antarctica",
     "languages": [],
     "shortName": null,
     "currencies": [],
@@ -727,6 +736,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/ar.png",
     "unMember": true,
+    "continent": "south_america",
     "languages": [
       "grn",
       "spa"
@@ -805,6 +815,7 @@
     "iddRoot": "+1",
     "flagLink": "https://flagcdn.com/w320/as.png",
     "unMember": false,
+    "continent": "oceania",
     "languages": [
       "eng",
       "smo"
@@ -892,6 +903,7 @@
     "iddRoot": "+4",
     "flagLink": "https://flagcdn.com/w320/at.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "deu"
     ],
@@ -969,6 +981,7 @@
     "iddRoot": "+6",
     "flagLink": "https://flagcdn.com/w320/au.png",
     "unMember": true,
+    "continent": "oceania",
     "languages": [
       "eng"
     ],
@@ -1046,6 +1059,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/aw.png",
     "unMember": false,
+    "continent": "north_america",
     "languages": [
       "nld",
       "pap"
@@ -1126,6 +1140,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/ax.png",
     "unMember": false,
+    "continent": "europe",
     "languages": [
       "swe"
     ],
@@ -1209,6 +1224,7 @@
     "iddRoot": "+9",
     "flagLink": "https://flagcdn.com/w320/az.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "aze"
     ],
@@ -1297,6 +1313,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/ba.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "bos",
       "hrv",
@@ -1376,6 +1393,7 @@
     "iddRoot": "+1",
     "flagLink": "https://flagcdn.com/w320/bb.png",
     "unMember": true,
+    "continent": "north_america",
     "languages": [
       "eng"
     ],
@@ -1456,6 +1474,7 @@
     "iddRoot": "+8",
     "flagLink": "https://flagcdn.com/w320/bd.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "ben"
     ],
@@ -1538,6 +1557,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/be.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "deu",
       "fra",
@@ -1624,6 +1644,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/bf.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "fra"
     ],
@@ -1707,6 +1728,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/bg.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "bul"
     ],
@@ -1784,6 +1806,7 @@
     "iddRoot": "+9",
     "flagLink": "https://flagcdn.com/w320/bh.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "ara"
     ],
@@ -1865,6 +1888,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/bi.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "fra",
       "run"
@@ -1948,6 +1972,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/bj.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "fra"
     ],
@@ -2028,6 +2053,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/bl.png",
     "unMember": false,
+    "continent": "north_america",
     "languages": [
       "fra"
     ],
@@ -2105,6 +2131,7 @@
     "iddRoot": "+1",
     "flagLink": "https://flagcdn.com/w320/bm.png",
     "unMember": false,
+    "continent": "north_america",
     "languages": [
       "eng"
     ],
@@ -2187,6 +2214,7 @@
     "iddRoot": "+6",
     "flagLink": "https://flagcdn.com/w320/bn.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "msa"
     ],
@@ -2273,6 +2301,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/bo.png",
     "unMember": true,
+    "continent": "south_america",
     "languages": [
       "aym",
       "grn",
@@ -2353,6 +2382,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/bq.png",
     "unMember": false,
+    "continent": "north_america",
     "languages": [
       "eng",
       "nld",
@@ -2444,6 +2474,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/br.png",
     "unMember": true,
+    "continent": "south_america",
     "languages": [
       "por"
     ],
@@ -2521,6 +2552,7 @@
     "iddRoot": "+1",
     "flagLink": "https://flagcdn.com/w320/bs.png",
     "unMember": true,
+    "continent": "north_america",
     "languages": [
       "eng"
     ],
@@ -2602,6 +2634,7 @@
     "iddRoot": "+9",
     "flagLink": "https://flagcdn.com/w320/bt.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "dzo"
     ],
@@ -2678,6 +2711,7 @@
     "iddRoot": "+4",
     "flagLink": "https://flagcdn.com/w320/bv.png",
     "unMember": false,
+    "continent": "south_america",
     "languages": [
       "nor"
     ],
@@ -2739,6 +2773,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/bw.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "eng",
       "tsn"
@@ -2825,6 +2860,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/by.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "bel",
       "rus"
@@ -2906,6 +2942,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/bz.png",
     "unMember": true,
+    "continent": "north_america",
     "languages": [
       "bjz",
       "eng",
@@ -2987,6 +3024,7 @@
     "iddRoot": "+1",
     "flagLink": "https://flagcdn.com/w320/ca.png",
     "unMember": true,
+    "continent": "north_america",
     "languages": [
       "eng",
       "fra"
@@ -3067,6 +3105,7 @@
     "iddRoot": "+6",
     "flagLink": "https://flagcdn.com/w320/cc.png",
     "unMember": false,
+    "continent": "oceania",
     "languages": [
       "eng"
     ],
@@ -3169,6 +3208,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/cd.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "fra",
       "kon",
@@ -3264,6 +3304,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/cf.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "fra",
       "sag"
@@ -3356,6 +3397,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/cg.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "fra",
       "kon",
@@ -3441,6 +3483,7 @@
     "iddRoot": "+4",
     "flagLink": "https://flagcdn.com/w320/ch.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "fra",
       "gsw",
@@ -3530,6 +3573,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/ci.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "fra"
     ],
@@ -3607,6 +3651,7 @@
     "iddRoot": "+6",
     "flagLink": "https://flagcdn.com/w320/ck.png",
     "unMember": false,
+    "continent": "oceania",
     "languages": [
       "eng",
       "rar"
@@ -3690,6 +3735,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/cl.png",
     "unMember": true,
+    "continent": "south_america",
     "languages": [
       "spa"
     ],
@@ -3774,6 +3820,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/cm.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "eng",
       "fra"
@@ -3875,6 +3922,7 @@
     "iddRoot": "+8",
     "flagLink": "https://flagcdn.com/w320/cn.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "zho"
     ],
@@ -3962,6 +4010,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/co.png",
     "unMember": true,
+    "continent": "south_america",
     "languages": [
       "spa"
     ],
@@ -4042,6 +4091,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/cr.png",
     "unMember": true,
+    "continent": "north_america",
     "languages": [
       "spa"
     ],
@@ -4119,6 +4169,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/cu.png",
     "unMember": true,
+    "continent": "north_america",
     "languages": [
       "spa"
     ],
@@ -4199,6 +4250,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/cv.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "por"
     ],
@@ -4278,6 +4330,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/cw.png",
     "unMember": false,
+    "continent": "north_america",
     "languages": [
       "eng",
       "nld",
@@ -4357,6 +4410,7 @@
     "iddRoot": "+6",
     "flagLink": "https://flagcdn.com/w320/cx.png",
     "unMember": false,
+    "continent": "oceania",
     "languages": [
       "eng"
     ],
@@ -4434,6 +4488,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/cy.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "ell",
       "tur"
@@ -4524,6 +4579,7 @@
     "iddRoot": "+4",
     "flagLink": "https://flagcdn.com/w320/cz.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "ces",
       "slk"
@@ -4612,6 +4668,7 @@
     "iddRoot": "+4",
     "flagLink": "https://flagcdn.com/w320/de.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "deu"
     ],
@@ -4693,6 +4750,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/dj.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "ara",
       "fra"
@@ -4773,6 +4831,7 @@
     "iddRoot": "+4",
     "flagLink": "https://flagcdn.com/w320/dk.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "dan"
     ],
@@ -4850,6 +4909,7 @@
     "iddRoot": "+1",
     "flagLink": "https://flagcdn.com/w320/dm.png",
     "unMember": true,
+    "continent": "north_america",
     "languages": [
       "eng"
     ],
@@ -4932,6 +4992,7 @@
     "iddRoot": "+1",
     "flagLink": "https://flagcdn.com/w320/do.png",
     "unMember": true,
+    "continent": "north_america",
     "languages": [
       "spa"
     ],
@@ -5019,6 +5080,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/dz.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "ara"
     ],
@@ -5100,6 +5162,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/ec.png",
     "unMember": true,
+    "continent": "south_america",
     "languages": [
       "spa"
     ],
@@ -5180,6 +5243,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/ee.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "est"
     ],
@@ -5262,6 +5326,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/eg.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "ara"
     ],
@@ -5344,6 +5409,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/eh.png",
     "unMember": false,
+    "continent": "africa",
     "languages": [
       "ber",
       "mey",
@@ -5430,6 +5496,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/er.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "ara",
       "eng",
@@ -5515,6 +5582,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/es.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "spa",
       "cat",
@@ -5602,6 +5670,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/et.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "amh"
     ],
@@ -5683,6 +5752,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/fi.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "fin",
       "swe"
@@ -5761,6 +5831,7 @@
     "iddRoot": "+6",
     "flagLink": "https://flagcdn.com/w320/fj.png",
     "unMember": true,
+    "continent": "oceania",
     "languages": [
       "eng",
       "fij",
@@ -5844,6 +5915,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/fk.png",
     "unMember": false,
+    "continent": "south_america",
     "languages": [
       "eng"
     ],
@@ -5927,6 +5999,7 @@
     "iddRoot": "+6",
     "flagLink": "https://flagcdn.com/w320/fm.png",
     "unMember": true,
+    "continent": "oceania",
     "languages": [
       "eng"
     ],
@@ -6006,6 +6079,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/fo.png",
     "unMember": false,
+    "continent": "europe",
     "languages": [
       "dan",
       "fao"
@@ -6094,6 +6168,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/fr.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "fra"
     ],
@@ -6175,6 +6250,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/ga.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "fra"
     ],
@@ -6269,6 +6345,7 @@
     "iddRoot": "+4",
     "flagLink": "https://flagcdn.com/w320/gb.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "eng"
     ],
@@ -6346,6 +6423,7 @@
     "iddRoot": "+1",
     "flagLink": "https://flagcdn.com/w320/gd.png",
     "unMember": true,
+    "continent": "north_america",
     "languages": [
       "eng"
     ],
@@ -6430,6 +6508,7 @@
     "iddRoot": "+9",
     "flagLink": "https://flagcdn.com/w320/ge.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "kat"
     ],
@@ -6510,6 +6589,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/gf.png",
     "unMember": false,
+    "continent": "south_america",
     "languages": [
       "fra"
     ],
@@ -6587,6 +6667,7 @@
     "iddRoot": "+4",
     "flagLink": "https://flagcdn.com/w320/gg.png",
     "unMember": false,
+    "continent": "europe",
     "languages": [
       "eng",
       "fra",
@@ -6671,6 +6752,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/gh.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "eng"
     ],
@@ -6750,6 +6832,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/gi.png",
     "unMember": false,
+    "continent": "europe",
     "languages": [
       "eng"
     ],
@@ -6829,6 +6912,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/gl.png",
     "unMember": false,
+    "continent": "north_america",
     "languages": [
       "kal"
     ],
@@ -6910,6 +6994,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/gm.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "eng"
     ],
@@ -6994,6 +7079,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/gn.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "fra"
     ],
@@ -7071,6 +7157,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/gp.png",
     "unMember": false,
+    "continent": "north_america",
     "languages": [
       "fra"
     ],
@@ -7151,6 +7238,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/gq.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "fra",
       "por",
@@ -7235,6 +7323,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/gr.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "ell"
     ],
@@ -7312,6 +7401,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/gs.png",
     "unMember": false,
+    "continent": "south_america",
     "languages": [
       "eng"
     ],
@@ -7394,6 +7484,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/gt.png",
     "unMember": true,
+    "continent": "north_america",
     "languages": [
       "spa"
     ],
@@ -7471,6 +7562,7 @@
     "iddRoot": "+1",
     "flagLink": "https://flagcdn.com/w320/gu.png",
     "unMember": false,
+    "continent": "oceania",
     "languages": [
       "cha",
       "eng",
@@ -7554,7 +7646,8 @@
     ],
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/gw.png",
-    "unMember": false,
+    "unMember": true,
+    "continent": "africa",
     "languages": [
       "por",
       "pov"
@@ -7637,6 +7730,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/gy.png",
     "unMember": true,
+    "continent": "south_america",
     "languages": [
       "eng"
     ],
@@ -7719,6 +7813,7 @@
     "iddRoot": "+8",
     "flagLink": "https://flagcdn.com/w320/hk.png",
     "unMember": false,
+    "continent": "asia",
     "languages": [
       "eng",
       "zho"
@@ -7796,6 +7891,7 @@
     "iddRoot": "",
     "flagLink": "https://flagcdn.com/w320/hm.png",
     "unMember": false,
+    "continent": "oceania",
     "languages": [
       "eng"
     ],
@@ -7855,6 +7951,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/hn.png",
     "unMember": true,
+    "continent": "north_america",
     "languages": [
       "spa"
     ],
@@ -7938,6 +8035,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/hr.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "hrv"
     ],
@@ -8017,6 +8115,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/ht.png",
     "unMember": true,
+    "continent": "north_america",
     "languages": [
       "fra",
       "hat"
@@ -8103,6 +8202,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/hu.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "hun"
     ],
@@ -8184,6 +8284,7 @@
     "iddRoot": "+6",
     "flagLink": "https://flagcdn.com/w320/id.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "ind"
     ],
@@ -8263,6 +8364,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/ie.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "eng",
       "gle"
@@ -8347,6 +8449,7 @@
     "iddRoot": "+9",
     "flagLink": "https://flagcdn.com/w320/il.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "ara",
       "heb"
@@ -8427,6 +8530,7 @@
     "iddRoot": "+4",
     "flagLink": "https://flagcdn.com/w320/im.png",
     "unMember": false,
+    "continent": "europe",
     "languages": [
       "eng",
       "glv"
@@ -8513,6 +8617,7 @@
     "iddRoot": "+9",
     "flagLink": "https://flagcdn.com/w320/in.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "eng",
       "hin",
@@ -8594,6 +8699,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/io.png",
     "unMember": false,
+    "continent": "africa",
     "languages": [
       "eng"
     ],
@@ -8678,6 +8784,7 @@
     "iddRoot": "+9",
     "flagLink": "https://flagcdn.com/w320/iq.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "ara",
       "arc",
@@ -8767,6 +8874,7 @@
     "iddRoot": "+9",
     "flagLink": "https://flagcdn.com/w320/ir.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "fas"
     ],
@@ -8845,6 +8953,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/is.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "isl"
     ],
@@ -8929,6 +9038,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/it.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "ita",
       "cat"
@@ -9007,6 +9117,7 @@
     "iddRoot": "+4",
     "flagLink": "https://flagcdn.com/w320/je.png",
     "unMember": false,
+    "continent": "europe",
     "languages": [
       "eng",
       "fra",
@@ -9087,6 +9198,7 @@
     "iddRoot": "+1",
     "flagLink": "https://flagcdn.com/w320/jm.png",
     "unMember": true,
+    "continent": "north_america",
     "languages": [
       "eng",
       "jam"
@@ -9172,6 +9284,7 @@
     "iddRoot": "+9",
     "flagLink": "https://flagcdn.com/w320/jo.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "ara"
     ],
@@ -9250,6 +9363,7 @@
     "iddRoot": "+8",
     "flagLink": "https://flagcdn.com/w320/jp.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "jpn"
     ],
@@ -9334,6 +9448,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/ke.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "eng",
       "swa"
@@ -9420,6 +9535,7 @@
     "iddRoot": "+9",
     "flagLink": "https://flagcdn.com/w320/kg.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "kir",
       "rus"
@@ -9502,6 +9618,7 @@
     "iddRoot": "+8",
     "flagLink": "https://flagcdn.com/w320/kh.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "khm"
     ],
@@ -9580,6 +9697,7 @@
     "iddRoot": "+6",
     "flagLink": "https://flagcdn.com/w320/ki.png",
     "unMember": true,
+    "continent": "oceania",
     "languages": [
       "eng",
       "gil"
@@ -9659,6 +9777,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/km.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "ara",
       "fra",
@@ -9743,6 +9862,7 @@
     "iddRoot": "+1",
     "flagLink": "https://flagcdn.com/w320/kn.png",
     "unMember": true,
+    "continent": "north_america",
     "languages": [
       "eng"
     ],
@@ -9830,6 +9950,7 @@
     "iddRoot": "+8",
     "flagLink": "https://flagcdn.com/w320/kp.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "kor"
     ],
@@ -9914,6 +10035,7 @@
     "iddRoot": "+8",
     "flagLink": "https://flagcdn.com/w320/kr.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "kor"
     ],
@@ -9995,6 +10117,7 @@
     "iddRoot": "+9",
     "flagLink": "https://flagcdn.com/w320/kw.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "ara"
     ],
@@ -10072,6 +10195,7 @@
     "iddRoot": "+1",
     "flagLink": "https://flagcdn.com/w320/ky.png",
     "unMember": false,
+    "continent": "north_america",
     "languages": [
       "eng"
     ],
@@ -10155,6 +10279,7 @@
     "iddRoot": "+7",
     "flagLink": "https://flagcdn.com/w320/kz.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "kaz",
       "rus"
@@ -10243,6 +10368,7 @@
     "iddRoot": "+8",
     "flagLink": "https://flagcdn.com/w320/la.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "lao"
     ],
@@ -10323,6 +10449,7 @@
     "iddRoot": "+9",
     "flagLink": "https://flagcdn.com/w320/lb.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "ara",
       "fra"
@@ -10403,6 +10530,7 @@
     "iddRoot": "+1",
     "flagLink": "https://flagcdn.com/w320/lc.png",
     "unMember": true,
+    "continent": "north_america",
     "languages": [
       "eng"
     ],
@@ -10483,6 +10611,7 @@
     "iddRoot": "+4",
     "flagLink": "https://flagcdn.com/w320/li.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "deu"
     ],
@@ -10560,6 +10689,7 @@
     "iddRoot": "+9",
     "flagLink": "https://flagcdn.com/w320/lk.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "sin",
       "tam"
@@ -10644,6 +10774,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/lr.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "eng"
     ],
@@ -10723,6 +10854,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/ls.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "eng",
       "sot"
@@ -10807,6 +10939,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/lt.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "lit"
     ],
@@ -10888,6 +11021,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/lu.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "deu",
       "fra",
@@ -10972,6 +11106,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/lv.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "lav"
     ],
@@ -11056,6 +11191,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/ly.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "ara"
     ],
@@ -11137,6 +11273,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/ma.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "ara",
       "ber"
@@ -11218,6 +11355,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/mc.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "fra"
     ],
@@ -11301,6 +11439,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/md.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "ron"
     ],
@@ -11384,6 +11523,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/me.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "cnr"
     ],
@@ -11465,6 +11605,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/mf.png",
     "unMember": false,
+    "continent": "north_america",
     "languages": [
       "fra"
     ],
@@ -11543,6 +11684,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/mg.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "fra",
       "mlg"
@@ -11623,6 +11765,7 @@
     "iddRoot": "+6",
     "flagLink": "https://flagcdn.com/w320/mh.png",
     "unMember": true,
+    "continent": "oceania",
     "languages": [
       "eng",
       "mah"
@@ -11712,6 +11855,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/mk.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "mkd"
     ],
@@ -11797,6 +11941,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/ml.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "fra"
     ],
@@ -11884,6 +12029,7 @@
     "iddRoot": "+9",
     "flagLink": "https://flagcdn.com/w320/mm.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "mya"
     ],
@@ -11964,6 +12110,7 @@
     "iddRoot": "+9",
     "flagLink": "https://flagcdn.com/w320/mn.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "mon"
     ],
@@ -12041,6 +12188,7 @@
     "iddRoot": "+8",
     "flagLink": "https://flagcdn.com/w320/mo.png",
     "unMember": false,
+    "continent": "asia",
     "languages": [
       "por",
       "zho"
@@ -12100,6 +12248,7 @@
     "iddRoot": "+1",
     "flagLink": "https://flagcdn.com/w320/mp.png",
     "unMember": false,
+    "continent": "oceania",
     "languages": [
       "cal",
       "cha",
@@ -12179,6 +12328,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/mq.png",
     "unMember": false,
+    "continent": "north_america",
     "languages": [
       "fra"
     ],
@@ -12261,6 +12411,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/mr.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "ara"
     ],
@@ -12338,6 +12489,7 @@
     "iddRoot": "+1",
     "flagLink": "https://flagcdn.com/w320/ms.png",
     "unMember": false,
+    "continent": "north_america",
     "languages": [
       "eng"
     ],
@@ -12415,6 +12567,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/mt.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "eng",
       "mlt"
@@ -12493,6 +12646,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/mu.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "eng",
       "fra",
@@ -12572,6 +12726,7 @@
     "iddRoot": "+9",
     "flagLink": "https://flagcdn.com/w320/mv.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "div"
     ],
@@ -12653,6 +12808,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/mw.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "eng",
       "nya"
@@ -12735,6 +12891,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/mx.png",
     "unMember": true,
+    "continent": "north_america",
     "languages": [
       "spa"
     ],
@@ -12816,6 +12973,7 @@
     "iddRoot": "+6",
     "flagLink": "https://flagcdn.com/w320/my.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "eng",
       "msa"
@@ -12901,6 +13059,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/mz.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "por"
     ],
@@ -12983,6 +13142,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/na.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "afr",
       "deu",
@@ -13069,6 +13229,7 @@
     "iddRoot": "+6",
     "flagLink": "https://flagcdn.com/w320/nc.png",
     "unMember": false,
+    "continent": "oceania",
     "languages": [
       "fra"
     ],
@@ -13154,6 +13315,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/ne.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "fra"
     ],
@@ -13231,6 +13393,7 @@
     "iddRoot": "+6",
     "flagLink": "https://flagcdn.com/w320/nf.png",
     "unMember": false,
+    "continent": "oceania",
     "languages": [
       "eng",
       "pih"
@@ -13314,6 +13477,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/ng.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "eng"
     ],
@@ -13394,6 +13558,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/ni.png",
     "unMember": true,
+    "continent": "north_america",
     "languages": [
       "spa"
     ],
@@ -13479,6 +13644,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/nl.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "nld"
     ],
@@ -13560,6 +13726,7 @@
     "iddRoot": "+4",
     "flagLink": "https://flagcdn.com/w320/no.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "nno",
       "nob",
@@ -13642,6 +13809,7 @@
     "iddRoot": "+9",
     "flagLink": "https://flagcdn.com/w320/np.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "nep"
     ],
@@ -13719,6 +13887,7 @@
     "iddRoot": "+6",
     "flagLink": "https://flagcdn.com/w320/nr.png",
     "unMember": true,
+    "continent": "oceania",
     "languages": [
       "eng",
       "nau"
@@ -13797,6 +13966,7 @@
     "iddRoot": "+6",
     "flagLink": "https://flagcdn.com/w320/nu.png",
     "unMember": false,
+    "continent": "oceania",
     "languages": [
       "eng",
       "niu"
@@ -13877,6 +14047,7 @@
     "iddRoot": "+6",
     "flagLink": "https://flagcdn.com/w320/nz.png",
     "unMember": true,
+    "continent": "oceania",
     "languages": [
       "eng",
       "mri",
@@ -13960,6 +14131,7 @@
     "iddRoot": "+9",
     "flagLink": "https://flagcdn.com/w320/om.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "ara"
     ],
@@ -14040,6 +14212,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/pa.png",
     "unMember": true,
+    "continent": "north_america",
     "languages": [
       "spa"
     ],
@@ -14124,6 +14297,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/pe.png",
     "unMember": true,
+    "continent": "south_america",
     "languages": [
       "aym",
       "que",
@@ -14203,6 +14377,7 @@
     "iddRoot": "+6",
     "flagLink": "https://flagcdn.com/w320/pf.png",
     "unMember": false,
+    "continent": "oceania",
     "languages": [
       "fra"
     ],
@@ -14286,6 +14461,7 @@
     "iddRoot": "+6",
     "flagLink": "https://flagcdn.com/w320/pg.png",
     "unMember": true,
+    "continent": "oceania",
     "languages": [
       "eng",
       "hmo",
@@ -14365,6 +14541,7 @@
     "iddRoot": "+6",
     "flagLink": "https://flagcdn.com/w320/ph.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "eng",
       "fil"
@@ -14448,6 +14625,7 @@
     "iddRoot": "+9",
     "flagLink": "https://flagcdn.com/w320/pk.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "eng",
       "urd"
@@ -14534,6 +14712,7 @@
     "iddRoot": "+4",
     "flagLink": "https://flagcdn.com/w320/pl.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "pol"
     ],
@@ -14613,6 +14792,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/pm.png",
     "unMember": false,
+    "continent": "north_america",
     "languages": [
       "fra"
     ],
@@ -14692,6 +14872,7 @@
     "iddRoot": "+6",
     "flagLink": "https://flagcdn.com/w320/pn.png",
     "unMember": false,
+    "continent": "oceania",
     "languages": [
       "eng"
     ],
@@ -14771,6 +14952,7 @@
     "iddRoot": "+1",
     "flagLink": "https://flagcdn.com/w320/pr.png",
     "unMember": false,
+    "continent": "north_america",
     "languages": [
       "eng",
       "spa"
@@ -14858,6 +15040,7 @@
     "iddRoot": "+9",
     "flagLink": "https://flagcdn.com/w320/ps.png",
     "unMember": false,
+    "continent": "asia",
     "languages": [
       "ara"
     ],
@@ -14946,6 +15129,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/pt.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "por"
     ],
@@ -15023,6 +15207,7 @@
     "iddRoot": "+6",
     "flagLink": "https://flagcdn.com/w320/pw.png",
     "unMember": true,
+    "continent": "oceania",
     "languages": [
       "eng",
       "pau"
@@ -15105,6 +15290,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/py.png",
     "unMember": true,
+    "continent": "south_america",
     "languages": [
       "grn",
       "spa"
@@ -15185,6 +15371,7 @@
     "iddRoot": "+9",
     "flagLink": "https://flagcdn.com/w320/qa.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "ara"
     ],
@@ -15263,6 +15450,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/re.png",
     "unMember": false,
+    "continent": "africa",
     "languages": [
       "fra"
     ],
@@ -15346,6 +15534,7 @@
     "iddRoot": "+4",
     "flagLink": "https://flagcdn.com/w320/ro.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "ron"
     ],
@@ -15432,6 +15621,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/rs.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "srp"
     ],
@@ -15531,6 +15721,7 @@
     "iddRoot": "+7",
     "flagLink": "https://flagcdn.com/w320/ru.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "rus"
     ],
@@ -15619,6 +15810,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/rw.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "eng",
       "fra",
@@ -15710,6 +15902,7 @@
     "iddRoot": "+9",
     "flagLink": "https://flagcdn.com/w320/sa.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "ara"
     ],
@@ -15791,6 +15984,7 @@
     "iddRoot": "+6",
     "flagLink": "https://flagcdn.com/w320/sb.png",
     "unMember": true,
+    "continent": "oceania",
     "languages": [
       "eng"
     ],
@@ -15868,6 +16062,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/sc.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "crs",
       "eng",
@@ -15955,6 +16150,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/sd.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "ara",
       "eng"
@@ -16036,6 +16232,7 @@
     "iddRoot": "+4",
     "flagLink": "https://flagcdn.com/w320/se.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "swe"
     ],
@@ -16113,6 +16310,7 @@
     "iddRoot": "+6",
     "flagLink": "https://flagcdn.com/w320/sg.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "eng",
       "zho",
@@ -16198,6 +16396,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/sh.png",
     "unMember": false,
+    "continent": "africa",
     "languages": [
       "eng"
     ],
@@ -16283,6 +16482,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/si.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "slv"
     ],
@@ -16360,6 +16560,7 @@
     "iddRoot": "+4",
     "flagLink": "https://flagcdn.com/w320/sj.png",
     "unMember": false,
+    "continent": "europe",
     "languages": [
       "nor"
     ],
@@ -16443,6 +16644,7 @@
     "iddRoot": "+4",
     "flagLink": "https://flagcdn.com/w320/sk.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "slk"
     ],
@@ -16523,6 +16725,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/sl.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "eng"
     ],
@@ -16602,6 +16805,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/sm.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "ita"
     ],
@@ -16685,6 +16889,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/sn.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "fra"
     ],
@@ -16768,6 +16973,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/so.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "ara",
       "som"
@@ -16850,6 +17056,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/sr.png",
     "unMember": true,
+    "continent": "south_america",
     "languages": [
       "nld"
     ],
@@ -16934,6 +17141,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/ss.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "eng"
     ],
@@ -17015,6 +17223,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/st.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "por"
     ],
@@ -17095,6 +17304,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/sv.png",
     "unMember": true,
+    "continent": "north_america",
     "languages": [
       "spa"
     ],
@@ -17174,6 +17384,7 @@
     "iddRoot": "+1",
     "flagLink": "https://flagcdn.com/w320/sx.png",
     "unMember": false,
+    "continent": "north_america",
     "languages": [
       "eng",
       "fra",
@@ -17261,6 +17472,7 @@
     "iddRoot": "+9",
     "flagLink": "https://flagcdn.com/w320/sy.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "ara"
     ],
@@ -17348,6 +17560,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/sz.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "eng",
       "ssw"
@@ -17429,6 +17642,7 @@
     "iddRoot": "+1",
     "flagLink": "https://flagcdn.com/w320/tc.png",
     "unMember": false,
+    "continent": "north_america",
     "languages": [
       "eng"
     ],
@@ -17513,6 +17727,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/td.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "ara",
       "fra"
@@ -17593,6 +17808,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/tf.png",
     "unMember": false,
+    "continent": "africa",
     "languages": [
       "fra"
     ],
@@ -17674,6 +17890,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/tg.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "fra"
     ],
@@ -17756,6 +17973,7 @@
     "iddRoot": "+6",
     "flagLink": "https://flagcdn.com/w320/th.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "tha"
     ],
@@ -17839,6 +18057,7 @@
     "iddRoot": "+9",
     "flagLink": "https://flagcdn.com/w320/tj.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "rus",
       "tgk"
@@ -17917,6 +18136,7 @@
     "iddRoot": "+6",
     "flagLink": "https://flagcdn.com/w320/tk.png",
     "unMember": false,
+    "continent": "oceania",
     "languages": [
       "eng",
       "smo",
@@ -18003,6 +18223,7 @@
     "iddRoot": "+6",
     "flagLink": "https://flagcdn.com/w320/tl.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "por",
       "tet"
@@ -18088,6 +18309,7 @@
     "iddRoot": "+9",
     "flagLink": "https://flagcdn.com/w320/tm.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "rus",
       "tuk"
@@ -18169,6 +18391,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/tn.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "ara"
     ],
@@ -18246,6 +18469,7 @@
     "iddRoot": "+6",
     "flagLink": "https://flagcdn.com/w320/to.png",
     "unMember": true,
+    "continent": "oceania",
     "languages": [
       "eng",
       "ton"
@@ -18335,6 +18559,7 @@
     "iddRoot": "+9",
     "flagLink": "https://flagcdn.com/w320/tr.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "tur"
     ],
@@ -18417,6 +18642,7 @@
     "iddRoot": "+1",
     "flagLink": "https://flagcdn.com/w320/tt.png",
     "unMember": true,
+    "continent": "north_america",
     "languages": [
       "eng"
     ],
@@ -18494,6 +18720,7 @@
     "iddRoot": "+6",
     "flagLink": "https://flagcdn.com/w320/tv.png",
     "unMember": true,
+    "continent": "oceania",
     "languages": [
       "eng",
       "tvl"
@@ -18577,6 +18804,7 @@
     "iddRoot": "+8",
     "flagLink": "https://flagcdn.com/w320/tw.png",
     "unMember": false,
+    "continent": "asia",
     "languages": [
       "zho"
     ],
@@ -18667,6 +18895,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/tz.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "eng",
       "swa"
@@ -18753,6 +18982,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/ua.png",
     "unMember": true,
+    "continent": "europe",
     "languages": [
       "ukr"
     ],
@@ -18837,6 +19067,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/ug.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "eng",
       "swa"
@@ -18915,6 +19146,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/um.png",
     "unMember": false,
+    "continent": "oceania",
     "languages": [
       "eng"
     ],
@@ -19012,6 +19244,7 @@
     "iddRoot": "+1",
     "flagLink": "https://flagcdn.com/w320/us.png",
     "unMember": true,
+    "continent": "north_america",
     "languages": [
       "eng"
     ],
@@ -19408,6 +19641,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/uy.png",
     "unMember": true,
+    "continent": "south_america",
     "languages": [
       "spa"
     ],
@@ -19491,6 +19725,7 @@
     "iddRoot": "+9",
     "flagLink": "https://flagcdn.com/w320/uz.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "rus",
       "uzb"
@@ -19579,6 +19814,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/va.png",
     "unMember": false,
+    "continent": "europe",
     "languages": [
       "ita",
       "lat"
@@ -19664,6 +19900,7 @@
     "iddRoot": "+1",
     "flagLink": "https://flagcdn.com/w320/vc.png",
     "unMember": true,
+    "continent": "north_america",
     "languages": [
       "eng"
     ],
@@ -19747,6 +19984,7 @@
     "iddRoot": "+5",
     "flagLink": "https://flagcdn.com/w320/ve.png",
     "unMember": true,
+    "continent": "south_america",
     "languages": [
       "spa"
     ],
@@ -19827,6 +20065,7 @@
     "iddRoot": "+1",
     "flagLink": "https://flagcdn.com/w320/vg.png",
     "unMember": false,
+    "continent": "north_america",
     "languages": [
       "eng"
     ],
@@ -19907,6 +20146,7 @@
     "iddRoot": "+1",
     "flagLink": "https://flagcdn.com/w320/vi.png",
     "unMember": false,
+    "continent": "north_america",
     "languages": [
       "eng"
     ],
@@ -19988,6 +20228,7 @@
     "iddRoot": "+8",
     "flagLink": "https://flagcdn.com/w320/vn.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "vie"
     ],
@@ -20065,6 +20306,7 @@
     "iddRoot": "+6",
     "flagLink": "https://flagcdn.com/w320/vu.png",
     "unMember": true,
+    "continent": "oceania",
     "languages": [
       "bis",
       "eng",
@@ -20144,6 +20386,7 @@
     "iddRoot": "+6",
     "flagLink": "https://flagcdn.com/w320/wf.png",
     "unMember": false,
+    "continent": "oceania",
     "languages": [
       "fra"
     ],
@@ -20221,6 +20464,7 @@
     "iddRoot": "+6",
     "flagLink": "https://flagcdn.com/w320/ws.png",
     "unMember": true,
+    "continent": "oceania",
     "languages": [
       "eng",
       "smo"
@@ -20307,6 +20551,7 @@
     "iddRoot": "+3",
     "flagLink": "https://flagcdn.com/w320/xk.png",
     "unMember": false,
+    "continent": "europe",
     "languages": [
       "sqi",
       "srp"
@@ -20386,6 +20631,7 @@
     "iddRoot": "+9",
     "flagLink": "https://flagcdn.com/w320/ye.png",
     "unMember": true,
+    "continent": "asia",
     "languages": [
       "ara"
     ],
@@ -20463,6 +20709,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/yt.png",
     "unMember": false,
+    "continent": "africa",
     "languages": [
       "fra"
     ],
@@ -20553,6 +20800,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/za.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "afr",
       "eng",
@@ -20661,6 +20909,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/zm.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "eng"
     ],
@@ -20743,6 +20992,7 @@
     "iddRoot": "+2",
     "flagLink": "https://flagcdn.com/w320/zw.png",
     "unMember": true,
+    "continent": "africa",
     "languages": [
       "bwg",
       "eng",

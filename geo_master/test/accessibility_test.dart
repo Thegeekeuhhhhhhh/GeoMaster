@@ -13,11 +13,22 @@ import 'package:geo_master/pages/capitals_quiz_page.dart';
 import 'package:geo_master/pages/countries_map_page.dart';
 import 'package:geo_master/pages/flags_quiz_page.dart';
 import 'package:geo_master/pages/home_page.dart';
+import 'package:geo_master/pages/leaderboard_page.dart';
+import 'package:geo_master/pages/phone_codes_quiz_page.dart';
+import 'package:geo_master/pages/privacy_page.dart';
 import 'package:geo_master/pages/profile_page.dart';
+import 'package:geo_master/pages/reset_password_page.dart';
+import 'package:geo_master/pages/neighbours_quiz_page.dart';
+import 'package:geo_master/pages/us_capitals_quiz_page.dart';
 import 'package:geo_master/pages/us_states_quiz_page.dart';
 import 'package:geo_master/services/country_service.dart';
+import 'package:geo_master/services/settings_service.dart';
 import 'package:geo_master/services/us_states_service.dart';
 import 'package:geo_master/widgets/answer_choices.dart';
+import 'package:geo_master/widgets/choice_quiz.dart';
+import 'package:geo_master/widgets/load_error.dart';
+import 'package:geo_master/widgets/quiz_results.dart';
+import 'package:geo_master/widgets/quiz_setup_sheet.dart';
 
 void main() {
   List<dynamic> load(String table) =>
@@ -37,6 +48,7 @@ void main() {
   });
 
   const lang = AppLanguage.french;
+  setUpAll(() => SettingsService.language = lang);
   final pages = <String, Widget>{
     'home': HomePage(
       currentLanguage: lang,
@@ -45,11 +57,50 @@ void main() {
       onThemeChanged: (_) {},
       l10n: AppStrings.of(lang),
     ),
+    'load error': Scaffold(
+      body: LoadError(l10n: AppStrings.of(lang), onRetry: () {}),
+    ),
+    'game options': Scaffold(
+      body: QuizSetupSheet(
+        title: AppStrings.of(lang).flagsTitle,
+        asksCount: true,
+        l10n: AppStrings.of(lang),
+      ),
+    ),
     'sign-in': const AuthPage(),
+    'forgotten password': const ResetPasswordPage(),
+    'new password': const ResetPasswordPage(token: 'abc'),
     'profile': const ProfilePage(),
+    'privacy': const PrivacyPage(),
+    // Without a server: leaderboard_test.dart does the same with players.
+    'leaderboard': const LeaderboardPage(),
     'flags': const FlagsQuizPage(language: lang),
     'capitals': const CapitalsQuizPage(language: lang),
+    'neighbours': const NeighboursQuizPage(language: lang),
+    'US capitals': const USCapitalsQuizPage(language: lang),
+    'quiz results': Scaffold(
+      body: QuizResults(
+        score: 18,
+        total: 20,
+        time: const Duration(hours: 1, minutes: 23, seconds: 45),
+        mistakes: const [
+          (
+            QuizQuestion(
+              prompt: NamePrompt('Saint-Vincent-et-les-Grenadines'),
+              labels: ['Kingstown', 'Sri Jayawardenepura Kotte'],
+              correctIndex: 0,
+            ),
+            1,
+          ),
+        ],
+        practice: true,
+        onPlayAgain: () {},
+        onPracticeMistakes: () {},
+        l10n: AppStrings.of(lang),
+      ),
+    ),
     'countries': const CountriesMapPage(language: lang),
+    'phone codes': const PhoneCodesQuizPage(language: lang),
     'states': const USStatesQuizPage(language: lang),
   };
 

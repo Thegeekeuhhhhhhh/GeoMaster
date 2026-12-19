@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import '../l10n/app_strings.dart';
 import '../services/auth_service.dart';
+import '../widgets/password_field.dart';
+import 'privacy_page.dart';
+import 'reset_password_page.dart';
 
 class AuthPage extends StatefulWidget {
   final bool isModal;
@@ -17,6 +21,8 @@ class _AuthPageState extends State<AuthPage> {
 
   static const _discordMark =
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#5865F2" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>';
+
+  final l10n = AppStrings.current;
 
   bool _isLogin = true;
   bool _loading = false;
@@ -65,11 +71,7 @@ class _AuthPageState extends State<AuthPage> {
   void _showError(Object e) {
     debugPrint('Authentication failed: $e');
     if (!mounted) return;
-    setState(
-      () => _error = e is AuthException
-          ? e.message
-          : 'Something went wrong. Check your connection and try again.',
-    );
+    setState(() => _error = e is AuthException ? e.message : l10n.genericError);
   }
 
   Future<void> _submitOAuth(String provider) async {
@@ -78,10 +80,8 @@ class _AuthPageState extends State<AuthPage> {
       _error = null;
     });
     try {
+      // Not signed in yet: the browser is leaving the app for the provider.
       await AuthService.signInWithProvider(provider);
-      if (mounted) {
-        Navigator.pop(context, true);
-      }
     } catch (e) {
       _showError(e);
     } finally {
@@ -100,7 +100,7 @@ class _AuthPageState extends State<AuthPage> {
     return OutlinedButton.icon(
       onPressed: _loading ? null : () => _submitOAuth(provider),
       icon: icon,
-      label: Text('Continue with $name'),
+      label: Text(l10n.continueWith.replaceFirst('{name}', name)),
       style: OutlinedButton.styleFrom(
         foregroundColor: colorScheme.onSurface,
         side: BorderSide(color: colorScheme.outline),
@@ -124,7 +124,7 @@ class _AuthPageState extends State<AuthPage> {
             Semantics(
               header: true,
               child: Text(
-                _isLogin ? 'Welcome back' : 'Create account',
+                _isLogin ? l10n.signInTitle : l10n.signUpTitle,
                 style: TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.bold,
@@ -134,9 +134,7 @@ class _AuthPageState extends State<AuthPage> {
             ),
             const SizedBox(height: 6),
             Text(
-              _isLogin
-                  ? 'Sign in to save your scores.'
-                  : 'Sign up to track your progress.',
+              _isLogin ? l10n.signInSubtitle : l10n.signUpSubtitle,
               style: TextStyle(
                 color: colorScheme.onSurfaceVariant,
                 fontSize: 14,
@@ -151,7 +149,7 @@ class _AuthPageState extends State<AuthPage> {
               textInputAction: TextInputAction.next,
               autofillHints: const [AutofillHints.email],
               decoration: InputDecoration(
-                labelText: 'Email',
+                labelText: l10n.email,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
@@ -161,22 +159,29 @@ class _AuthPageState extends State<AuthPage> {
             const SizedBox(height: 14),
 
             // Password field
-            TextField(
+            PasswordField(
               controller: _passwordController,
-              obscureText: true,
-              autofillHints: [
-                _isLogin ? AutofillHints.password : AutofillHints.newPassword,
-              ],
-              decoration: InputDecoration(
-                labelText: 'Password',
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                prefixIcon: const Icon(Icons.lock_outline),
-              ),
-              onSubmitted: (_) => _submitEmailPassword(),
+              label: l10n.password,
+              isNew: !_isLogin,
+              onSubmitted: _submitEmailPassword,
             ),
             const SizedBox(height: 6),
+
+            if (_isLogin)
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: TextButton(
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => ResetPasswordPage(
+                        email: _emailController.text.trim(),
+                      ),
+                    ),
+                  ),
+                  child: Text(l10n.forgotPassword),
+                ),
+              ),
 
             // Error message
             if (_error != null)
@@ -209,13 +214,13 @@ class _AuthPageState extends State<AuthPage> {
                       height: 20,
                       width: 20,
                       child: CircularProgressIndicator(
-                        semanticsLabel: 'Signing in',
+                        semanticsLabel: l10n.signingIn,
                         color: colorScheme.onPrimary,
                         strokeWidth: 2,
                       ),
                     )
                   : Text(
-                      _isLogin ? 'Sign In' : 'Sign Up',
+                      _isLogin ? l10n.signIn : l10n.signUp,
                       style: const TextStyle(fontSize: 16),
                     ),
             ),
@@ -229,7 +234,7 @@ class _AuthPageState extends State<AuthPage> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   child: Text(
-                    'or',
+                    l10n.or,
                     style: TextStyle(color: colorScheme.onSurfaceVariant),
                   ),
                 ),
@@ -287,7 +292,7 @@ class _AuthPageState extends State<AuthPage> {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text(
-                  _isLogin ? "Don't have an account? " : 'Already have one? ',
+                  _isLogin ? '${l10n.noAccount} ' : '${l10n.hasAccount} ',
                   style: TextStyle(color: colorScheme.onSurfaceVariant),
                 ),
                 TextButton(
@@ -296,7 +301,7 @@ class _AuthPageState extends State<AuthPage> {
                     _error = null;
                   }),
                   child: Text(
-                    _isLogin ? 'Sign Up' : 'Sign In',
+                    _isLogin ? l10n.signUp : l10n.signIn,
                     style: TextStyle(
                       color: colorScheme.primary,
                       fontWeight: FontWeight.bold,
@@ -306,13 +311,21 @@ class _AuthPageState extends State<AuthPage> {
               ],
             ),
 
+            TextButton(
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const PrivacyPage()),
+              ),
+              child: Text(l10n.privacy),
+            ),
+
             // Skip option when shown as modal
             if (widget.isModal) ...[
               const SizedBox(height: 12),
               TextButton(
                 onPressed: () => Navigator.pop(context, false),
                 child: Text(
-                  'Continue as guest',
+                  l10n.continueAsGuest,
                   style: TextStyle(color: colorScheme.onSurfaceVariant),
                 ),
               ),

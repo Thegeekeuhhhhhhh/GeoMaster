@@ -1,16 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:geo_master/l10n/app_strings.dart';
+import 'package:geo_master/models/quiz_setup.dart';
 import 'package:geo_master/pages/auth_page.dart';
 import 'package:geo_master/pages/capitals_quiz_page.dart';
 import 'package:geo_master/pages/countries_map_page.dart';
 import 'package:geo_master/pages/flags_quiz_page.dart';
+import 'package:geo_master/pages/leaderboard_page.dart';
+import 'package:geo_master/pages/neighbours_quiz_page.dart';
+import 'package:geo_master/pages/phone_codes_quiz_page.dart';
 import 'package:geo_master/pages/profile_page.dart';
+import 'package:geo_master/pages/us_capitals_quiz_page.dart';
 import 'package:geo_master/pages/us_states_quiz_page.dart';
 import 'package:geo_master/services/auth_service.dart';
 import 'package:geo_master/services/country_service.dart';
 import 'package:geo_master/services/us_states_service.dart';
 import 'package:geo_master/widgets/game_icon.dart';
 import 'package:geo_master/widgets/language_picker.dart';
+import 'package:geo_master/widgets/load_error.dart';
+import 'package:geo_master/widgets/quiz_setup_sheet.dart';
 import 'package:geo_master/widgets/topic_card.dart';
 import '../enums/app_language.dart';
 
@@ -35,15 +42,26 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  late final Future<void> _future;
+  late Future<void> _future = _load();
 
-  @override
-  void initState() {
-    super.initState();
-    _future = Future.wait([
-      CountryService.fetchAll(),
-      USStatesService.fetchAll(),
-    ]);
+  Future<void> _load() =>
+      Future.wait([CountryService.fetchAll(), USStatesService.fetchAll()]);
+
+  String _optionsLabel(String title) => '$title: ${widget.l10n.gameOptions}';
+
+  Future<void> _chooseGame(
+    String title,
+    Widget Function(QuizSetup) quiz, {
+    bool asksCount = true,
+  }) async {
+    final setup = await showModalBottomSheet<QuizSetup>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) =>
+          QuizSetupSheet(title: title, asksCount: asksCount, l10n: widget.l10n),
+    );
+    if (setup == null || !mounted) return;
+    Navigator.push(context, MaterialPageRoute(builder: (_) => quiz(setup)));
   }
 
   @override
@@ -54,6 +72,18 @@ class _HomePageState extends State<HomePage> {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Scaffold(
             body: Center(child: CircularProgressIndicator()),
+          );
+        }
+        if (snapshot.hasError) {
+          return Scaffold(
+            body: SafeArea(
+              child: LoadError(
+                l10n: widget.l10n,
+                onRetry: () => setState(() {
+                  _future = _load();
+                }),
+              ),
+            ),
           );
         }
 
@@ -189,7 +219,22 @@ class _HomePageState extends State<HomePage> {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 36),
+                  const SizedBox(height: 16),
+                  FilledButton.tonalIcon(
+                    onPressed: () async {
+                      await Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const LeaderboardPage(),
+                        ),
+                      );
+                      // The player may have signed in there.
+                      if (mounted) setState(() {});
+                    },
+                    icon: const Icon(Icons.leaderboard),
+                    label: Text(widget.l10n.leaderboard),
+                  ),
+                  const SizedBox(height: 28),
 
                   Semantics(
                     header: true,
@@ -217,6 +262,14 @@ class _HomePageState extends State<HomePage> {
                             FlagsQuizPage(language: widget.currentLanguage),
                       ),
                     ),
+                    optionsLabel: _optionsLabel(widget.l10n.flagsTitle),
+                    onOptions: () => _chooseGame(
+                      widget.l10n.flagsTitle,
+                      (setup) => FlagsQuizPage(
+                        language: widget.currentLanguage,
+                        setup: setup,
+                      ),
+                    ),
                   ),
 
                   const SizedBox(height: 14),
@@ -230,6 +283,30 @@ class _HomePageState extends State<HomePage> {
                       MaterialPageRoute(
                         builder: (_) =>
                             CapitalsQuizPage(language: widget.currentLanguage),
+                      ),
+                    ),
+                    optionsLabel: _optionsLabel(widget.l10n.capitalsTitle),
+                    onOptions: () => _chooseGame(
+                      widget.l10n.capitalsTitle,
+                      (setup) => CapitalsQuizPage(
+                        language: widget.currentLanguage,
+                        setup: setup,
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 14),
+                  TopicCard(
+                    icon: 'neighbours',
+                    label: widget.l10n.neighboursTitle,
+                    description: widget.l10n.neighboursDesc,
+                    accentColor: const Color(0xFF6A3FB5),
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => NeighboursQuizPage(
+                          language: widget.currentLanguage,
+                        ),
                       ),
                     ),
                   ),
@@ -251,6 +328,22 @@ class _HomePageState extends State<HomePage> {
 
                   const SizedBox(height: 14),
                   TopicCard(
+                    icon: 'us_capitals',
+                    label: widget.l10n.usCapitalsTitle,
+                    description: widget.l10n.usCapitalsDesc,
+                    accentColor: const Color(0xFF0B2A5B),
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => USCapitalsQuizPage(
+                          language: widget.currentLanguage,
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 14),
+                  TopicCard(
                     icon: 'countries',
                     label: widget.l10n.mapGuessTitle,
                     description: widget.l10n.mapGuessDescription,
@@ -260,6 +353,31 @@ class _HomePageState extends State<HomePage> {
                       MaterialPageRoute(
                         builder: (_) =>
                             CountriesMapPage(language: widget.currentLanguage),
+                      ),
+                    ),
+                    optionsLabel: _optionsLabel(widget.l10n.mapGuessTitle),
+                    onOptions: () => _chooseGame(
+                      widget.l10n.mapGuessTitle,
+                      (setup) => CountriesMapPage(
+                        language: widget.currentLanguage,
+                        setup: setup,
+                      ),
+                      asksCount: false,
+                    ),
+                  ),
+
+                  const SizedBox(height: 14),
+                  TopicCard(
+                    icon: 'phone_codes',
+                    label: widget.l10n.phoneCodesTitle,
+                    description: widget.l10n.phoneCodesDesc,
+                    accentColor: const Color(0xFF9A3412),
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => PhoneCodesQuizPage(
+                          language: widget.currentLanguage,
+                        ),
                       ),
                     ),
                   ),

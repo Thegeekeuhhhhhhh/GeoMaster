@@ -1,21 +1,36 @@
 import 'package:flutter/material.dart';
+import 'package:geo_master/l10n/app_strings.dart';
+import 'package:geo_master/pages/privacy_page.dart';
 import 'package:geo_master/pages/profile_page.dart';
 import 'package:geo_master/services/score_service.dart';
 import '../services/auth_service.dart';
+import 'account_dialog.dart';
 import 'game_icon.dart';
+import 'load_error.dart';
+import 'quiz_timer.dart';
 import 'status_colors.dart';
 
-const _quizLabels = {
-  'flags': 'Flags of the World',
-  'capitals': 'World Capitals',
-  'states': 'US States',
-  'countries': 'Countries game',
-};
+String quizLabel(String quizType) {
+  final l10n = AppStrings.current;
+  return switch (quizType) {
+    'flags' => l10n.flagsTitle,
+    'capitals' => l10n.capitalsTitle,
+    'states' => l10n.usTitle,
+    'countries' => l10n.mapGuessTitle,
+    'neighbours' => l10n.neighboursTitle,
+    'us_capitals' => l10n.usCapitalsTitle,
+    'phone_codes' => l10n.phoneCodesTitle,
+    _ => quizType,
+  };
+}
 
 class ProfilePageState extends State<ProfilePage> {
   List<BestScore> _bestScores = [];
   List<ScoreEntry> _history = [];
   bool _loading = true;
+  bool _failed = false;
+
+  final l10n = AppStrings.current;
 
   @override
   void initState() {
@@ -24,14 +39,24 @@ class ProfilePageState extends State<ProfilePage> {
   }
 
   Future<void> _load() async {
-    setState(() => _loading = true);
-    final best = await ScoreService.fetchBestScores();
-    final history = await ScoreService.fetchHistory();
     setState(() {
-      _bestScores = best;
-      _history = history;
-      _loading = false;
+      _loading = true;
+      _failed = false;
     });
+    try {
+      final best = await ScoreService.fetchBestScores();
+      final history = await ScoreService.fetchHistory();
+      if (!mounted) return;
+      setState(() {
+        _bestScores = best;
+        _history = history;
+      });
+    } catch (e) {
+      debugPrint('Scores could not be loaded: $e');
+      if (!mounted) return;
+      setState(() => _failed = true);
+    }
+    setState(() => _loading = false);
   }
 
   Future<void> _logout() async {
@@ -39,6 +64,50 @@ class ProfilePageState extends State<ProfilePage> {
     if (mounted) {
       Navigator.pop(context);
     }
+  }
+
+  String? get _name {
+    final name = AuthService.currentUser?.name?.trim() ?? '';
+    return name.isEmpty ? null : name;
+  }
+
+  Future<void> _changeName() async {
+    var name = _name ?? '';
+    final done = await showDialog<bool>(
+      context: context,
+      builder: (_) => AccountDialog(
+        title: l10n.changeName,
+        content: (submit) => TextFormField(
+          initialValue: name,
+          autofocus: true,
+          maxLength: AuthService.maxNameLength,
+          decoration: InputDecoration(labelText: l10n.playerName),
+          onChanged: (value) => name = value,
+          onFieldSubmitted: (_) => submit(),
+        ),
+        confirmLabel: l10n.save,
+        onConfirm: () => AuthService.updateName(name),
+      ),
+    );
+    if (done == true && mounted) setState(() {});
+  }
+
+  Future<void> _deleteAccount() async {
+    final done = await showDialog<bool>(
+      context: context,
+      builder: (_) => AccountDialog(
+        title: l10n.deleteAccount,
+        content: (_) => Text(l10n.deleteAccountWarning),
+        confirmLabel: l10n.deleteAccount,
+        destructive: true,
+        onConfirm: AuthService.deleteAccount,
+      ),
+    );
+    if (done != true || !mounted) return;
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.accountDeleted)));
+    Navigator.pop(context);
   }
 
   @override
@@ -51,7 +120,7 @@ class ProfilePageState extends State<ProfilePage> {
         backgroundColor: colorScheme.surface,
         elevation: 0,
         title: Text(
-          'My Profile',
+          l10n.myProfile,
           style: TextStyle(
             color: colorScheme.primary,
             fontWeight: FontWeight.bold,
@@ -59,14 +128,18 @@ class ProfilePageState extends State<ProfilePage> {
         ),
         leading: BackButton(color: colorScheme.primary),
         actions: [
-          TextButton(
+          // An icon: the translated text is too wide for a phone at 200%.
+          IconButton(
             onPressed: _logout,
-            child: Text('Sign out', style: TextStyle(color: colorScheme.error)),
+            tooltip: l10n.signOut,
+            icon: Icon(Icons.logout, color: colorScheme.error),
           ),
         ],
       ),
       body: _loading
           ? Center(child: CircularProgressIndicator(color: colorScheme.primary))
+          : _failed
+          ? LoadError(l10n: l10n, onRetry: _load)
           : RefreshIndicator(
               onRefresh: _load,
               child: ListView(
@@ -98,7 +171,9 @@ class ProfilePageState extends State<ProfilePage> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Explorer',
+                                _name ?? l10n.explorer,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
                                   color: colorScheme.onPrimary,
                                   fontSize: 18,
@@ -116,6 +191,11 @@ class ProfilePageState extends State<ProfilePage> {
                             ],
                           ),
                         ),
+                        IconButton(
+                          onPressed: _changeName,
+                          tooltip: l10n.changeName,
+                          icon: Icon(Icons.edit, color: colorScheme.onPrimary),
+                        ),
                       ],
                     ),
                   ),
@@ -126,7 +206,7 @@ class ProfilePageState extends State<ProfilePage> {
                   Semantics(
                     header: true,
                     child: Text(
-                      'Best Scores',
+                      l10n.bestScores,
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -138,7 +218,7 @@ class ProfilePageState extends State<ProfilePage> {
 
                   if (_bestScores.isEmpty)
                     Text(
-                      'No scores yet, complete a quiz first !',
+                      l10n.noScores,
                       style: TextStyle(color: colorScheme.onSurfaceVariant),
                     )
                   else
@@ -150,7 +230,7 @@ class ProfilePageState extends State<ProfilePage> {
                   Semantics(
                     header: true,
                     child: Text(
-                      'Recent Attempts',
+                      l10n.recentAttempts,
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -162,11 +242,27 @@ class ProfilePageState extends State<ProfilePage> {
 
                   if (_history.isEmpty)
                     Text(
-                      'No attempts yet.',
+                      l10n.noAttempts,
                       style: TextStyle(color: colorScheme.onSurfaceVariant),
                     )
                   else
                     ..._history.map((e) => _HistoryTile(entry: e)),
+
+                  const SizedBox(height: 28),
+                  TextButton(
+                    onPressed: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const PrivacyPage()),
+                    ),
+                    child: Text(l10n.privacy),
+                  ),
+                  TextButton(
+                    onPressed: _deleteAccount,
+                    style: TextButton.styleFrom(
+                      foregroundColor: colorScheme.error,
+                    ),
+                    child: Text(l10n.deleteAccount),
+                  ),
                 ],
               ),
             ),
@@ -207,7 +303,7 @@ class _BestScoreCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  _quizLabels[score.quizType] ?? score.quizType,
+                  quizLabel(score.quizType),
                   style: TextStyle(
                     fontWeight: FontWeight.w600,
                     fontSize: 15,
@@ -230,18 +326,40 @@ class _BestScoreCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 16),
-          Text(
-            '${score.bestScore}/${score.total}',
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 18,
-              color: colorScheme.primary,
-            ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(
+                '${score.bestScore}/${score.total}',
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
+                  color: colorScheme.primary,
+                ),
+              ),
+              if (score.time != null) _TimeText(score.time!),
+            ],
           ),
         ],
       ),
     );
   }
+}
+
+class _TimeText extends StatelessWidget {
+  final Duration time;
+
+  const _TimeText(this.time);
+
+  @override
+  Widget build(BuildContext context) => Text(
+    formatTime(time),
+    semanticsLabel: '${AppStrings.current.time}: ${formatTime(time)}',
+    style: TextStyle(
+      fontSize: 13,
+      color: Theme.of(context).colorScheme.onSurfaceVariant,
+    ),
+  );
 }
 
 class _HistoryTile extends StatelessWidget {
@@ -253,8 +371,9 @@ class _HistoryTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final pct = (entry.score / entry.total * 100).round();
-    final date =
-        '${entry.playedAt.day}/${entry.playedAt.month}/${entry.playedAt.year}';
+    final date = MaterialLocalizations.of(
+      context,
+    ).formatShortDate(entry.playedAt);
 
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
@@ -272,7 +391,7 @@ class _HistoryTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  _quizLabels[entry.quizType] ?? entry.quizType,
+                  quizLabel(entry.quizType),
                   style: TextStyle(
                     fontSize: 13,
                     color: colorScheme.onSurfaceVariant,
@@ -288,13 +407,19 @@ class _HistoryTile extends StatelessWidget {
               ],
             ),
           ),
-          Text(
-            '${entry.score}/${entry.total} ($pct%)',
-            style: TextStyle(
-              fontWeight: FontWeight.w600,
-              fontSize: 14,
-              color: colorScheme.forScore(pct / 100),
-            ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(
+                '${entry.score}/${entry.total} ($pct%)',
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 14,
+                  color: colorScheme.forScore(pct / 100),
+                ),
+              ),
+              if (entry.time != null) _TimeText(entry.time!),
+            ],
           ),
         ],
       ),

@@ -1,38 +1,40 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:geo_master/widgets/map_quiz.dart';
 
 class SmallCountryDotPainter extends CustomPainter {
   final Map<String, Offset> dotPositions;
   final Set<String> correctCodes;
-  final double pulseValue;
-  final Offset svgOffset;
-  final double svgScale;
+  final bool finished;
+  final Animation<double> pulse;
+  final ValueListenable<Matrix4> transform;
 
-  const SmallCountryDotPainter({
+  SmallCountryDotPainter({
     required this.dotPositions,
     required this.correctCodes,
-    required this.pulseValue,
-    required this.svgOffset,
-    required this.svgScale,
-  });
+    required this.finished,
+    required this.pulse,
+    required this.transform,
+  }) : super(repaint: Listenable.merge([pulse, transform]));
 
   @override
   void paint(Canvas canvas, Size size) {
     for (final entry in dotPositions.entries) {
       final code = entry.key;
-      final svgPos = entry.value;
       final isCorrect = correctCodes.contains(code.toLowerCase());
 
-      final screenPos = Offset(
-        svgPos.dx * svgScale + svgOffset.dx,
-        svgPos.dy * svgScale + svgOffset.dy,
+      final screenPos = MatrixUtils.transformPoint(
+        transform.value,
+        entry.value,
       );
+      if (!size.contains(screenPos)) continue;
 
-      if (!isCorrect) {
+      if (!isCorrect && !finished) {
         canvas.drawCircle(
           screenPos,
-          8 * pulseValue,
+          8 * pulse.value,
           Paint()
-            ..color = const Color(0xFFf59e0b).withOpacity(pulseValue * 0.4)
+            ..color = smallCountryColor.withOpacity(pulse.value * 0.4)
             ..style = PaintingStyle.fill,
         );
       }
@@ -42,8 +44,10 @@ class SmallCountryDotPainter extends CustomPainter {
         5,
         Paint()
           ..color = isCorrect
-              ? const Color(0xFF22c55e)
-              : const Color(0xFFf59e0b)
+              ? guessedColor
+              : finished
+              ? missedColor
+              : smallCountryColor
           ..style = PaintingStyle.fill,
       );
 
@@ -58,10 +62,7 @@ class SmallCountryDotPainter extends CustomPainter {
     }
   }
 
+  // The page updates correctCodes in place: comparing it finds no difference.
   @override
-  bool shouldRepaint(SmallCountryDotPainter old) =>
-      old.correctCodes != correctCodes ||
-      old.pulseValue != pulseValue ||
-      old.svgOffset != svgOffset ||
-      old.svgScale != svgScale;
+  bool shouldRepaint(SmallCountryDotPainter old) => true;
 }

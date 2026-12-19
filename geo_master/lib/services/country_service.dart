@@ -1,11 +1,9 @@
-import 'dart:convert';
 import 'package:geo_master/models/country.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:geo_master/services/database.dart';
+import 'package:geo_master/services/cached_table.dart';
 
 class CountryService {
-  static const _cacheKey = 'countries_cache_v2';
-  static const _cacheTtl = Duration(days: 2);
+  static const _cacheKey = 'countries_cache_v4';
   static const _tsKey = 'countries_cache_timestamp';
 
   static List<Country>? memory;
@@ -16,51 +14,15 @@ class CountryService {
       return memory!;
     }
 
-    final prefs = await SharedPreferences.getInstance();
-
-    final ts = prefs.getInt(_tsKey);
-    if (ts != null) {
-      final age = DateTime.now().difference(
-        DateTime.fromMillisecondsSinceEpoch(ts),
-      );
-      if (age < _cacheTtl) {
-        final raw = prefs.getString(_cacheKey);
-        if (raw != null) {
-          memory = _parse(jsonDecode(raw) as List<dynamic>);
-          return memory!;
-        }
-      }
-    }
-
-    final data = await Database.client
-        .from("countries_data")
-        .select("*")
-        .withConverter((list) {
-          return (list as List).map((json) {
-            try {
-              return Country.fromJson(json as Map<String, dynamic>);
-            } catch (e) {
-              throw Exception("Parse error: $e\nRow: $json");
-            }
-          }).toList();
-        });
-
-    await prefs.setString(
-      _cacheKey,
-      jsonEncode(data.map((elt) => elt.toJson()).toList()),
+    memory = _indexNames(
+      await fetchCachedTable(
+        'countries_data',
+        cacheKey: _cacheKey,
+        timestampKey: _tsKey,
+        fromJson: Country.fromJson,
+      ),
     );
-    await prefs.setInt(_tsKey, DateTime.now().millisecondsSinceEpoch);
-
-    memory = _indexNames(data);
     return memory!;
-  }
-
-  static List<Country> _parse(List<dynamic> data) {
-    return _indexNames(
-      data
-          .map((json) => Country.fromJson(json as Map<String, dynamic>))
-          .toList(),
-    );
   }
 
   static List<Country> _indexNames(List<Country> countries) {

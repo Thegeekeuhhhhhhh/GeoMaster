@@ -2,11 +2,15 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geo_master/enums/app_language.dart';
+import 'package:geo_master/l10n/app_strings.dart';
 import 'package:geo_master/models/country.dart';
 import 'package:geo_master/pages/countries_map_page.dart';
 import 'package:geo_master/services/country_service.dart';
+import 'package:geo_master/widgets/small_country_dot_painter.dart';
 
 void main() {
   final countries =
@@ -51,7 +55,7 @@ void main() {
       await tester.enterText(find.byType(TextField), text);
       await tester.pump();
       expect(
-        find.text('Score: $expectedScore / 192'),
+        find.text('スコア: $expectedScore / 195'),
         findsOneWidget,
         reason: text,
       );
@@ -64,7 +68,77 @@ void main() {
     await type('uk', 3); // could still become "ukraine"
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pump();
-    expect(find.text('Score: 4 / 192'), findsOneWidget);
+    expect(find.text('スコア: 4 / 195'), findsOneWidget);
     await type('Ukraine', 5);
   });
+
+  test('193 UN members and 2 observers are playable', () {
+    final playable = countries.where((c) => c.isPlayable);
+    expect(countries.where((c) => c.unMember), hasLength(193));
+    expect(playable, hasLength(195));
+    expect(byCode('GW').unMember, isTrue);
+    expect(
+      playable.where((c) => !c.unMember).map((c) => c.cca2),
+      unorderedEquals(['PS', 'VA']),
+    );
+  });
+
+  for (final lang in AppLanguage.values) {
+    testWidgets('new countries can be typed and colored (${lang.name})', (
+      tester,
+    ) async {
+      CountryService.memory = countries;
+      // A load left unfinished by an earlier test would never complete.
+      rootBundle.clear();
+      final added = ['GW', 'PS', 'VA'].map(byCode);
+      final answers = [
+        for (final c in added) ...[c.nameIn(lang), ...c.aliases],
+      ];
+      for (final answer in answers) {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: CountriesMapPage(key: UniqueKey(), language: lang),
+          ),
+        );
+        await tester.enterText(find.byType(TextField), answer);
+        await tester.pump();
+        expect(
+          find.text('${AppStrings.of(lang).score}: 1 / 195'),
+          findsOneWidget,
+          reason: answer,
+        );
+      }
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: CountriesMapPage(key: UniqueKey(), language: lang),
+        ),
+      );
+      // The map is decoded in an isolate, which needs real time.
+      while (find.byType(SvgPicture).evaluate().isEmpty) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump();
+      }
+      String map() =>
+          (tester.widget<SvgPicture>(find.byType(SvgPicture)).bytesLoader
+                  as SvgStringLoader)
+              .provideSvg(null);
+      for (final c in added) {
+        final green = 'id="${c.cca2}" fill="#22c55e"';
+        expect(map(), isNot(contains(green)));
+        await tester.enterText(find.byType(TextField), c.nameIn(lang));
+        await tester.pump();
+        expect(map(), contains(green));
+      }
+      final dots = tester
+          .widgetList<CustomPaint>(find.byType(CustomPaint))
+          .map((paint) => paint.painter)
+          .whereType<SmallCountryDotPainter>()
+          .single;
+      expect(dots.dotPositions.keys, containsAll(['PS', 'VA']));
+      expect(dots.correctCodes, {'gw', 'ps', 'va'});
+    });
+  }
 }

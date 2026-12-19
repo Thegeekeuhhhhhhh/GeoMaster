@@ -1,4 +1,5 @@
 import 'package:geo_master/enums/app_language.dart';
+import 'package:geo_master/enums/continent.dart';
 
 class Country {
   final String flagLink;
@@ -18,6 +19,9 @@ class Country {
   final Map<String, List<String>> capitalTranslations;
   final List<String> aliases;
 
+  /// Null if the server doesn't send it yet.
+  final Continent? continent;
+
   Country({
     required this.flagLink,
     required this.countryName,
@@ -35,7 +39,35 @@ class Country {
     required this.shortName,
     required this.capitalTranslations,
     required this.aliases,
+    required this.continent,
   });
+
+  static const _unObservers = {'PS', 'VA'};
+
+  /// Whether the quizzes ask about this country.
+  bool get isPlayable => unMember || _unObservers.contains(cca2);
+
+  // iddSuffixes lists the area codes of these, or a code not in use (+379).
+  static const _sharedCallingCodes = {
+    'US': '+1',
+    'RU': '+7',
+    'KZ': '+7',
+    'IT': '+39',
+    'VA': '+39',
+  };
+
+  /// How the code is usually written: +33, or +1 268 for Antigua and Barbuda.
+  String get callingCode =>
+      _sharedCallingCodes[cca2] ??
+      (iddRoot == '+1' && iddSuffixes.first.isNotEmpty
+          ? '+1 ${iddSuffixes.first}'
+          : '$iddRoot${iddSuffixes.first}');
+
+  /// Whether phone numbers of this country start with [code]: those of
+  /// Barbados start with its own +1 246, so also with +1.
+  bool answersCallingCode(String code) => iddSuffixes.any(
+    (suffix) => '$iddRoot$suffix'.startsWith(code.replaceAll(' ', '')),
+  );
 
   String nameIn(AppLanguage lang) {
     if (lang == AppLanguage.english) {
@@ -80,6 +112,9 @@ class Country {
       capitalTranslations: (json['capitalTranslations'] as Map<String, dynamic>)
           .map((key, value) => MapEntry(key, List<String>.from(value))),
       aliases: List<String>.from(json['aliases']),
+      continent: Continent.values
+          .where((c) => c.key == json['continent'])
+          .firstOrNull,
     );
   }
 
@@ -99,6 +134,7 @@ class Country {
     'shortName': shortName,
     'capitalTranslations': capitalTranslations,
     'aliases': aliases,
+    'continent': continent?.key,
   };
 
   static String normalize(String input) {

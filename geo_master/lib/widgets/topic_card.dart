@@ -9,6 +9,10 @@ class TopicCard extends StatelessWidget {
   final bool comingSoon;
   final String comingSoonLabel;
   final VoidCallback onTap;
+  final String optionsLabel;
+
+  /// Opens other ways to play, from a button on the card.
+  final VoidCallback? onOptions;
 
   const TopicCard({
     super.key,
@@ -18,14 +22,16 @@ class TopicCard extends StatelessWidget {
     required this.accentColor,
     required this.onTap,
     this.comingSoon = false,
-    this.comingSoonLabel = 'Soon',
+    this.comingSoonLabel = '',
+    this.optionsLabel = '',
+    this.onOptions,
   });
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return Semantics(
+    final card = Semantics(
       button: true,
       enabled: !comingSoon,
       child: Container(
@@ -103,7 +109,9 @@ class TopicCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                  if (!comingSoon)
+                  if (onOptions != null)
+                    const SizedBox(width: 40)
+                  else if (!comingSoon)
                     Icon(
                       Icons.arrow_forward_ios,
                       size: 14,
@@ -115,6 +123,22 @@ class TopicCard extends StatelessWidget {
           ),
         ),
       ),
+    );
+    if (onOptions == null) return card;
+
+    return Stack(
+      alignment: Alignment.centerRight,
+      children: [
+        card,
+        Padding(
+          padding: const EdgeInsets.only(right: 8),
+          child: IconButton(
+            tooltip: optionsLabel,
+            icon: const Icon(Icons.tune),
+            onPressed: onOptions,
+          ),
+        ),
+      ],
     );
   }
 }
