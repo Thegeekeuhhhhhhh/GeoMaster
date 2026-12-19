@@ -8,6 +8,8 @@ Learn geography one quiz at a time. GeoMaster is a Flutter app backed by [Neon](
 
 - **Flags of the World:** match a flag to its country.
 - **World Capitals:** match a country to its capital.
+- **Neighbours:** find the country that shares a border with another.
+- **US State Capitals:** match a state to its capital.
 - **Countries:** type every country you can and watch the map fill in.
 - **US States:** type every state on the US map.
 - **Scores:** sign in to save your best scores and history.

@@ -16,6 +16,8 @@ String _quizLabel(String quizType) {
     'capitals' => l10n.capitalsTitle,
     'states' => l10n.usTitle,
     'countries' => l10n.mapGuessTitle,
+    'neighbours' => l10n.neighboursTitle,
+    'us_capitals' => l10n.usCapitalsTitle,
     _ => quizType,
   };
 }

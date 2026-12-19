@@ -36,3 +36,27 @@ List<Country> buildChoices(
   }
   return choices..shuffle(random);
 }
+
+/// Borders missing from the data: overseas land, or a disputed territory.
+const _otherBorders = [
+  {'FR', 'BR'},
+  {'FR', 'SR'},
+  {'FR', 'NL'},
+  {'GB', 'ES'},
+  {'GB', 'CY'},
+  {'DK', 'CA'},
+  {'MA', 'MR'},
+  {'RS', 'AL'},
+];
+
+bool areNeighbours(Country a, Country b) =>
+    a.borders.contains(b.cca3) || b.borders.contains(a.cca3);
+
+/// Whether the player could argue that [a] and [b] share a border.
+bool mayBeNeighbours(Country a, Country b) =>
+    areNeighbours(a, b) ||
+    _otherBorders.any((pair) => pair.containsAll([a.cca2, b.cca2]));
+
+/// [answer] and up to 7 of the [wrong] answers, in random order.
+List<T> withWrongAnswers<T>(T answer, Iterable<T> wrong, Random random) =>
+    [answer, ...(wrong.toList()..shuffle(random)).take(7)]..shuffle(random);
