@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../l10n/app_strings.dart';
 import '../services/auth_service.dart';
+import '../widgets/password_field.dart';
+import 'privacy_page.dart';
+import 'reset_password_page.dart';
 
 class AuthPage extends StatefulWidget {
   final bool isModal;
@@ -158,22 +161,29 @@ class _AuthPageState extends State<AuthPage> {
             const SizedBox(height: 14),
 
             // Password field
-            TextField(
+            PasswordField(
               controller: _passwordController,
-              obscureText: true,
-              autofillHints: [
-                _isLogin ? AutofillHints.password : AutofillHints.newPassword,
-              ],
-              decoration: InputDecoration(
-                labelText: l10n.password,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                prefixIcon: const Icon(Icons.lock_outline),
-              ),
-              onSubmitted: (_) => _submitEmailPassword(),
+              label: l10n.password,
+              isNew: !_isLogin,
+              onSubmitted: _submitEmailPassword,
             ),
             const SizedBox(height: 6),
+
+            if (_isLogin)
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: TextButton(
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => ResetPasswordPage(
+                        email: _emailController.text.trim(),
+                      ),
+                    ),
+                  ),
+                  child: Text(l10n.forgotPassword),
+                ),
+              ),
 
             // Error message
             if (_error != null)
@@ -301,6 +311,14 @@ class _AuthPageState extends State<AuthPage> {
                   ),
                 ),
               ],
+            ),
+
+            TextButton(
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const PrivacyPage()),
+              ),
+              child: Text(l10n.privacy),
             ),
 
             // Skip option when shown as modal

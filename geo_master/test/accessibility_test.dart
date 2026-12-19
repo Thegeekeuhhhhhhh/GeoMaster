@@ -13,7 +13,9 @@ import 'package:geo_master/pages/capitals_quiz_page.dart';
 import 'package:geo_master/pages/countries_map_page.dart';
 import 'package:geo_master/pages/flags_quiz_page.dart';
 import 'package:geo_master/pages/home_page.dart';
+import 'package:geo_master/pages/privacy_page.dart';
 import 'package:geo_master/pages/profile_page.dart';
+import 'package:geo_master/pages/reset_password_page.dart';
 import 'package:geo_master/pages/us_states_quiz_page.dart';
 import 'package:geo_master/services/country_service.dart';
 import 'package:geo_master/services/settings_service.dart';
@@ -52,7 +54,10 @@ void main() {
       body: LoadError(l10n: AppStrings.of(lang), onRetry: () {}),
     ),
     'sign-in': const AuthPage(),
+    'forgotten password': const ResetPasswordPage(),
+    'new password': const ResetPasswordPage(token: 'abc'),
     'profile': const ProfilePage(),
+    'privacy': const PrivacyPage(),
     'flags': const FlagsQuizPage(language: lang),
     'capitals': const CapitalsQuizPage(language: lang),
     'countries': const CountriesMapPage(language: lang),
