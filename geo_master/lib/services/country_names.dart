@@ -30,6 +30,19 @@ class CountryNames {
     }
   }
 
+  /// The country with this name, as the player wrote it.
+  Country? find(String text) {
+    final name = Country.normalize(text);
+    return byName(name) ?? byAlias(name);
+  }
+
+  /// Every name of [country], as written by [Country.normalize].
+  Set<String> namesOf(Country country) => {
+    for (final names in [_byTrimmedName, _byShortName, _byAlias])
+      for (final MapEntry(key: name, value: c) in names.entries)
+        if (c.cca2 == country.cca2) name,
+  };
+
   // All of these take a name that went through Country.normalize.
   Country? byName(String name) => _byTrimmedName[name] ?? _byShortName[name];
   Country? byAlias(String name) => _byAlias[name];

@@ -103,6 +103,15 @@ class AppStrings {
   final String practiceGame;
   final String play;
   final Map<Continent, String> continents;
+  final String gameMode;
+  final String modeChoose;
+  final String modeType;
+  final String modeMap;
+  final String findCountry;
+  final String findState;
+  final String capitalName;
+  final String unknownCapital;
+  final String dontKnow;
 
   // Sign-in
   final String signIn;
@@ -280,6 +289,15 @@ class AppStrings {
     required this.practiceGame,
     required this.play,
     required this.continents,
+    required this.gameMode,
+    required this.modeChoose,
+    required this.modeType,
+    required this.modeMap,
+    required this.findCountry,
+    required this.findState,
+    required this.capitalName,
+    required this.unknownCapital,
+    required this.dontKnow,
 
     required this.signIn,
     required this.signUp,
@@ -487,6 +505,15 @@ class AppStrings {
       Continent.oceania: 'Oceania',
       Continent.southAmerica: 'South America',
     },
+    gameMode: 'Mode',
+    modeChoose: 'Choose the answer',
+    modeType: 'Type the name',
+    modeMap: 'Click on the map',
+    findCountry: 'Click this country on the map.',
+    findState: 'Click this state on the map.',
+    capitalName: 'Capital name',
+    unknownCapital: 'No capital found with this name. Check the spelling.',
+    dontKnow: 'I don\'t know',
 
     signIn: 'Sign In',
     signUp: 'Sign Up',
@@ -686,6 +713,16 @@ class AppStrings {
       Continent.oceania: 'Océanie',
       Continent.southAmerica: 'Amérique du Sud',
     },
+    gameMode: 'Mode',
+    modeChoose: 'Choisir la réponse',
+    modeType: 'Écrire le nom',
+    modeMap: 'Cliquer sur la carte',
+    findCountry: 'Clique sur ce pays sur la carte.',
+    findState: 'Clique sur cet État sur la carte.',
+    capitalName: 'Nom de la capitale',
+    unknownCapital:
+        'Aucune capitale trouvée avec ce nom. Vérifie l\'orthographe.',
+    dontKnow: 'Je ne sais pas',
 
     signIn: 'Se connecter',
     signUp: 'S\'inscrire',
@@ -888,6 +925,16 @@ class AppStrings {
       Continent.oceania: 'Oceanía',
       Continent.southAmerica: 'América del Sur',
     },
+    gameMode: 'Modo',
+    modeChoose: 'Elegir la respuesta',
+    modeType: 'Escribir el nombre',
+    modeMap: 'Hacer clic en el mapa',
+    findCountry: 'Haz clic en este país en el mapa.',
+    findState: 'Haz clic en este estado en el mapa.',
+    capitalName: 'Nombre de la capital',
+    unknownCapital:
+        'No hay ninguna capital con este nombre. Revisa la ortografía.',
+    dontKnow: 'No lo sé',
 
     signIn: 'Iniciar sesión',
     signUp: 'Registrarse',
@@ -1089,6 +1136,16 @@ class AppStrings {
       Continent.oceania: 'Ozeanien',
       Continent.southAmerica: 'Südamerika',
     },
+    gameMode: 'Modus',
+    modeChoose: 'Antwort auswählen',
+    modeType: 'Namen eintippen',
+    modeMap: 'Auf die Karte klicken',
+    findCountry: 'Klicke dieses Land auf der Karte an.',
+    findState: 'Klicke diesen Staat auf der Karte an.',
+    capitalName: 'Name der Hauptstadt',
+    unknownCapital:
+        'Keine Hauptstadt mit diesem Namen gefunden. Prüfe die Schreibweise.',
+    dontKnow: 'Ich weiß es nicht',
 
     signIn: 'Anmelden',
     signUp: 'Registrieren',
@@ -1290,6 +1347,16 @@ class AppStrings {
       Continent.oceania: 'Oceânia',
       Continent.southAmerica: 'América do Sul',
     },
+    gameMode: 'Modo',
+    modeChoose: 'Escolher a resposta',
+    modeType: 'Escrever o nome',
+    modeMap: 'Clicar no mapa',
+    findCountry: 'Clica neste país no mapa.',
+    findState: 'Clica neste estado no mapa.',
+    capitalName: 'Nome da capital',
+    unknownCapital:
+        'Nenhuma capital encontrada com este nome. Verifica a ortografia.',
+    dontKnow: 'Não sei',
 
     signIn: 'Iniciar sessão',
     signUp: 'Registar',
@@ -1489,6 +1556,15 @@ class AppStrings {
       Continent.oceania: 'Океания',
       Continent.southAmerica: 'Южная Америка',
     },
+    gameMode: 'Режим',
+    modeChoose: 'Выбрать ответ',
+    modeType: 'Ввести название',
+    modeMap: 'Нажать на карте',
+    findCountry: 'Нажми на эту страну на карте.',
+    findState: 'Нажми на этот штат на карте.',
+    capitalName: 'Название столицы',
+    unknownCapital: 'Столица с таким названием не найдена. Проверь написание.',
+    dontKnow: 'Не знаю',
 
     signIn: 'Войти',
     signUp: 'Зарегистрироваться',
@@ -1682,6 +1758,15 @@ class AppStrings {
       Continent.oceania: 'オセアニア',
       Continent.southAmerica: '南アメリカ',
     },
+    gameMode: 'モード',
+    modeChoose: '選んで答える',
+    modeType: '名前を入力する',
+    modeMap: '地図をクリックする',
+    findCountry: '地図でこの国をクリックしよう。',
+    findState: '地図でこの州をクリックしよう。',
+    capitalName: '首都の名前',
+    unknownCapital: 'この名前の首都は見つかりません。つづりを確認してください。',
+    dontKnow: 'わからない',
 
     signIn: 'ログイン',
     signUp: '新規登録',

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:geo_master/enums/continent.dart';
+import 'package:geo_master/enums/game_mode.dart';
 import 'package:geo_master/l10n/app_strings.dart';
 import 'package:geo_master/models/game.dart';
 import 'package:geo_master/models/quiz_setup.dart';
@@ -8,6 +8,8 @@ import 'package:geo_master/pages/capitals_quiz_page.dart';
 import 'package:geo_master/pages/countries_map_page.dart';
 import 'package:geo_master/pages/flags_quiz_page.dart';
 import 'package:geo_master/pages/leaderboard_page.dart';
+import 'package:geo_master/pages/locate_countries_page.dart';
+import 'package:geo_master/pages/locate_states_page.dart';
 import 'package:geo_master/pages/neighbours_quiz_page.dart';
 import 'package:geo_master/pages/phone_codes_quiz_page.dart';
 import 'package:geo_master/pages/profile_page.dart';
@@ -66,15 +68,17 @@ class _HomePageState extends State<HomePage> {
   List<Game> get _games {
     final l10n = widget.l10n;
     final language = widget.currentLanguage;
-    int countriesIn(Continent? continent) => CountryService.memory!
-        .where(QuizSetup(continent: continent).includes)
-        .length;
+    int countriesIn(QuizSetup setup) =>
+        CountryService.memory!.where(setup.includes).length;
+    const chooseOrType = [GameMode.choose, GameMode.type];
+    const typeOrClick = [GameMode.type, GameMode.map];
     return [
       Game(
         icon: 'flags',
         title: l10n.flagsTitle,
         description: l10n.flagsDesc,
         color: const Color(0xFF1A5FD0),
+        modes: chooseOrType,
         hasContinents: true,
         total: countriesIn,
         page: (setup) => FlagsQuizPage(language: language, setup: setup),
@@ -84,6 +88,7 @@ class _HomePageState extends State<HomePage> {
         title: l10n.capitalsTitle,
         description: l10n.capitalsDesc,
         color: const Color(0xFF2E7D32),
+        modes: chooseOrType,
         hasContinents: true,
         total: countriesIn,
         page: (setup) => CapitalsQuizPage(language: language, setup: setup),
@@ -93,10 +98,13 @@ class _HomePageState extends State<HomePage> {
         title: l10n.mapGuessTitle,
         description: l10n.mapGuessDescription,
         color: const Color(0xFF0B7A75),
+        modes: typeOrClick,
         hasContinents: true,
         standardCount: null,
         total: countriesIn,
-        page: (setup) => CountriesMapPage(language: language, setup: setup),
+        page: (setup) => setup.mode == GameMode.map
+            ? LocateCountriesPage(language: language, setup: setup)
+            : CountriesMapPage(language: language, setup: setup),
       ),
       Game(
         icon: 'neighbours',
@@ -111,15 +119,21 @@ class _HomePageState extends State<HomePage> {
         title: l10n.usTitle,
         description: l10n.usDescription,
         color: const Color(0xFFA50620),
+        modes: typeOrClick,
         standardCount: null,
-        total: (_) => USStatesService.memory!.length,
-        page: (setup) => USStatesQuizPage(language: language, setup: setup),
+        total: (setup) => setup.mode == GameMode.map
+            ? LocateStatesPage.askedStates().length
+            : USStatesService.memory!.length,
+        page: (setup) => setup.mode == GameMode.map
+            ? LocateStatesPage(language: language, setup: setup)
+            : USStatesQuizPage(language: language, setup: setup),
       ),
       Game(
         icon: 'us_capitals',
         title: l10n.usCapitalsTitle,
         description: l10n.usCapitalsDesc,
         color: const Color(0xFF0B2A5B),
+        modes: chooseOrType,
         total: (_) => USCapitalsQuizPage.askedStates().length,
         page: (setup) => USCapitalsQuizPage(language: language, setup: setup),
       ),

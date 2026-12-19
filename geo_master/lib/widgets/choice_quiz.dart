@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:geo_master/l10n/app_strings.dart';
+import 'package:geo_master/models/country.dart';
 import 'package:geo_master/models/quiz_setup.dart';
 import 'package:geo_master/widgets/answer_choices.dart';
 import 'package:geo_master/widgets/auth_gate.dart';
 import 'package:geo_master/widgets/quiz_results.dart';
 import 'package:geo_master/widgets/quiz_timer.dart';
+import 'package:geo_master/widgets/typed_answer.dart';
 
 class QuizQuestion {
   /// What the question is about: a flag, a name, ...
@@ -12,10 +14,14 @@ class QuizQuestion {
   final List<String> labels;
   final int correctIndex;
 
+  /// Every way to type the answer, as written by [Country.normalize].
+  final Set<String> accepted;
+
   const QuizQuestion({
     required this.prompt,
     required this.labels,
     required this.correctIndex,
+    this.accepted = const {},
   });
 }
 
@@ -39,7 +45,23 @@ class NamePrompt extends StatelessWidget {
   );
 }
 
-/// A multiple-choice quiz: asks the [questions] in random order, up to the
+/// How to ask the player to type the answers of a [ChoiceQuiz].
+class TypedAnswers {
+  /// The name of the text field.
+  final String label;
+
+  /// See [TypedAnswer.known].
+  final Set<String> known;
+  final String unknownMessage;
+
+  const TypedAnswers({
+    required this.label,
+    required this.known,
+    required this.unknownMessage,
+  });
+}
+
+/// A quiz with one prompt at a time: asks the [questions] in random order, up to the
 /// number in the [setup], then shows the mistakes.
 class ChoiceQuiz extends StatefulWidget {
   final String quizType;
@@ -51,6 +73,9 @@ class ChoiceQuiz extends StatefulWidget {
   /// Read again for each new game, to draw new choices.
   final Iterable<QuizQuestion> questions;
   final QuizSetup setup;
+
+  /// If null, the player chooses between the labels of the question.
+  final TypedAnswers? typed;
   final AppStrings l10n;
 
   const ChoiceQuiz({
@@ -60,6 +85,7 @@ class ChoiceQuiz extends StatefulWidget {
     required this.instruction,
     required this.questions,
     this.setup = const QuizSetup(),
+    this.typed,
     required this.l10n,
   });
 
@@ -73,7 +99,10 @@ class _ChoiceQuizState extends State<ChoiceQuiz> {
   late int _currentIndex;
   late int _score;
   late List<Mistake> _mistakes;
-  late int? _selectedAnswer;
+  late int? _selectedIndex;
+
+  /// What the player answered, null before that.
+  late String? _answer;
   late bool _finished;
   late Stopwatch _stopwatch;
   bool _saving = false;
@@ -102,7 +131,7 @@ class _ChoiceQuizState extends State<ChoiceQuiz> {
     _currentIndex = 0;
     _score = 0;
     _mistakes = [];
-    _selectedAnswer = null;
+    _selectedIndex = _answer = null;
     _finished = false;
     _stopwatch = Stopwatch()..start();
   }
@@ -110,17 +139,22 @@ class _ChoiceQuizState extends State<ChoiceQuiz> {
   QuizQuestion get _current => _questions[_currentIndex];
   bool get _isLast => _currentIndex == _questions.length - 1;
 
-  void _selectAnswer(int index) {
-    if (_selectedAnswer != null) {
-      return;
-    }
+  void _selectAnswer(int index) => _submit(
+    _current.labels[index],
+    isRight: index == _current.correctIndex,
+    index: index,
+  );
+
+  void _submit(String answer, {required bool isRight, int? index}) {
+    if (_answer != null) return;
     if (_isLast) _stopwatch.stop();
     setState(() {
-      _selectedAnswer = index;
-      if (index == _current.correctIndex) {
+      _selectedIndex = index;
+      _answer = answer;
+      if (isRight) {
         _score++;
       } else {
-        _mistakes.add((_current, index));
+        _mistakes.add((_current, answer));
       }
     });
   }
@@ -129,7 +163,7 @@ class _ChoiceQuizState extends State<ChoiceQuiz> {
     if (!_isLast) {
       setState(() {
         _currentIndex++;
-        _selectedAnswer = null;
+        _selectedIndex = _answer = null;
       });
     } else if (_practice) {
       _showResults();
@@ -267,16 +301,39 @@ class _ChoiceQuizState extends State<ChoiceQuiz> {
           ),
           const SizedBox(height: 16),
 
-          AnswerChoices(
-            labels: _current.labels,
-            correctIndex: _current.correctIndex,
-            selectedIndex: _selectedAnswer,
-            onSelected: _selectAnswer,
-            l10n: widget.l10n,
-          ),
+          if (widget.typed case final typed?) ...[
+            if (_answer == null)
+              TypedAnswer(
+                key: ValueKey(_currentIndex),
+                label: typed.label,
+                known: typed.known,
+                unknownMessage: typed.unknownMessage,
+                onSubmitted: (text) => _submit(
+                  text,
+                  isRight: _current.accepted.contains(Country.normalize(text)),
+                ),
+                onSkipped: () => _submit(widget.l10n.dontKnow, isRight: false),
+                l10n: widget.l10n,
+              ),
+            // Always in the tree, so that screen readers announce the change.
+            AnswerResult(
+              isRight: _answer == null
+                  ? null
+                  : _mistakes.lastOrNull?.$1 != _current,
+              answer: _current.labels[_current.correctIndex],
+              l10n: widget.l10n,
+            ),
+          ] else
+            AnswerChoices(
+              labels: _current.labels,
+              correctIndex: _current.correctIndex,
+              selectedIndex: _selectedIndex,
+              onSelected: _selectAnswer,
+              l10n: widget.l10n,
+            ),
           const SizedBox(height: 16),
 
-          if (_selectedAnswer != null)
+          if (_answer != null)
             ElevatedButton(
               autofocus: true,
               onPressed: _next,

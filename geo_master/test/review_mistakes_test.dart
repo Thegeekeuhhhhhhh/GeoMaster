@@ -169,7 +169,7 @@ void main() {
             score: 0,
             total: 1,
             time: Duration.zero,
-            mistakes: [(flag, (flag.correctIndex + 1) % 8)],
+            mistakes: [(flag, 'France')],
             practice: false,
             onPlayAgain: () {},
             onPracticeMistakes: () {},

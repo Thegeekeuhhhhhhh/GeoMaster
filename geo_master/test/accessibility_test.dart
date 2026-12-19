@@ -5,9 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geo_master/enums/app_language.dart';
+import 'package:geo_master/enums/game_mode.dart';
 import 'package:geo_master/l10n/app_strings.dart';
 import 'package:geo_master/models/country.dart';
 import 'package:geo_master/models/game.dart';
+import 'package:geo_master/models/quiz_setup.dart';
 import 'package:geo_master/models/us_state.dart';
 import 'package:geo_master/pages/auth_page.dart';
 import 'package:geo_master/pages/capitals_quiz_page.dart';
@@ -15,6 +17,8 @@ import 'package:geo_master/pages/countries_map_page.dart';
 import 'package:geo_master/pages/flags_quiz_page.dart';
 import 'package:geo_master/pages/home_page.dart';
 import 'package:geo_master/pages/leaderboard_page.dart';
+import 'package:geo_master/pages/locate_countries_page.dart';
+import 'package:geo_master/pages/locate_states_page.dart';
 import 'package:geo_master/pages/phone_codes_quiz_page.dart';
 import 'package:geo_master/pages/privacy_page.dart';
 import 'package:geo_master/pages/profile_page.dart';
@@ -68,6 +72,7 @@ void main() {
           title: AppStrings.of(lang).flagsTitle,
           description: AppStrings.of(lang).flagsDesc,
           color: Colors.blue,
+          modes: const [GameMode.choose, GameMode.type, GameMode.map],
           hasContinents: true,
           total: (_) => 195,
           page: (_) => const SizedBox(),
@@ -84,6 +89,16 @@ void main() {
     'leaderboard': const LeaderboardPage(),
     'flags': const FlagsQuizPage(language: lang),
     'capitals': const CapitalsQuizPage(language: lang),
+    'typed flags': const FlagsQuizPage(
+      language: lang,
+      setup: QuizSetup(mode: GameMode.type),
+    ),
+    'typed US capitals': const USCapitalsQuizPage(
+      language: lang,
+      setup: QuizSetup(mode: GameMode.type),
+    ),
+    'countries on the map': const LocateCountriesPage(language: lang),
+    'states on the map': const LocateStatesPage(language: lang),
     'neighbours': const NeighboursQuizPage(language: lang),
     'US capitals': const USCapitalsQuizPage(language: lang),
     'quiz results': Scaffold(
@@ -98,7 +113,7 @@ void main() {
               labels: ['Kingstown', 'Sri Jayawardenepura Kotte'],
               correctIndex: 0,
             ),
-            1,
+            'Sri Jayawardenepura Kotte',
           ),
         ],
         practice: true,

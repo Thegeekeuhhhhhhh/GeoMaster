@@ -8,16 +8,32 @@ const _lookalikeFlags = [
   {'ID', 'MC'},
 ];
 
-Set<String> _capitalNames(Country country) => {
+Set<String> capitalNames(Country country) => {
   ...country.capital,
   for (final names in country.capitalTranslations.values) ...names,
 };
 
+bool haveSameFlag(Country a, Country b) =>
+    a.cca3 == b.cca3 ||
+    _lookalikeFlags.any((pair) => pair.containsAll([a.cca2, b.cca2]));
+
+/// The ways to type these names, as written by [Country.normalize]: also
+/// "Washington" for "Washington, D.C.", and "St. Paul" or "Saint Paul".
+Set<String> spellings(Iterable<String> names) => {
+  for (final name in names)
+    for (final short in {name, name.split(',').first})
+      for (final spelling in {
+        short,
+        short.replaceFirst(RegExp(r'^St\. '), 'Saint '),
+        short.replaceFirst(RegExp(r'^Saint[ -]'), 'St '),
+      })
+        Country.normalize(spelling),
+};
+
 /// Whether [a] and [b] could both be right for the same flag or capital.
 bool _areAmbiguous(Country a, Country b) =>
-    a.cca3 == b.cca3 ||
-    _lookalikeFlags.any((pair) => pair.containsAll([a.cca2, b.cca2])) ||
-    _capitalNames(a).intersection(_capitalNames(b)).isNotEmpty;
+    haveSameFlag(a, b) ||
+    capitalNames(a).intersection(capitalNames(b)).isNotEmpty;
 
 /// Up to 8 playable countries in random order: [answer] and wrong answers,
 /// with no two of them sharing a flag or a capital.

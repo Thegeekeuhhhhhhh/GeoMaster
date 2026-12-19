@@ -12,7 +12,13 @@ import 'status_colors.dart';
 
 String quizLabel(String quizType) {
   final l10n = AppStrings.current;
+  String mode(String title, String mode) => '$title – $mode';
   return switch (quizType) {
+    'flags_typed' => mode(l10n.flagsTitle, l10n.modeType),
+    'capitals_typed' => mode(l10n.capitalsTitle, l10n.modeType),
+    'us_capitals_typed' => mode(l10n.usCapitalsTitle, l10n.modeType),
+    'countries_map' => mode(l10n.mapGuessTitle, l10n.modeMap),
+    'states_map' => mode(l10n.usTitle, l10n.modeMap),
     'flags' => l10n.flagsTitle,
     'capitals' => l10n.capitalsTitle,
     'states' => l10n.usTitle,

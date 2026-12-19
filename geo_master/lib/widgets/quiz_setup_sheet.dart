@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:geo_master/enums/continent.dart';
+import 'package:geo_master/enums/game_mode.dart';
 import 'package:geo_master/l10n/app_strings.dart';
 import 'package:geo_master/models/game.dart';
 import 'package:geo_master/models/quiz_setup.dart';
@@ -16,16 +17,26 @@ class QuizSetupSheet extends StatefulWidget {
 }
 
 class _QuizSetupSheetState extends State<QuizSetupSheet> {
-  late QuizSetup _choice = _setup(null, widget.game.standardCount);
+  late QuizSetup _choice = _setup(widget.game.modes.firstOrNull);
 
-  QuizSetup _setup(Continent? continent, int? questionCount) => QuizSetup(
-    continent: continent,
-    questionCount: questionCount,
-    standardCount: widget.game.standardCount,
-  );
+  /// With the standard number of questions if [count] is not given.
+  QuizSetup _setup(GameMode? mode, {Continent? continent, (int?,)? count}) {
+    final standardCount = widget.game.standardCountOf(mode);
+    return QuizSetup(
+      mode: mode,
+      continent: continent,
+      questionCount: count == null ? standardCount : count.$1,
+      standardCount: standardCount,
+    );
+  }
 
-  void _choose(Continent? continent, int? questionCount) =>
-      setState(() => _choice = _setup(continent, questionCount));
+  void _choose(QuizSetup setup) => setState(() => _choice = setup);
+
+  String _modeName(GameMode mode) => switch (mode) {
+    GameMode.choose => widget.l10n.modeChoose,
+    GameMode.type => widget.l10n.modeType,
+    GameMode.map => widget.l10n.modeMap,
+  };
 
   Widget _choices(String label, List<(String, bool, VoidCallback)> choices) =>
       Column(
@@ -59,13 +70,15 @@ class _QuizSetupSheetState extends State<QuizSetupSheet> {
   Widget build(BuildContext context) {
     final l10n = widget.l10n;
     final game = widget.game;
-    final total = game.total(_choice.continent);
+    final total = game.total(_choice);
     final counts = [...QuizSetup.questionCounts.where((n) => n < total), null];
     // South America has fewer than 20 countries: they are all asked instead.
     final count = counts.contains(_choice.questionCount)
         ? _choice.questionCount
         : null;
-    final setup = _setup(_choice.continent, count);
+    final mode = _choice.mode;
+    final continent = _choice.continent;
+    final setup = _setup(mode, continent: continent, count: (count,));
 
     return SafeArea(
       child: SingleChildScrollView(
@@ -87,17 +100,34 @@ class _QuizSetupSheetState extends State<QuizSetupSheet> {
             const SizedBox(height: 8),
             Text(game.description),
             const SizedBox(height: 16),
+            if (game.modes.isNotEmpty)
+              _choices(l10n.gameMode, [
+                for (final other in game.modes)
+                  (
+                    _modeName(other),
+                    other == mode,
+                    () => _choose(_setup(other, continent: continent)),
+                  ),
+              ]),
             if (game.hasContinents)
               _choices(l10n.continent, [
-                for (final continent in [
+                for (final other in [
                   null,
                   // None if the server doesn't send the continents yet.
-                  ...Continent.values.where((c) => game.total(c) > 0),
+                  ...Continent.values.where(
+                    (c) => game.total(_setup(mode, continent: c)) > 0,
+                  ),
                 ])
                   (
-                    l10n.continents[continent] ?? l10n.wholeWorld,
-                    continent == _choice.continent,
-                    () => _choose(continent, _choice.questionCount),
+                    l10n.continents[other] ?? l10n.wholeWorld,
+                    other == continent,
+                    () => _choose(
+                      _setup(
+                        mode,
+                        continent: other,
+                        count: (_choice.questionCount,),
+                      ),
+                    ),
                   ),
               ]),
             _choices(l10n.questionCount, [
@@ -106,7 +136,8 @@ class _QuizSetupSheetState extends State<QuizSetupSheet> {
                   n?.toString() ??
                       l10n.allQuestions.replaceFirst('{count}', '$total'),
                   n == count,
-                  () => _choose(_choice.continent, n),
+                  () =>
+                      _choose(_setup(mode, continent: continent, count: (n,))),
                 ),
             ]),
             Semantics(

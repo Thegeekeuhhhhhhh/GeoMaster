@@ -142,6 +142,8 @@ void main() {
       findsOneWidget,
     );
 
+    await tester.ensureVisible(find.text(l10n.capitalsTitle));
+    await tester.pumpAndSettle();
     await tester.tap(find.text(l10n.capitalsTitle));
     await tester.pumpAndSettle();
     expect(

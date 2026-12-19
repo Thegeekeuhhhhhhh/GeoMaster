@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:geo_master/enums/continent.dart';
+import 'package:geo_master/enums/game_mode.dart';
 import 'package:geo_master/models/quiz_setup.dart';
 
 /// A card of the home page, with what the player can choose before playing.
@@ -10,14 +10,18 @@ class Game {
   final String description;
   final Color color;
 
+  /// To choose from, starting with the usual one.
+  final List<GameMode> modes;
+
   /// Whether the player can choose a continent.
   final bool hasContinents;
 
-  /// Every question if null.
+  /// The standard number of questions of the first mode: all of them if null.
+  /// It is 20 in the other modes.
   final int? standardCount;
 
-  /// How many questions there are, in the whole world if the continent is null.
-  final int Function(Continent? continent) total;
+  /// How many questions there are for this setup.
+  final int Function(QuizSetup setup) total;
   final Widget Function(QuizSetup setup) page;
 
   const Game({
@@ -25,9 +29,13 @@ class Game {
     required this.title,
     required this.description,
     required this.color,
+    this.modes = const [],
     this.hasContinents = false,
     this.standardCount = 20,
     required this.total,
     required this.page,
   });
+
+  int? standardCountOf(GameMode? mode) =>
+      mode == modes.firstOrNull ? standardCount : 20;
 }
