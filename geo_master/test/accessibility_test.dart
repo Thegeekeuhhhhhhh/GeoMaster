@@ -12,6 +12,11 @@ import 'package:geo_master/models/game.dart';
 import 'package:geo_master/models/quiz_setup.dart';
 import 'package:geo_master/models/us_state.dart';
 import 'package:geo_master/pages/auth_page.dart';
+import 'package:geo_master/pages/border_journey_page.dart';
+import 'package:geo_master/pages/country_tries_page.dart';
+import 'package:geo_master/pages/flashcards_page.dart';
+import 'package:geo_master/pages/higher_lower_page.dart';
+import 'package:geo_master/pages/mystery_country_page.dart';
 import 'package:geo_master/pages/capitals_quiz_page.dart';
 import 'package:geo_master/pages/countries_map_page.dart';
 import 'package:geo_master/pages/flags_quiz_page.dart';
@@ -34,12 +39,14 @@ import 'package:geo_master/widgets/choice_quiz.dart';
 import 'package:geo_master/widgets/load_error.dart';
 import 'package:geo_master/widgets/quiz_results.dart';
 import 'package:geo_master/widgets/quiz_setup_sheet.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   List<dynamic> load(String table) =>
       jsonDecode(File('../data/$table.json').readAsStringSync()) as List;
 
   setUpAll(() {
+    SharedPreferences.setMockInitialValues({});
     CountryService.memory = [
       for (final json in load('countries_data')) Country.fromJson(json),
     ];
@@ -125,6 +132,27 @@ void main() {
     'countries': const CountriesMapPage(language: lang),
     'phone codes': const PhoneCodesQuizPage(language: lang),
     'states': const USStatesQuizPage(language: lang),
+    'higher or lower': const HigherLowerPage(
+      language: lang,
+      setup: QuizSetup(questionCount: 50),
+    ),
+    'mystery country': const MysteryCountryPage(
+      language: lang,
+      setup: QuizSetup(questionCount: 5),
+    ),
+    '7 tries': const CountryTriesPage(
+      language: lang,
+      setup: QuizSetup(questionCount: 5),
+    ),
+    'border journey': const BorderJourneyPage(
+      language: lang,
+      setup: QuizSetup(questionCount: 5),
+    ),
+    for (final deck in [GameMode.flagCards, GameMode.capitalCards])
+      deck.name: FlashcardsPage(
+        language: lang,
+        setup: QuizSetup(mode: deck),
+      ),
   };
 
   Widget app(Widget page, Brightness brightness, [double textScale = 1]) =>
