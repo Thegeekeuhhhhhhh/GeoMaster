@@ -4,8 +4,8 @@ import 'package:geo_master/widgets/choice_quiz.dart';
 import 'package:geo_master/widgets/quiz_timer.dart';
 import 'package:geo_master/widgets/status_colors.dart';
 
-/// A question answered wrong, with the index of the player's answer.
-typedef Mistake = (QuizQuestion, int);
+/// A question answered wrong, with the player's answer.
+typedef Mistake = (QuizQuestion, String);
 
 /// The end of a [ChoiceQuiz]: the score, what to do next and the [mistakes].
 class QuizResults extends StatelessWidget {
@@ -140,7 +140,7 @@ class _MistakeCard extends StatelessWidget {
             _answer(
               Icons.cancel,
               colorScheme.error,
-              '${l10n.yourAnswer} ${question.labels[answer]}',
+              '${l10n.yourAnswer} $answer',
             ),
             const SizedBox(height: 8),
             _answer(

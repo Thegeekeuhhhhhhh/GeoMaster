@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:geo_master/enums/app_language.dart';
+import 'package:geo_master/enums/game_mode.dart';
 import 'package:geo_master/l10n/app_strings.dart';
 import 'package:geo_master/models/country.dart';
 import 'package:geo_master/models/quiz_setup.dart';
@@ -25,12 +26,20 @@ class CapitalsQuizPage extends StatelessWidget {
     final countries = CountryService.memory!
         .where((c) => setup.includes(c) && c.capital.isNotEmpty)
         .toList();
+    final isTyped = setup.mode == GameMode.type;
     return ChoiceQuiz(
-      quizType: 'capitals',
+      quizType: isTyped ? 'capitals_typed' : 'capitals',
       title: l10n.capitalsTitle,
       instruction: l10n.capitalsQuestion,
       questions: countries.map((c) => _question(c, countries)),
       setup: setup,
+      typed: !isTyped
+          ? null
+          : TypedAnswers(
+              label: l10n.capitalName,
+              known: spellings(CountryService.memory!.expand(capitalNames)),
+              unknownMessage: l10n.unknownCapital,
+            ),
       l10n: l10n,
     );
   }
@@ -41,6 +50,7 @@ class CapitalsQuizPage extends StatelessWidget {
       prompt: NamePrompt(country.nameIn(language)),
       labels: [for (final c in choices) c.capitalIn(language).join(', ')],
       correctIndex: choices.indexOf(country),
+      accepted: spellings(capitalNames(country)),
     );
   }
 }

@@ -47,21 +47,10 @@ class AnswerChoices extends StatelessWidget {
             ),
           ),
         // Always in the tree, so that screen readers announce the change.
-        Semantics(
-          liveRegion: true,
-          child: Text(
-            !answered
-                ? ''
-                : isRight
-                ? l10n.correct
-                : '${l10n.incorrect} ${labels[correctIndex]}',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              color: isRight ? colorScheme.success : colorScheme.error,
-            ),
-          ),
+        AnswerResult(
+          isRight: answered ? isRight : null,
+          answer: labels[correctIndex],
+          l10n: l10n,
         ),
       ],
     );
@@ -109,6 +98,42 @@ class AnswerChoices extends StatelessWidget {
           if (isCorrect) const Icon(Icons.check_circle),
           if (isWrong) const Icon(Icons.cancel),
         ],
+      ),
+    );
+  }
+}
+
+/// Tells whether the player is right, and the right [answer] if not.
+class AnswerResult extends StatelessWidget {
+  /// Null before the player answers.
+  final bool? isRight;
+  final String answer;
+  final AppStrings l10n;
+
+  const AnswerResult({
+    super.key,
+    required this.isRight,
+    required this.answer,
+    required this.l10n,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return Semantics(
+      liveRegion: true,
+      child: Text(
+        switch (isRight) {
+          null => '',
+          true => l10n.correct,
+          false => '${l10n.incorrect} $answer',
+        },
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.bold,
+          color: isRight == true ? colorScheme.success : colorScheme.error,
+        ),
       ),
     );
   }
