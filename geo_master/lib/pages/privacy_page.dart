@@ -12,6 +12,7 @@ class PrivacyPage extends StatelessWidget {
     final sections = {
       l10n.privacyAccountTitle: l10n.privacyAccount,
       l10n.privacyScoresTitle: l10n.privacyScores,
+      l10n.privacyLeaderboardTitle: l10n.privacyLeaderboard,
       l10n.privacyDeviceTitle: l10n.privacyDevice,
       l10n.privacyServicesTitle: l10n.privacyServices,
       l10n.privacyDeleteTitle: l10n.privacyDelete,

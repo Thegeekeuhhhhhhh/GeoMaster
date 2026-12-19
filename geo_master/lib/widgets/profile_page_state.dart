@@ -10,7 +10,7 @@ import 'load_error.dart';
 import 'quiz_timer.dart';
 import 'status_colors.dart';
 
-String _quizLabel(String quizType) {
+String quizLabel(String quizType) {
   final l10n = AppStrings.current;
   return switch (quizType) {
     'flags' => l10n.flagsTitle,
@@ -303,7 +303,7 @@ class _BestScoreCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  _quizLabel(score.quizType),
+                  quizLabel(score.quizType),
                   style: TextStyle(
                     fontWeight: FontWeight.w600,
                     fontSize: 15,
@@ -391,7 +391,7 @@ class _HistoryTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  _quizLabel(entry.quizType),
+                  quizLabel(entry.quizType),
                   style: TextStyle(
                     fontSize: 13,
                     color: colorScheme.onSurfaceVariant,
