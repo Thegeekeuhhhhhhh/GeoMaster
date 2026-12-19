@@ -119,6 +119,7 @@ app.*.symbols
 
 # Just in case :)
 .env
+.env.prod
 node_modules
 run.bat
 run.sh
