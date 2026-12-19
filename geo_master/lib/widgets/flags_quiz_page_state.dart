@@ -53,7 +53,7 @@ class FlagsQuizPageState extends State<FlagsQuizPage> {
   }
 
   void _startNewGame() {
-    final pool = List<Country>.from(_allCountries.where((c) => c.unMember))
+    final pool = List<Country>.from(_allCountries.where((c) => c.isPlayable))
       ..shuffle(_random);
     setState(() {
       _quizPool = pool.take(_quizSize).toList();

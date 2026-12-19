@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:geo_master/services/database.dart';
 
 class CountryService {
-  static const _cacheKey = 'countries_cache_v2';
+  static const _cacheKey = 'countries_cache_v3';
   static const _cacheTtl = Duration(days: 2);
   static const _tsKey = 'countries_cache_timestamp';
 

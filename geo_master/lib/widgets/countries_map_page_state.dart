@@ -60,7 +60,7 @@ class CountriesMapPageState extends State<CountriesMapPage>
   void initState() {
     super.initState();
     final temp = CountryService.memory ?? [];
-    _countries = temp.where((c) => c.unMember).toList();
+    _countries = temp.where((c) => c.isPlayable).toList();
     _buildLookups();
 
     _pulseController = AnimationController(
@@ -100,6 +100,7 @@ class CountriesMapPageState extends State<CountriesMapPage>
 
   Future<void> _loadSvg() async {
     var raw = await rootBundle.loadString('assets/world_map.svg');
+    if (!mounted) return;
     raw = _inlineCssToAttributes(raw);
 
     final bounds = _parseCountryBounds(raw);
@@ -160,6 +161,7 @@ class CountriesMapPageState extends State<CountriesMapPage>
     "MU",
     "MV",
     "NR",
+    "PS",
     "PW",
     "SB",
     "SC",
