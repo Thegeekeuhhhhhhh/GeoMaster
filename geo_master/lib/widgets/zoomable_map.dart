@@ -38,6 +38,15 @@ class MapTransform extends TransformationController {
 
   void reset() => _show(mapSize.center(Offset.zero), 1);
 
+  /// Shows the whole map if none of the [points] of the map is in the frame.
+  void showOneOf(Iterable<Offset> points) {
+    if (!points.any(
+      (p) => _frame.contains(MatrixUtils.transformPoint(value, p)),
+    )) {
+      reset();
+    }
+  }
+
   void _show(Offset center, double zoom) {
     final scale = fit * zoom.clamp(1, maxZoom);
     final corner = _frame.center(Offset.zero) - center * scale;
@@ -76,6 +85,12 @@ class ZoomableMap extends StatefulWidget {
   /// Draws above the map, in pixels of the frame: marks don't grow with it.
   final CustomPainter Function(ValueListenable<Matrix4> transform)? marks;
 
+  /// Called with the point of the map under a click, but not under a drag.
+  final ValueChanged<Offset>? onTap;
+
+  /// To move the map from outside. Its owner disposes of it.
+  final MapTransform? transform;
+
   const ZoomableMap({
     super.key,
     required this.svg,
@@ -83,6 +98,8 @@ class ZoomableMap extends StatefulWidget {
     required this.semanticsLabel,
     required this.l10n,
     this.marks,
+    this.onTap,
+    this.transform,
   });
 
   @override
@@ -90,7 +107,7 @@ class ZoomableMap extends StatefulWidget {
 }
 
 class _ZoomableMapState extends State<ZoomableMap> {
-  late final _transform = MapTransform(widget.size);
+  late final _transform = widget.transform ?? MapTransform(widget.size);
   // Using the map must not take the focus away from the answer, neither in
   // the browser nor in Flutter (see TextFieldTapRegion below).
   final _releaseFocus = keepFocusOnPress();
@@ -98,7 +115,7 @@ class _ZoomableMapState extends State<ZoomableMap> {
   @override
   void dispose() {
     _releaseFocus();
-    _transform.dispose();
+    if (widget.transform == null) _transform.dispose();
     super.dispose();
   }
 
@@ -125,21 +142,30 @@ class _ZoomableMapState extends State<ZoomableMap> {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              InteractiveViewer(
-                transformationController: _transform,
-                constrained: false,
-                boundaryMargin: const EdgeInsets.all(double.infinity),
-                minScale: _transform.fit,
-                maxScale: _transform.fit * MapTransform.maxZoom,
-                // No glide after a drag: it would undo a press on a button,
-                // and ignore reduced motion.
-                interactionEndFrictionCoefficient: 1e-300,
-                child: RepaintBoundary(
-                  child: SvgPicture.string(
-                    widget.svg,
-                    width: widget.size.width,
-                    height: widget.size.height,
-                    semanticsLabel: widget.semanticsLabel,
+              GestureDetector(
+                // A screen reader can't choose where to click.
+                excludeFromSemantics: true,
+                onTapUp: widget.onTap == null
+                    ? null
+                    : (details) => widget.onTap!(
+                        _transform.toScene(details.localPosition),
+                      ),
+                child: InteractiveViewer(
+                  transformationController: _transform,
+                  constrained: false,
+                  boundaryMargin: const EdgeInsets.all(double.infinity),
+                  minScale: _transform.fit,
+                  maxScale: _transform.fit * MapTransform.maxZoom,
+                  // No glide after a drag: it would undo a press on a button,
+                  // and ignore reduced motion.
+                  interactionEndFrictionCoefficient: 1e-300,
+                  child: RepaintBoundary(
+                    child: SvgPicture.string(
+                      widget.svg,
+                      width: widget.size.width,
+                      height: widget.size.height,
+                      semanticsLabel: widget.semanticsLabel,
+                    ),
                   ),
                 ),
               ),

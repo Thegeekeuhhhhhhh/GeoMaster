@@ -6,6 +6,7 @@ import 'package:geo_master/pages/capitals_quiz_page.dart';
 import 'package:geo_master/pages/countries_map_page.dart';
 import 'package:geo_master/pages/flags_quiz_page.dart';
 import 'package:geo_master/pages/neighbours_quiz_page.dart';
+import 'package:geo_master/pages/phone_codes_quiz_page.dart';
 import 'package:geo_master/pages/profile_page.dart';
 import 'package:geo_master/pages/us_capitals_quiz_page.dart';
 import 'package:geo_master/pages/us_states_quiz_page.dart';
@@ -346,6 +347,22 @@ class _HomePageState extends State<HomePage> {
                         setup: setup,
                       ),
                       asksCount: false,
+                    ),
+                  ),
+
+                  const SizedBox(height: 14),
+                  TopicCard(
+                    icon: 'phone_codes',
+                    label: widget.l10n.phoneCodesTitle,
+                    description: widget.l10n.phoneCodesDesc,
+                    accentColor: const Color(0xFF9A3412),
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => PhoneCodesQuizPage(
+                          language: widget.currentLanguage,
+                        ),
+                      ),
                     ),
                   ),
 

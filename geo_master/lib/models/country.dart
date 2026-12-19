@@ -47,6 +47,28 @@ class Country {
   /// Whether the quizzes ask about this country.
   bool get isPlayable => unMember || _unObservers.contains(cca2);
 
+  // iddSuffixes lists the area codes of these, or a code not in use (+379).
+  static const _sharedCallingCodes = {
+    'US': '+1',
+    'RU': '+7',
+    'KZ': '+7',
+    'IT': '+39',
+    'VA': '+39',
+  };
+
+  /// How the code is usually written: +33, or +1 268 for Antigua and Barbuda.
+  String get callingCode =>
+      _sharedCallingCodes[cca2] ??
+      (iddRoot == '+1' && iddSuffixes.first.isNotEmpty
+          ? '+1 ${iddSuffixes.first}'
+          : '$iddRoot${iddSuffixes.first}');
+
+  /// Whether phone numbers of this country start with [code]: those of
+  /// Barbados start with its own +1 246, so also with +1.
+  bool answersCallingCode(String code) => iddSuffixes.any(
+    (suffix) => '$iddRoot$suffix'.startsWith(code.replaceAll(' ', '')),
+  );
+
   String nameIn(AppLanguage lang) {
     if (lang == AppLanguage.english) {
       return countryName;

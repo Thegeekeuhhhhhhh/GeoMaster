@@ -12,6 +12,7 @@ import 'package:geo_master/models/us_state.dart';
 import 'package:geo_master/pages/capitals_quiz_page.dart';
 import 'package:geo_master/pages/countries_map_page.dart';
 import 'package:geo_master/pages/flags_quiz_page.dart';
+import 'package:geo_master/pages/phone_codes_quiz_page.dart';
 import 'package:geo_master/pages/us_capitals_quiz_page.dart';
 import 'package:geo_master/pages/us_states_quiz_page.dart';
 import 'package:geo_master/services/auth_service.dart';
@@ -128,6 +129,13 @@ void main() {
     await tap(tester, 'See Results');
   }
 
+  Future<void> submit(WidgetTester tester) async {
+    await type('France')(tester);
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await settle(tester);
+    await tap(tester, 'See Results');
+  }
+
   void expectHome(Type quiz) {
     expect(find.text('Home'), findsOneWidget);
     expect(find.byType(quiz), findsNothing);
@@ -135,7 +143,8 @@ void main() {
 
   /// The multiple-choice quizzes show their results before the home page.
   Future<void> leaveResults(WidgetTester tester, Widget quiz) async {
-    if (quiz is CountriesMapPage || quiz is USStatesQuizPage) return;
+    const maps = [CountriesMapPage, PhoneCodesQuizPage, USStatesQuizPage];
+    if (maps.contains(quiz.runtimeType)) return;
     expect(find.byType(QuizResults), findsOneWidget);
     await tap(tester, 'Back to Home');
   }
@@ -153,6 +162,11 @@ void main() {
           const CapitalsQuizPage(language: lang),
           'capitals',
           choose,
+        ),
+        'phone codes': (
+          const PhoneCodesQuizPage(language: lang),
+          'phone_codes',
+          submit,
         ),
         'US capitals': (
           const USCapitalsQuizPage(language: lang),
