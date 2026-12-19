@@ -135,11 +135,16 @@ CREATE POLICY "own history" ON public.score_history
 -- argument, so a player can only delete the account of their own token.
 -- Sessions, sign-in methods and scores follow through ON DELETE CASCADE.
 CREATE FUNCTION public.delete_my_account() RETURNS void
-    LANGUAGE sql SECURITY DEFINER SET search_path = ''
+    LANGUAGE plpgsql SECURITY DEFINER SET search_path = ''
     AS $$
+    BEGIN
+        -- Deleting nothing would still tell the player that it is done.
+        IF auth.uid() IS NULL THEN
+            RAISE insufficient_privilege USING MESSAGE = 'no player in the token';
+        END IF;
         DELETE FROM neon_auth.verification WHERE value = auth.uid()::text;
         DELETE FROM neon_auth."user" WHERE id = auth.uid();
-    $$;
+    END $$;
 REVOKE ALL ON FUNCTION public.delete_my_account() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.delete_my_account() TO authenticated;
 
