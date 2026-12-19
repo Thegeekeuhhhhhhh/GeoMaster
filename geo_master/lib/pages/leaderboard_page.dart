@@ -14,11 +14,16 @@ class LeaderboardPage extends StatelessWidget {
   /// In the order of the home page.
   static const _quizTypes = [
     'flags',
+    'flags_typed',
     'capitals',
+    'capitals_typed',
+    'countries',
+    'countries_map',
     'neighbours',
     'states',
+    'states_map',
     'us_capitals',
-    'countries',
+    'us_capitals_typed',
     'phone_codes',
   ];
 
