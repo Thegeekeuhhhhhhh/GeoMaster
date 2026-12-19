@@ -13,6 +13,35 @@ void _closeQuiz(BuildContext context) {
   }
 }
 
+/// Saves the scores kept on the device. If that fails, a message with a retry
+/// button stays on screen, whatever the page, without blocking the player.
+Future<void> savePendingScores(ScaffoldMessengerState messenger) async {
+  final saved = await ScoreService.sendPendingScores();
+  if (!messenger.mounted) return;
+  messenger.clearMaterialBanners();
+  if (saved) return;
+
+  final l10n = AppStrings.current;
+  messenger.showMaterialBanner(
+    MaterialBanner(
+      content: Text(l10n.scoreNotSaved),
+      actions: [
+        TextButton(
+          // Signed out when the session expired: the score waits for its player.
+          onPressed: () {
+            if (AuthService.isLoggedIn) savePendingScores(messenger);
+          },
+          child: Text(l10n.retry),
+        ),
+        TextButton(
+          onPressed: messenger.clearMaterialBanners,
+          child: Text(l10n.close),
+        ),
+      ],
+    ),
+  );
+}
+
 /// Shows the result, saves the score and closes the quiz page itself: callers
 /// must not pop it again.
 Future<void> saveScoreWithAuthGate({
@@ -80,14 +109,21 @@ Future<void> saveScoreWithAuthGate({
     return;
   }
 
+  // Taken now: the player can leave the quiz while the score is saving.
+  final messenger = ScaffoldMessenger.of(context);
+
+  Future<String> keepScore() =>
+      ScoreService.keepScore(quizType: quizType, score: score, total: total);
+
+  Future<void> sendAndClose() async {
+    await savePendingScores(messenger);
+    if (context.mounted) _closeQuiz(context);
+  }
+
   // Already logged in so it saves immediately and go back
   if (AuthService.isLoggedIn) {
-    await ScoreService.saveScore(
-      quizType: quizType,
-      score: score,
-      total: total,
-    );
-    if (context.mounted) _closeQuiz(context);
+    await keepScore();
+    await sendAndClose();
     return;
   }
 
@@ -138,6 +174,9 @@ Future<void> saveScoreWithAuthGate({
                 onPressed: () async {
                   Navigator.pop(sheetContext);
 
+                  // Google, GitHub and Discord leave the app to sign in.
+                  final scoreId = await keepScore();
+
                   if (!context.mounted) {
                     return;
                   }
@@ -151,12 +190,9 @@ Future<void> saveScoreWithAuthGate({
 
                   // If login succeeded, save score and pop the quiz page
                   if (didLogin == true && AuthService.isLoggedIn) {
-                    await ScoreService.saveScore(
-                      quizType: quizType,
-                      score: score,
-                      total: total,
-                    );
-                    if (context.mounted) _closeQuiz(context);
+                    await sendAndClose();
+                  } else {
+                    await ScoreService.dropPendingScore(scoreId);
                   }
                 },
                 style: ElevatedButton.styleFrom(

@@ -80,10 +80,8 @@ class _AuthPageState extends State<AuthPage> {
       _error = null;
     });
     try {
+      // Not signed in yet: the browser is leaving the app for the provider.
       await AuthService.signInWithProvider(provider);
-      if (mounted) {
-        Navigator.pop(context, true);
-      }
     } catch (e) {
       _showError(e);
     } finally {

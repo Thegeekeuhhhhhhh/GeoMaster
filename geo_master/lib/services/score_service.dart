@@ -1,3 +1,10 @@
+import 'dart:convert';
+import 'dart:math';
+
+import 'package:flutter/foundation.dart';
+import 'package:postgrest/postgrest.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
 import 'auth_service.dart';
 import 'database.dart';
 
@@ -48,48 +55,89 @@ class BestScore {
 class ScoreService {
   static final _client = Database.client;
 
-  static Future<void> saveScore({
+  static const _pendingPrefix = 'pending_score_';
+
+  /// Long enough to sign in, short enough not to give the score of a guest to
+  /// the next person who uses the device.
+  static const _guestScoreLifetime = Duration(hours: 1);
+
+  /// Keeps a score on the device until [sendPendingScores] saves it. It belongs
+  /// to the signed-in player or, for a guest, to the next one who signs in.
+  /// Returns its id, for [dropPendingScore].
+  static Future<String> keepScore({
     required String quizType, // 'flags' / 'states' / 'capitals'
     required int score,
     required int total,
   }) async {
-    if (!AuthService.isLoggedIn) {
-      return;
-    }
-    final userId = AuthService.currentUser!.id;
-
-    await _client.from('score_history').insert({
-      'user_id': userId,
-      'quiz_type': quizType,
-      'score': score,
-      'total': total,
-    });
-
-    await _saveBestIfBetter(userId, quizType, score, total);
+    final random = Random.secure();
+    final id = [
+      for (var i = 0; i < 16; i++)
+        random.nextInt(256).toRadixString(16).padLeft(2, '0'),
+    ].join();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      '$_pendingPrefix$id',
+      jsonEncode({
+        'user_id': AuthService.currentUser?.id,
+        'quiz_type': quizType,
+        'score': score,
+        'total': total,
+        'kept_at': DateTime.now().millisecondsSinceEpoch,
+      }),
+    );
+    return id;
   }
 
-  static Future<void> _saveBestIfBetter(
-    String userId,
-    String quizType,
-    int score,
-    int total,
-  ) async {
-    final existing = await _client
-        .from('best_scores')
-        .select()
-        .eq('user_id', userId)
-        .eq('quiz_type', quizType)
-        .maybeSingle();
+  static Future<void> dropPendingScore(String id) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove('$_pendingPrefix$id');
+  }
 
-    if (existing == null || (existing['best_score'] as int) < score) {
-      await _client.from('best_scores').upsert({
-        'user_id': userId,
-        'quiz_type': quizType,
-        'best_score': score,
-        'total': total,
-        'updated_at': DateTime.now().toIso8601String(),
-      }, onConflict: 'user_id, quiz_type');
+  /// Saves the scores kept for the signed-in player. Returns false if one of
+  /// them could not be saved: it stays on the device for the next call.
+  static Future<bool> sendPendingScores() async {
+    final prefs = await SharedPreferences.getInstance();
+    final userId = AuthService.currentUser?.id;
+    var allSaved = true;
+
+    for (final key in prefs.getKeys().toList()) {
+      if (!key.startsWith(_pendingPrefix)) continue;
+      final json = prefs.getString(key);
+      if (json == null) continue; // Saved by another call in the meantime.
+      final pending = jsonDecode(json) as Map<String, dynamic>;
+
+      if (pending['user_id'] == null) {
+        final keptAt = DateTime.fromMillisecondsSinceEpoch(pending['kept_at']);
+        if (DateTime.now().difference(keptAt) > _guestScoreLifetime) {
+          await prefs.remove(key);
+          continue;
+        }
+        if (userId == null) continue;
+        // Written before sending: if that fails, nobody else can get the score.
+        pending['user_id'] = userId;
+        await prefs.setString(key, jsonEncode(pending));
+      }
+      if (pending['user_id'] != userId) continue;
+
+      try {
+        await _client.from('score_history').insert({
+          'user_id': userId,
+          'quiz_type': pending['quiz_type'],
+          'score': pending['score'],
+          'total': pending['total'],
+          'client_id': key.substring(_pendingPrefix.length),
+        });
+      } catch (e) {
+        // 23505: already saved, but the answer never reached the app.
+        if (e is! PostgrestException || e.code != '23505') {
+          debugPrint('Could not save a score: $e');
+          allSaved = false;
+          continue;
+        }
+      }
+      await prefs.remove(key);
     }
+    return allSaved;
   }
 
   static Future<List<BestScore>> fetchBestScores() async {
