@@ -271,8 +271,9 @@ class _FlashcardsPageState extends State<FlashcardsPage> {
     semanticsLabel: l10n.worldMap,
     l10n: l10n,
     marks: (transform) => PlaceMarksPainter(
-      dotPositions: const {},
-      marks: {?_map!.anchor(country.cca2): true},
+      // A small one: a check would hide the country.
+      dotPositions: {country.cca2: ?_map!.anchor(country.cca2)},
+      marks: const {},
       transform: transform,
     ),
   );
