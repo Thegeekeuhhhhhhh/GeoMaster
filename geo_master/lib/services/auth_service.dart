@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../config.dart';
+import '../enums/sign_in_provider.dart';
 import '../l10n/app_strings.dart';
 import 'database.dart';
 import 'http_client_factory.dart';
@@ -26,6 +27,10 @@ class AuthUser {
     name: json['name'] as String?,
   );
 }
+
+/// A way to sign in to the account: a provider, or `credential` for the
+/// password.
+typedef LinkedAccount = ({String provider, String accountId});
 
 class AuthException implements Exception {
   /// Shown to the player, in their language.
@@ -55,6 +60,8 @@ class AuthService {
   /// with get-session is what opens the session.
   static const _verifierParam = 'neon_auth_session_verifier';
 
+  static const _linkedParam = 'linked';
+
   /// Enough for a name on one line. Neon Auth itself has no limit.
   static const maxNameLength = 30;
 
@@ -77,6 +84,10 @@ class AuthService {
   /// link no longer works.
   static String? resetToken;
 
+  /// Set when the app was opened by a provider that the player wanted to
+  /// connect: what to tell them.
+  static String? linkMessage;
+
   /// Emits the current user (or null) whenever the auth state changes.
   static Stream<AuthUser?> get authStateStream => _controller.stream;
 
@@ -86,6 +97,7 @@ class AuthService {
       resetToken = resetTokenFrom(Uri.base);
       // It gives access to the account: not in the address bar or history.
       if (resetToken != null) clearUrlQuery();
+      linkMessage = linkMessageFrom(Uri.base);
     }
     final prefs = await SharedPreferences.getInstance();
     _sessionToken = prefs.getString(_sessionKey);
@@ -96,6 +108,8 @@ class AuthService {
       // so the next launch can try again.
       debugPrint('Neon Auth: could not restore session: $e');
     }
+    // After the session, which is opened with the same query.
+    if (linkMessage != null) clearUrlQuery();
   }
 
   /// Neon Auth adds `token` to the URL, or `error` for a used or old link.
@@ -103,6 +117,21 @@ class AuthService {
   static String? resetTokenFrom(Uri url) =>
       url.queryParameters['token'] ??
       (url.queryParameters['error'] == 'INVALID_TOKEN' ? '' : null);
+
+  /// The answer to [linkProvider]: Neon Auth adds `error` if it failed.
+  @visibleForTesting
+  static String? linkMessageFrom(Uri url) {
+    final provider = SignInProvider.values
+        .asNameMap()[url.queryParameters[_linkedParam]];
+    if (provider == null) return null;
+    final l10n = AppStrings.current;
+    return switch (url.queryParameters['error']) {
+      null => l10n.accountConnected,
+      'account_already_linked_to_different_user' => l10n.linkUsed,
+      "email_doesn't_match" => l10n.linkEmailMismatch,
+      _ => l10n.linkFailed,
+    }.replaceFirst('{name}', provider.label);
+  }
 
   static Future<void> signUpWithEmail(String email, String password) async {
     final res = await _http.post(
@@ -136,23 +165,83 @@ class AuthService {
     );
   }
 
-  /// Redirects the browser to [provider] (`google`, `github` or `discord`). When it sends
-  /// the user back to the app, [initialize] picks up the new session.
-  static Future<void> signInWithProvider(String provider) async {
-    if (!kIsWeb) {
-      throw AuthException(AppStrings.current.webOnly);
-    }
+  /// Redirects the browser to [provider]. When it sends the user back to the
+  /// app, [initialize] picks up the new session.
+  static Future<void> signInWithProvider(SignInProvider provider) => _leaveFor(
+    '/sign-in/social',
+    {'provider': provider.name, 'callbackURL': _appUrl},
+  );
+
+  /// Like [signInWithProvider], to add [provider] to the signed-in account.
+  /// Neon Auth refuses with the code `EMAIL_NOT_VERIFIED` until the player
+  /// confirmed their email, see [sendEmailCode].
+  static Future<void> linkProvider(SignInProvider provider) {
+    final backUrl = '$_appUrl?$_linkedParam=${provider.name}';
+    return _leaveFor('/link-social', {
+      'provider': provider.name,
+      'callbackURL': backUrl,
+      'errorCallbackURL': backUrl,
+    });
+  }
+
+  static Future<void> _leaveFor(String path, Map<String, String> params) async {
     final res = await _http.post(
-      _uri('/sign-in/social'),
+      _uri(path),
       headers: _headers,
-      body: jsonEncode({'provider': provider, 'callbackURL': _appUrl}),
+      body: jsonEncode(params),
     );
     final body = _decodeOrThrow(res);
     final url = body['url'] as String?;
     if (url == null) {
       throw AuthException(AppStrings.current.signInFailed);
     }
+    if (!kIsWeb) {
+      throw AuthException(AppStrings.current.webOnly);
+    }
     await launchUrl(Uri.parse(url), webOnlyWindowName: '_self');
+  }
+
+  static Future<List<LinkedAccount>> linkedAccounts() async {
+    final res = await _http.get(_uri('/list-accounts'), headers: _headers);
+    if (res.statusCode != 200) _decodeOrThrow(res);
+    return [
+      for (final account in jsonDecode(res.body) as List)
+        (
+          provider: account['providerId'] as String,
+          accountId: account['accountId'] as String,
+        ),
+    ];
+  }
+
+  static Future<void> unlink(LinkedAccount account) async {
+    final res = await _http.post(
+      _uri('/unlink-account'),
+      headers: _headers,
+      body: jsonEncode({
+        'providerId': account.provider,
+        'accountId': account.accountId,
+      }),
+    );
+    _decodeOrThrow(res, fallback: AppStrings.current.genericError);
+  }
+
+  /// Sends a code to the email of the player, for [verifyEmail].
+  static Future<void> sendEmailCode() async {
+    final res = await _http.post(
+      _uri('/email-otp/send-verification-otp'),
+      headers: _headers,
+      body: jsonEncode({'email': _user!.email, 'type': 'email-verification'}),
+    );
+    _decodeOrThrow(res, fallback: AppStrings.current.genericError);
+  }
+
+  static Future<void> verifyEmail(String code) async {
+    final res = await _http.post(
+      _uri('/email-otp/verify-email'),
+      headers: _headers,
+      body: jsonEncode({'email': _user!.email, 'otp': code.trim()}),
+    );
+    _decodeOrThrow(res, fallback: AppStrings.current.wrongCode);
   }
 
   /// Sends a reset link. Succeeds even if no account uses [email], so that
@@ -342,6 +431,7 @@ class AuthService {
         'INVALID_EMAIL' || 'VALIDATION_ERROR' => l10n.invalidEmail,
         'INVALID_TOKEN' => l10n.linkExpired,
         'EMAIL_NOT_VERIFIED' => l10n.confirmEmail,
+        'SESSION_NOT_FRESH' => l10n.signInAgain,
         _ => fallback ?? l10n.signInFailed,
       }, code: code is String ? code : null);
     }
