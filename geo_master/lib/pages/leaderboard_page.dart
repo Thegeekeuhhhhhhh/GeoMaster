@@ -25,6 +25,10 @@ class LeaderboardPage extends StatelessWidget {
     'us_capitals',
     'us_capitals_typed',
     'phone_codes',
+    'tries',
+    'mystery',
+    'journey',
+    'higher_lower',
   ];
 
   @override
