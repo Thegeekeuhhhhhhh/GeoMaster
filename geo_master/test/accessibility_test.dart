@@ -79,6 +79,7 @@ void main() {
       body: QuizResults(
         score: 18,
         total: 20,
+        time: const Duration(hours: 1, minutes: 23, seconds: 45),
         mistakes: const [
           (
             QuizQuestion(

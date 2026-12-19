@@ -4,6 +4,7 @@ import '../pages/auth_page.dart';
 import '../services/auth_service.dart';
 import '../services/score_service.dart';
 import 'game_icon.dart';
+import 'quiz_timer.dart';
 import 'status_colors.dart';
 
 /// Closes the quiz, unless the player already left it while the score was saving.
@@ -52,6 +53,7 @@ Future<void> saveScoreWithAuthGate({
   required String quizType,
   required int score,
   required int total,
+  required Duration time,
   bool practice = false,
   void Function(BuildContext context) onDone = _closeQuiz,
 }) async {
@@ -82,6 +84,11 @@ Future<void> saveScoreWithAuthGate({
             const SizedBox(height: 16),
           ],
           Text(result, style: TextStyle(fontSize: 16, color: cs.onSurface)),
+          const SizedBox(height: 4),
+          Text(
+            '${l10n.time}: ${formatTime(time)}',
+            style: TextStyle(color: cs.onSurfaceVariant),
+          ),
           const SizedBox(height: 8),
           LinearProgressIndicator(
             value: ratio,
@@ -126,8 +133,12 @@ Future<void> saveScoreWithAuthGate({
   // Taken now: the player can leave the quiz while the score is saving.
   final messenger = ScaffoldMessenger.of(context);
 
-  Future<String> keepScore() =>
-      ScoreService.keepScore(quizType: quizType, score: score, total: total);
+  Future<String> keepScore() => ScoreService.keepScore(
+    quizType: quizType,
+    score: score,
+    total: total,
+    time: time,
+  );
 
   Future<void> sendAndFinish() async {
     await savePendingScores(messenger);

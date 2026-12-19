@@ -4,6 +4,7 @@ import 'package:geo_master/models/quiz_setup.dart';
 import 'package:geo_master/widgets/answer_choices.dart';
 import 'package:geo_master/widgets/auth_gate.dart';
 import 'package:geo_master/widgets/quiz_results.dart';
+import 'package:geo_master/widgets/quiz_timer.dart';
 
 class QuizQuestion {
   /// What the question is about: a flag, a name, ...
@@ -74,6 +75,7 @@ class _ChoiceQuizState extends State<ChoiceQuiz> {
   late List<Mistake> _mistakes;
   late int? _selectedAnswer;
   late bool _finished;
+  late Stopwatch _stopwatch;
   bool _saving = false;
 
   @override
@@ -102,6 +104,7 @@ class _ChoiceQuizState extends State<ChoiceQuiz> {
     _mistakes = [];
     _selectedAnswer = null;
     _finished = false;
+    _stopwatch = Stopwatch()..start();
   }
 
   QuizQuestion get _current => _questions[_currentIndex];
@@ -111,6 +114,7 @@ class _ChoiceQuizState extends State<ChoiceQuiz> {
     if (_selectedAnswer != null) {
       return;
     }
+    if (_isLast) _stopwatch.stop();
     setState(() {
       _selectedAnswer = index;
       if (index == _current.correctIndex) {
@@ -139,6 +143,7 @@ class _ChoiceQuizState extends State<ChoiceQuiz> {
           quizType: widget.quizType,
           score: _score,
           total: _questions.length,
+          time: _stopwatch.elapsed,
           onDone: (_) => _showResults(),
         );
       } finally {
@@ -186,6 +191,7 @@ class _ChoiceQuizState extends State<ChoiceQuiz> {
           ? QuizResults(
               score: _score,
               total: _questions.length,
+              time: _stopwatch.elapsed,
               mistakes: _mistakes,
               practice: _practice,
               onPlayAgain: () => setState(_startGame),
@@ -216,13 +222,21 @@ class _ChoiceQuizState extends State<ChoiceQuiz> {
               valueColor: AlwaysStoppedAnimation(colorScheme.primary),
             ),
           ),
-          const SizedBox(height: 8),
-          Text(
-            '${widget.l10n.score}: $_score',
-            textAlign: TextAlign.right,
-            style: TextStyle(color: colorScheme.onSurfaceVariant, fontSize: 13),
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              QuizTimer(stopwatch: _stopwatch, l10n: widget.l10n),
+              Text(
+                '${widget.l10n.score}: $_score',
+                style: TextStyle(
+                  color: colorScheme.onSurfaceVariant,
+                  fontSize: 13,
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 8),
 
           Container(
             // Grows with long names in a large text size.

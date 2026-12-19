@@ -6,6 +6,7 @@ import 'package:geo_master/pages/us_states_quiz_page.dart';
 import 'package:geo_master/services/us_states_service.dart';
 import 'package:geo_master/widgets/auth_gate.dart';
 import 'package:geo_master/widgets/map_quiz.dart';
+import 'package:geo_master/widgets/quiz_timer.dart';
 import 'package:geo_master/widgets/zoomable_map.dart';
 
 class USStatesQuizPageState extends State<USStatesQuizPage> {
@@ -19,6 +20,7 @@ class USStatesQuizPageState extends State<USStatesQuizPage> {
   final TextEditingController _textController = TextEditingController();
   final FocusNode _focusNode = FocusNode();
 
+  final _stopwatch = Stopwatch()..start();
   bool _quizFinished = false;
   bool _resultsShown = false;
 
@@ -112,6 +114,7 @@ class USStatesQuizPageState extends State<USStatesQuizPage> {
       });
 
       if (_correctCodes.length == _usStates.length) {
+        _stopwatch.stop();
         _quizFinished = true;
         await _showResults();
       }
@@ -158,6 +161,7 @@ class USStatesQuizPageState extends State<USStatesQuizPage> {
       quizType: 'states',
       score: _score,
       total: _usStates.length,
+      time: _stopwatch.elapsed,
     );
   }
 
@@ -169,6 +173,7 @@ class USStatesQuizPageState extends State<USStatesQuizPage> {
 
   Future<void> _giveUp() async {
     if (!await confirmGiveUp(context, l10n) || !mounted) return;
+    _stopwatch.stop();
 
     final missedStates = _usStates
         .where((country) => !_correctCodes.contains(country.id.toLowerCase()))
@@ -264,11 +269,12 @@ class USStatesQuizPageState extends State<USStatesQuizPage> {
                       valueColor: AlwaysStoppedAnimation(colorScheme.primary),
                     ),
                   ),
-                  const SizedBox(height: 6),
                   Wrap(
                     alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     spacing: 12,
                     children: [
+                      QuizTimer(stopwatch: _stopwatch, l10n: l10n),
                       MapLegend(guessedColor, l10n.guessed),
                       if (_quizFinished && _score < _usStates.length)
                         MapLegend(missedColor, l10n.missed),

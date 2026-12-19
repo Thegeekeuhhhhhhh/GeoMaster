@@ -83,4 +83,14 @@ void main() {
     expect(SettingsService.language, AppLanguage.german);
     expect(SettingsService.theme, ThemeMode.dark);
   });
+
+  test('the timer is shown until the player hides it', () async {
+    SharedPreferences.setMockInitialValues({});
+    await SettingsService.initialize();
+    expect(SettingsService.showTimer, isTrue);
+    await SettingsService.setShowTimer(false);
+    SettingsService.showTimer = true;
+    await SettingsService.initialize();
+    expect(SettingsService.showTimer, isFalse);
+  });
 }

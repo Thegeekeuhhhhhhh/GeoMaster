@@ -54,6 +54,9 @@ CREATE TABLE public.best_scores (
     best_score integer NOT NULL,
     total integer NOT NULL,
     updated_at timestamp with time zone DEFAULT now(),
+    -- Null for the games played before the timer, or longer than a day
+    duration_ms integer CONSTRAINT best_scores_duration_valid
+        CHECK (duration_ms BETWEEN 1 AND 86400000),
     CONSTRAINT best_scores_user_id_quiz_type_key UNIQUE (user_id, quiz_type),
     CONSTRAINT best_scores_valid CHECK (
         quiz_type IN ('flags', 'capitals', 'states', 'countries', 'neighbours', 'us_capitals', 'phone_codes')
@@ -70,6 +73,8 @@ CREATE TABLE public.score_history (
     played_at timestamp with time zone DEFAULT now(),
     -- Chosen by the app, so that sending the same score again is refused
     client_id uuid,
+    duration_ms integer CONSTRAINT score_history_duration_valid
+        CHECK (duration_ms BETWEEN 1 AND 86400000),
     CONSTRAINT score_history_user_id_client_id_key UNIQUE (user_id, client_id),
     CONSTRAINT score_history_valid CHECK (
         quiz_type IN ('flags', 'capitals', 'states', 'countries', 'neighbours', 'us_capitals', 'phone_codes')
@@ -81,13 +86,17 @@ CREATE INDEX score_history_user_played_idx ON public.score_history (user_id, pla
 CREATE FUNCTION public.update_best_score() RETURNS trigger
 LANGUAGE plpgsql SET search_path = '' AS $$
 BEGIN
-    INSERT INTO public.best_scores AS best (user_id, quiz_type, best_score, total, updated_at)
-    VALUES (NEW.user_id, NEW.quiz_type, NEW.score, NEW.total, now())
+    INSERT INTO public.best_scores AS best (user_id, quiz_type, best_score, total, duration_ms, updated_at)
+    VALUES (NEW.user_id, NEW.quiz_type, NEW.score, NEW.total, NEW.duration_ms, now())
     ON CONFLICT (user_id, quiz_type) DO UPDATE
         SET best_score = EXCLUDED.best_score,
             total = EXCLUDED.total,
+            duration_ms = EXCLUDED.duration_ms,
             updated_at = EXCLUDED.updated_at
-        WHERE best.best_score < EXCLUDED.best_score;
+        WHERE best.best_score < EXCLUDED.best_score
+            -- With equal scores the fastest wins, and any time beats no time.
+            OR (best.best_score = EXCLUDED.best_score
+                AND EXCLUDED.duration_ms < COALESCE(best.duration_ms, 2147483647));
     RETURN NULL;
 END $$;
 
@@ -104,10 +113,10 @@ GRANT USAGE ON SCHEMA public TO anonymous, authenticated;
 GRANT SELECT ON public.countries_data, public.us_states_data TO anonymous, authenticated;
 -- Column grants: clients can't choose row ids or played_at.
 GRANT SELECT,
-    INSERT (user_id, quiz_type, best_score, total, updated_at),
-    UPDATE (user_id, quiz_type, best_score, total, updated_at)
+    INSERT (user_id, quiz_type, best_score, total, duration_ms, updated_at),
+    UPDATE (user_id, quiz_type, best_score, total, duration_ms, updated_at)
     ON public.best_scores TO authenticated;
-GRANT SELECT, INSERT (user_id, quiz_type, score, total, client_id)
+GRANT SELECT, INSERT (user_id, quiz_type, score, total, client_id, duration_ms)
     ON public.score_history TO authenticated;
 
 CREATE POLICY "Enable read access for all users" ON public.countries_data
