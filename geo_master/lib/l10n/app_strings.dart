@@ -28,7 +28,6 @@ class AppStrings {
   final String score;
   final String next;
   final String seeResults;
-  final String loading;
   final String retry;
   final String doneTitle;
   final String scored;
@@ -124,7 +123,6 @@ class AppStrings {
     required this.score,
     required this.next,
     required this.seeResults,
-    required this.loading,
     required this.retry,
     required this.doneTitle,
     required this.scored,
@@ -237,7 +235,6 @@ class AppStrings {
     score: 'Score',
     next: 'Next →',
     seeResults: 'See Results',
-    loading: 'Loading countries…',
     retry: 'Retry',
     doneTitle: 'Quiz Complete!',
     scored: 'You scored',
@@ -330,7 +327,6 @@ class AppStrings {
     score: 'Score',
     next: 'Suivant →',
     seeResults: 'Voir les résultats',
-    loading: 'Chargement des pays…',
     retry: 'Réessayer',
     doneTitle: 'Quiz terminé !',
     scored: 'Tu as obtenu',
@@ -425,7 +421,6 @@ class AppStrings {
     score: 'Puntuación',
     next: 'Siguiente →',
     seeResults: 'Ver resultados',
-    loading: 'Cargando países…',
     retry: 'Reintentar',
     doneTitle: '¡Quiz completo!',
     scored: 'Obtuviste',
@@ -519,7 +514,6 @@ class AppStrings {
     score: 'Punkte',
     next: 'Nächste →',
     seeResults: 'Ergebnisse',
-    loading: 'Länder werden geladen…',
     retry: 'Erneut versuchen',
     doneTitle: 'Quiz abgeschlossen!',
     scored: 'Du hast erreicht:',
@@ -612,7 +606,6 @@ class AppStrings {
     score: 'Pontuação',
     next: 'Próxima →',
     seeResults: 'Ver resultados',
-    loading: 'A carregar países…',
     retry: 'Tentar novamente',
     doneTitle: 'Quiz concluído!',
     scored: 'Obtiveste',
@@ -706,7 +699,6 @@ class AppStrings {
     score: 'Счёт',
     next: 'Далее →',
     seeResults: 'Результаты',
-    loading: 'Загрузка стран…',
     retry: 'Повторить',
     doneTitle: 'Викторина завершена!',
     scored: 'Твой результат:',
@@ -797,7 +789,6 @@ class AppStrings {
     score: 'スコア',
     next: '次へ →',
     seeResults: '結果を見る',
-    loading: '国データを読み込み中…',
     retry: '再試行',
     doneTitle: 'クイズ終了！',
     scored: 'スコア：',

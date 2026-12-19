@@ -11,10 +11,8 @@ import 'package:geo_master/widgets/game_icon.dart';
 import 'package:geo_master/widgets/auth_gate.dart';
 
 class FlagsQuizPageState extends State<FlagsQuizPage> {
-  bool _loading = true;
-  String? _error;
-
-  List<Country> _allCountries = [];
+  // The home page only opens the quiz once the countries are loaded.
+  final List<Country> _allCountries = CountryService.memory!;
   List<Country> _quizPool = [];
   int _currentIndex = 0;
   int _score = 0;
@@ -30,28 +28,7 @@ class FlagsQuizPageState extends State<FlagsQuizPage> {
   @override
   void initState() {
     super.initState();
-    _loadCountries();
-  }
-
-  void _loadCountries() {
-    setState(() {
-      _loading = true;
-      _error = null;
-    });
-    try {
-      final all = CountryService.memory ?? [];
-      setState(() {
-        _allCountries = all;
-        _loading = false;
-      });
-      _startNewGame();
-    } catch (e) {
-      debugPrint('Quiz could not start: $e');
-      setState(() {
-        _error = l10n.genericError;
-        _loading = false;
-      });
-    }
+    _startNewGame();
   }
 
   void _startNewGame() {
@@ -122,59 +99,23 @@ class FlagsQuizPageState extends State<FlagsQuizPage> {
           ),
         ),
         actions: [
-          if (!_loading && _error == null)
-            Padding(
-              padding: const EdgeInsets.only(right: 16),
-              child: Center(
-                child: Text(
-                  '${_currentIndex + 1} / ${_quizPool.length}',
-                  style: TextStyle(
-                    color: colorScheme.onSurfaceVariant,
-                    fontSize: 14,
-                  ),
+          Padding(
+            padding: const EdgeInsets.only(right: 16),
+            child: Center(
+              child: Text(
+                '${_currentIndex + 1} / ${_quizPool.length}',
+                style: TextStyle(
+                  color: colorScheme.onSurfaceVariant,
+                  fontSize: 14,
                 ),
               ),
             ),
+          ),
         ],
       ),
-      body: _loading
-          ? _buildLoading(colorScheme)
-          : _error != null
-          ? _buildError(colorScheme)
-          : _buildQuiz(colorScheme),
+      body: _buildQuiz(colorScheme),
     );
   }
-
-  Widget _buildLoading(ColorScheme colorScheme) => Center(
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        CircularProgressIndicator(color: colorScheme.primary),
-        const SizedBox(height: 16),
-        Text(
-          l10n.loading,
-          style: TextStyle(color: colorScheme.onSurfaceVariant, fontSize: 15),
-        ),
-      ],
-    ),
-  );
-
-  Widget _buildError(ColorScheme colorScheme) => Center(
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        const GameIcon('warning', height: 56),
-        const SizedBox(height: 12),
-        Text(
-          _error!,
-          textAlign: TextAlign.center,
-          style: TextStyle(color: colorScheme.onSurfaceVariant),
-        ),
-        const SizedBox(height: 20),
-        ElevatedButton(onPressed: _loadCountries, child: Text(l10n.retry)),
-      ],
-    ),
-  );
 
   Widget _buildQuiz(ColorScheme colorScheme) {
     final progress = (_currentIndex + 1) / _quizPool.length;

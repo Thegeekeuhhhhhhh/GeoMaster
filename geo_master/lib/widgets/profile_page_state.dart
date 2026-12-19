@@ -4,6 +4,7 @@ import 'package:geo_master/pages/profile_page.dart';
 import 'package:geo_master/services/score_service.dart';
 import '../services/auth_service.dart';
 import 'game_icon.dart';
+import 'load_error.dart';
 import 'status_colors.dart';
 
 String _quizLabel(String quizType) {
@@ -21,6 +22,7 @@ class ProfilePageState extends State<ProfilePage> {
   List<BestScore> _bestScores = [];
   List<ScoreEntry> _history = [];
   bool _loading = true;
+  bool _failed = false;
 
   final l10n = AppStrings.current;
 
@@ -31,14 +33,24 @@ class ProfilePageState extends State<ProfilePage> {
   }
 
   Future<void> _load() async {
-    setState(() => _loading = true);
-    final best = await ScoreService.fetchBestScores();
-    final history = await ScoreService.fetchHistory();
     setState(() {
-      _bestScores = best;
-      _history = history;
-      _loading = false;
+      _loading = true;
+      _failed = false;
     });
+    try {
+      final best = await ScoreService.fetchBestScores();
+      final history = await ScoreService.fetchHistory();
+      if (!mounted) return;
+      setState(() {
+        _bestScores = best;
+        _history = history;
+      });
+    } catch (e) {
+      debugPrint('Scores could not be loaded: $e');
+      if (!mounted) return;
+      setState(() => _failed = true);
+    }
+    setState(() => _loading = false);
   }
 
   Future<void> _logout() async {
@@ -76,6 +88,8 @@ class ProfilePageState extends State<ProfilePage> {
       ),
       body: _loading
           ? Center(child: CircularProgressIndicator(color: colorScheme.primary))
+          : _failed
+          ? LoadError(l10n: l10n, onRetry: _load)
           : RefreshIndicator(
               onRefresh: _load,
               child: ListView(

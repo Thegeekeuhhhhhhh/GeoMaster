@@ -19,6 +19,7 @@ import 'package:geo_master/services/country_service.dart';
 import 'package:geo_master/services/settings_service.dart';
 import 'package:geo_master/services/us_states_service.dart';
 import 'package:geo_master/widgets/answer_choices.dart';
+import 'package:geo_master/widgets/load_error.dart';
 
 void main() {
   List<dynamic> load(String table) =>
@@ -46,6 +47,9 @@ void main() {
       currentTheme: true,
       onThemeChanged: (_) {},
       l10n: AppStrings.of(lang),
+    ),
+    'load error': Scaffold(
+      body: LoadError(l10n: AppStrings.of(lang), onRetry: () {}),
     ),
     'sign-in': const AuthPage(),
     'profile': const ProfilePage(),

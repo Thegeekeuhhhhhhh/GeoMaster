@@ -11,6 +11,7 @@ import 'package:geo_master/services/country_service.dart';
 import 'package:geo_master/services/us_states_service.dart';
 import 'package:geo_master/widgets/game_icon.dart';
 import 'package:geo_master/widgets/language_picker.dart';
+import 'package:geo_master/widgets/load_error.dart';
 import 'package:geo_master/widgets/topic_card.dart';
 import '../enums/app_language.dart';
 
@@ -35,16 +36,10 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  late final Future<void> _future;
+  late Future<void> _future = _load();
 
-  @override
-  void initState() {
-    super.initState();
-    _future = Future.wait([
-      CountryService.fetchAll(),
-      USStatesService.fetchAll(),
-    ]);
-  }
+  Future<void> _load() =>
+      Future.wait([CountryService.fetchAll(), USStatesService.fetchAll()]);
 
   @override
   Widget build(BuildContext context) {
@@ -54,6 +49,18 @@ class _HomePageState extends State<HomePage> {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Scaffold(
             body: Center(child: CircularProgressIndicator()),
+          );
+        }
+        if (snapshot.hasError) {
+          return Scaffold(
+            body: SafeArea(
+              child: LoadError(
+                l10n: widget.l10n,
+                onRetry: () => setState(() {
+                  _future = _load();
+                }),
+              ),
+            ),
           );
         }
 
