@@ -7,6 +7,7 @@ import 'package:geo_master/services/us_states_service.dart';
 import 'package:geo_master/widgets/auth_gate.dart';
 import 'package:geo_master/widgets/map_quiz.dart';
 import 'package:geo_master/widgets/quiz_timer.dart';
+import 'package:geo_master/widgets/us_map.dart';
 import 'package:geo_master/widgets/zoomable_map.dart';
 
 class USStatesQuizPageState extends State<USStatesQuizPage> {
@@ -15,7 +16,7 @@ class USStatesQuizPageState extends State<USStatesQuizPage> {
 
   final Set<String> _correctCodes = {};
 
-  String? _svgRaw;
+  UsMap? _map;
 
   final TextEditingController _textController = TextEditingController();
   final FocusNode _focusNode = FocusNode();
@@ -48,48 +49,9 @@ class USStatesQuizPageState extends State<USStatesQuizPage> {
   }
 
   Future<void> _loadSvg() async {
-    var raw = await rootBundle.loadString('assets/us_map.svg');
+    final raw = await rootBundle.loadString(UsMap.asset);
     if (!mounted) return;
-    raw = _inlineCssToAttributes(raw);
-    setState(() => _svgRaw = raw);
-  }
-
-  String _inlineCssToAttributes(String svg) {
-    svg = svg.replaceAll(RegExp(r'/\*.*?\*/', dotAll: true), '');
-    final styleRegex = RegExp(
-      r'\.([\w]+)\s*\{[^}]*fill\s*:\s*(#[0-9a-fA-F]+)[^}]*\}',
-    );
-
-    final Map<String, String> classFills = {};
-
-    for (final match in styleRegex.allMatches(svg)) {
-      classFills[match.group(1)!] = match.group(2)!;
-    }
-
-    final defaultFill = classFills['state'] ?? '#D0D0D0';
-
-    svg = svg.replaceAll(RegExp(r'<style[^>]*>.*?</style>', dotAll: true), '');
-
-    svg = svg.replaceAllMapped(RegExp(r'<path class="([\w\s]+)"'), (match) {
-      final classes = match.group(1)!.trim().split(RegExp(r'\s+'));
-
-      String fill = defaultFill;
-      for (final cls in classes) {
-        if (classFills.containsKey(cls) && cls != 'state') {
-          fill = classFills[cls]!;
-          break;
-        }
-      }
-
-      return '<path fill="$fill" class="${classes.join(' ')}"';
-    });
-
-    return svg;
-  }
-
-  String get _unguessedStateHex {
-    final brightness = Theme.of(context).brightness;
-    return brightness == Brightness.dark ? '#4A5568' : '#CBD5E0';
+    setState(() => _map = UsMap(raw, Theme.of(context).brightness));
   }
 
   Future<void> _onTextChanged(String value) async {
@@ -126,35 +88,17 @@ class USStatesQuizPageState extends State<USStatesQuizPage> {
   }
 
   String _buildMapSvg() {
-    if (_svgRaw == null) return '';
-    var svg = _svgRaw!;
-
-    final unguessedHex = _unguessedStateHex;
-
+    var svg = _map!.svg;
     for (final state in _usStates) {
-      final code = state.id.toLowerCase();
-      final isCorrect = _correctCodes.contains(code);
-
-      final fill = isCorrect
-          ? guessedColor.svgHex
-          : _gaveUp
-          ? missedColor.svgHex
-          : unguessedHex;
-
-      svg = svg.replaceFirst(
-        'fill="#D0D0D0" class="$code"',
-        'fill="$fill" class="$code"',
-      );
-      // Washington D.C. is too small to see: an outlined circle marks it.
-      if (code == 'dc') {
-        svg = svg.replaceFirst(
-          '<circle class="state borders dccircle dc"',
-          '<circle class="state borders dccircle dc" fill="$fill" '
-              'stroke="#FFFFFF" stroke-width="1.5"',
+      final isCorrect = _correctCodes.contains(state.id.toLowerCase());
+      if (isCorrect || _gaveUp) {
+        svg = _map!.colored(
+          svg,
+          state.id,
+          isCorrect ? guessedColor : missedColor,
         );
       }
     }
-
     return svg;
   }
 
@@ -301,7 +245,7 @@ class USStatesQuizPageState extends State<USStatesQuizPage> {
 
             Expanded(
               flex: 5,
-              child: _svgRaw == null
+              child: _map == null
                   ? Center(
                       child: CircularProgressIndicator(
                         color: colorScheme.primary,
@@ -311,7 +255,7 @@ class USStatesQuizPageState extends State<USStatesQuizPage> {
                       padding: const EdgeInsets.symmetric(horizontal: 12),
                       child: ZoomableMap(
                         svg: _buildMapSvg(),
-                        size: const Size(959, 593),
+                        size: UsMap.size,
                         semanticsLabel: l10n.usMap,
                         l10n: l10n,
                       ),
