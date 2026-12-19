@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:geo_master/l10n/app_strings.dart';
 import 'package:geo_master/models/us_state.dart';
 import 'package:geo_master/pages/us_states_quiz_page.dart';
 import 'package:geo_master/services/us_states_service.dart';
@@ -22,6 +23,8 @@ class USStatesQuizPageState extends State<USStatesQuizPage> {
   final FocusNode _focusNode = FocusNode();
 
   bool _quizFinished = false;
+
+  late final l10n = AppStrings.of(widget.language);
 
   late ColorScheme _colorScheme;
 
@@ -208,7 +211,7 @@ class USStatesQuizPageState extends State<USStatesQuizPage> {
         elevation: 0,
         leading: BackButton(color: colorScheme.primary),
         title: Text(
-          'US States',
+          l10n.usTitle,
           style: TextStyle(
             color: colorScheme.primary,
             fontWeight: FontWeight.bold,
@@ -234,11 +237,11 @@ class USStatesQuizPageState extends State<USStatesQuizPage> {
                       await showDialog(
                         context: context,
                         builder: (context) => AlertDialog(
-                          title: const Text('States you missed'),
+                          title: Text(l10n.statesMissed),
                           content: SizedBox(
                             width: double.maxFinite,
                             child: missedStates.isEmpty
-                                ? const Text('You guessed them all!')
+                                ? Text(l10n.guessedAll)
                                 : ListView.builder(
                                     shrinkWrap: true,
                                     itemCount: missedStates.length,
@@ -253,7 +256,7 @@ class USStatesQuizPageState extends State<USStatesQuizPage> {
                           actions: [
                             TextButton(
                               onPressed: () => Navigator.pop(context),
-                              child: const Text('Close'),
+                              child: Text(l10n.close),
                             ),
                           ],
                         ),
@@ -272,7 +275,7 @@ class USStatesQuizPageState extends State<USStatesQuizPage> {
                       setState(() => _quizFinished = true);
                     },
               child: Text(
-                'Give Up',
+                l10n.giveUp,
                 style: TextStyle(
                   color: colorScheme.error,
                   fontWeight: FontWeight.bold,
@@ -302,12 +305,11 @@ class USStatesQuizPageState extends State<USStatesQuizPage> {
                   alignment: WrapAlignment.spaceBetween,
                   spacing: 12,
                   children: [
-                    _legend(colorScheme.tertiary, 'Next target'),
-                    _legend(Colors.green.shade500, 'Guessed'),
+                    _legend(Colors.green.shade500, l10n.guessed),
                     Semantics(
                       liveRegion: true,
                       child: Text(
-                        'Score: $_score / ${_usStates.length}',
+                        '${l10n.score}: $_score / ${_usStates.length}',
                         style: TextStyle(
                           fontSize: 13,
                           color: colorScheme.onSurfaceVariant,
@@ -335,7 +337,7 @@ class USStatesQuizPageState extends State<USStatesQuizPage> {
                     child: SvgPicture.string(
                       _buildMapSvg(),
                       fit: BoxFit.contain,
-                      semanticsLabel: 'Map of the US states',
+                      semanticsLabel: l10n.usMap,
                     ),
                   ),
           ),
@@ -358,7 +360,7 @@ class USStatesQuizPageState extends State<USStatesQuizPage> {
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
-                        'Type the name of any US state',
+                        l10n.stateHint,
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: colorScheme.onPrimary,
@@ -375,8 +377,8 @@ class USStatesQuizPageState extends State<USStatesQuizPage> {
                   enabled: !_quizFinished,
                   textCapitalization: TextCapitalization.words,
                   decoration: InputDecoration(
-                    labelText: 'State name',
-                    hintText: 'e.g. California',
+                    labelText: l10n.stateName,
+                    hintText: l10n.stateExample,
                     filled: true,
                     fillColor: colorScheme.surfaceContainerLow,
                     contentPadding: const EdgeInsets.symmetric(

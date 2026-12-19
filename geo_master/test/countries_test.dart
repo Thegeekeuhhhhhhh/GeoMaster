@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geo_master/enums/app_language.dart';
+import 'package:geo_master/l10n/app_strings.dart';
 import 'package:geo_master/models/country.dart';
 import 'package:geo_master/pages/countries_map_page.dart';
 import 'package:geo_master/services/country_service.dart';
@@ -54,7 +55,7 @@ void main() {
       await tester.enterText(find.byType(TextField), text);
       await tester.pump();
       expect(
-        find.text('Score: $expectedScore / 195'),
+        find.text('スコア: $expectedScore / 195'),
         findsOneWidget,
         reason: text,
       );
@@ -67,7 +68,7 @@ void main() {
     await type('uk', 3); // could still become "ukraine"
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pump();
-    expect(find.text('Score: 4 / 195'), findsOneWidget);
+    expect(find.text('スコア: 4 / 195'), findsOneWidget);
     await type('Ukraine', 5);
   });
 
@@ -101,7 +102,11 @@ void main() {
         );
         await tester.enterText(find.byType(TextField), answer);
         await tester.pump();
-        expect(find.text('Score: 1 / 195'), findsOneWidget, reason: answer);
+        expect(
+          find.text('${AppStrings.of(lang).score}: 1 / 195'),
+          findsOneWidget,
+          reason: answer,
+        );
       }
 
       await tester.pumpWidget(

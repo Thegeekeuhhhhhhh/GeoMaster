@@ -46,8 +46,9 @@ class FlagsQuizPageState extends State<FlagsQuizPage> {
       });
       _startNewGame();
     } catch (e) {
+      debugPrint('Quiz could not start: $e');
       setState(() {
-        _error = e.toString();
+        _error = l10n.genericError;
         _loading = false;
       });
     }

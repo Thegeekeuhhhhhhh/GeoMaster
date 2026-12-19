@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../config.dart';
+import '../l10n/app_strings.dart';
 import 'http_client_factory.dart';
 
 /// The signed-in user, as returned by Neon Auth.
@@ -25,6 +26,7 @@ class AuthUser {
 }
 
 class AuthException implements Exception {
+  /// Shown to the player, in their language.
   final String message;
   const AuthException(this.message);
 
@@ -93,9 +95,7 @@ class AuthService {
     final body = _decodeOrThrow(res);
     final token = body['token'] as String?;
     if (token == null) {
-      throw const AuthException(
-        'Account created. Check your e-mail to confirm it, then sign in.',
-      );
+      throw AuthException(AppStrings.current.confirmEmail);
     }
     await _setSignedIn(AuthUser.fromJson(body['user']), token);
   }
@@ -117,9 +117,7 @@ class AuthService {
   /// the user back to the app, [initialize] picks up the new session.
   static Future<void> signInWithProvider(String provider) async {
     if (!kIsWeb) {
-      throw const AuthException(
-        'This sign-in method is only available in the web version for now.',
-      );
+      throw AuthException(AppStrings.current.webOnly);
     }
     final res = await _http.post(
       _uri('/sign-in/social'),
@@ -132,7 +130,7 @@ class AuthService {
     final body = _decodeOrThrow(res);
     final url = body['url'] as String?;
     if (url == null) {
-      throw const AuthException('Sign-in failed. Please try again.');
+      throw AuthException(AppStrings.current.signInFailed);
     }
     await launchUrl(Uri.parse(url), webOnlyWindowName: '_self');
   }
@@ -257,6 +255,7 @@ class AuthService {
   };
 
   static Map<String, dynamic> _decodeOrThrow(http.Response res) {
+    final l10n = AppStrings.current;
     Object? body;
     try {
       body = res.body.isEmpty ? null : jsonDecode(res.body);
@@ -264,15 +263,21 @@ class AuthService {
       body = null;
     }
     if (res.statusCode < 200 || res.statusCode >= 300) {
-      final message = body is Map<String, dynamic>
-          ? (body['message'] ?? body['error']) as String?
-          : null;
-      throw AuthException(
-        message ?? 'Authentication failed (HTTP ${res.statusCode}).',
-      );
+      // Better Auth writes its messages in English only, but its codes are stable.
+      final code = body is Map<String, dynamic> ? body['code'] : null;
+      debugPrint('Neon Auth: HTTP ${res.statusCode}, code $code');
+      throw AuthException(switch (code) {
+        'INVALID_EMAIL_OR_PASSWORD' => l10n.wrongCredentials,
+        'USER_ALREADY_EXISTS' ||
+        'USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL' => l10n.accountExists,
+        'PASSWORD_TOO_SHORT' => l10n.passwordTooShort,
+        'INVALID_EMAIL' => l10n.invalidEmail,
+        'EMAIL_NOT_VERIFIED' => l10n.confirmEmail,
+        _ => l10n.signInFailed,
+      });
     }
     if (body is! Map<String, dynamic>) {
-      throw const AuthException('Unexpected response from Neon Auth.');
+      throw AuthException(l10n.signInFailed);
     }
     return body;
   }
