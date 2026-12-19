@@ -42,13 +42,14 @@ Future<void> savePendingScores(ScaffoldMessengerState messenger) async {
   );
 }
 
-/// Shows the result, saves the score and closes the quiz page itself: callers
-/// must not pop it again.
+/// Shows the result, saves the score (unless it was a [practice] game) and closes
+/// the quiz page itself: callers must not pop it again.
 Future<void> saveScoreWithAuthGate({
   required BuildContext context,
   required String quizType,
   required int score,
   required int total,
+  bool practice = false,
 }) async {
   if (!context.mounted) {
     return;
@@ -85,6 +86,10 @@ Future<void> saveScoreWithAuthGate({
             backgroundColor: cs.surfaceContainerHighest,
             valueColor: AlwaysStoppedAnimation(cs.forScore(ratio)),
           ),
+          if (practice) ...[
+            const SizedBox(height: 16),
+            Text(l10n.practiceGame),
+          ],
         ],
       ),
       actions: [
@@ -106,6 +111,11 @@ Future<void> saveScoreWithAuthGate({
   );
 
   if (!context.mounted) {
+    return;
+  }
+
+  if (practice) {
+    _closeQuiz(context);
     return;
   }
 

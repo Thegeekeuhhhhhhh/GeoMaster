@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:geo_master/l10n/app_strings.dart';
+import 'package:geo_master/models/quiz_setup.dart';
 import 'package:geo_master/pages/auth_page.dart';
 import 'package:geo_master/pages/capitals_quiz_page.dart';
 import 'package:geo_master/pages/countries_map_page.dart';
@@ -14,6 +15,7 @@ import 'package:geo_master/services/us_states_service.dart';
 import 'package:geo_master/widgets/game_icon.dart';
 import 'package:geo_master/widgets/language_picker.dart';
 import 'package:geo_master/widgets/load_error.dart';
+import 'package:geo_master/widgets/quiz_setup_sheet.dart';
 import 'package:geo_master/widgets/topic_card.dart';
 import '../enums/app_language.dart';
 
@@ -42,6 +44,23 @@ class _HomePageState extends State<HomePage> {
 
   Future<void> _load() =>
       Future.wait([CountryService.fetchAll(), USStatesService.fetchAll()]);
+
+  String _optionsLabel(String title) => '$title: ${widget.l10n.gameOptions}';
+
+  Future<void> _chooseGame(
+    String title,
+    Widget Function(QuizSetup) quiz, {
+    bool asksCount = true,
+  }) async {
+    final setup = await showModalBottomSheet<QuizSetup>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) =>
+          QuizSetupSheet(title: title, asksCount: asksCount, l10n: widget.l10n),
+    );
+    if (setup == null || !mounted) return;
+    Navigator.push(context, MaterialPageRoute(builder: (_) => quiz(setup)));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -226,6 +245,14 @@ class _HomePageState extends State<HomePage> {
                             FlagsQuizPage(language: widget.currentLanguage),
                       ),
                     ),
+                    optionsLabel: _optionsLabel(widget.l10n.flagsTitle),
+                    onOptions: () => _chooseGame(
+                      widget.l10n.flagsTitle,
+                      (setup) => FlagsQuizPage(
+                        language: widget.currentLanguage,
+                        setup: setup,
+                      ),
+                    ),
                   ),
 
                   const SizedBox(height: 14),
@@ -239,6 +266,14 @@ class _HomePageState extends State<HomePage> {
                       MaterialPageRoute(
                         builder: (_) =>
                             CapitalsQuizPage(language: widget.currentLanguage),
+                      ),
+                    ),
+                    optionsLabel: _optionsLabel(widget.l10n.capitalsTitle),
+                    onOptions: () => _chooseGame(
+                      widget.l10n.capitalsTitle,
+                      (setup) => CapitalsQuizPage(
+                        language: widget.currentLanguage,
+                        setup: setup,
                       ),
                     ),
                   ),
@@ -302,6 +337,15 @@ class _HomePageState extends State<HomePage> {
                         builder: (_) =>
                             CountriesMapPage(language: widget.currentLanguage),
                       ),
+                    ),
+                    optionsLabel: _optionsLabel(widget.l10n.mapGuessTitle),
+                    onOptions: () => _chooseGame(
+                      widget.l10n.mapGuessTitle,
+                      (setup) => CountriesMapPage(
+                        language: widget.currentLanguage,
+                        setup: setup,
+                      ),
+                      asksCount: false,
                     ),
                   ),
 

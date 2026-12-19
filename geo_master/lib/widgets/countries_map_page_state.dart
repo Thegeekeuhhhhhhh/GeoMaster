@@ -61,7 +61,7 @@ class CountriesMapPageState extends State<CountriesMapPage>
   void initState() {
     super.initState();
     final temp = CountryService.memory ?? [];
-    _countries = temp.where((c) => c.isPlayable).toList();
+    _countries = temp.where(widget.setup.includes).toList();
     _buildLookups();
 
     _pulseController = AnimationController(
@@ -253,7 +253,13 @@ class CountriesMapPageState extends State<CountriesMapPage>
       );
     }
 
-    return svg;
+    // What is left is out of play: a faint outline, like the sea inside.
+    return svg.replaceAllMapped(
+      RegExp(r'(id="\w+") />'),
+      (path) =>
+          '${path[1]} fill="${_colorScheme.surface.svgHex}" '
+          'stroke="${_colorScheme.outlineVariant.svgHex}" stroke-width="0.4" />',
+    );
   }
 
   void _patchCachedSvg(String cca2, Color color) {
@@ -324,6 +330,7 @@ class CountriesMapPageState extends State<CountriesMapPage>
       quizType: 'countries',
       score: _score,
       total: _countries.length,
+      practice: !widget.setup.isStandard,
     );
   }
 
@@ -399,7 +406,7 @@ class CountriesMapPageState extends State<CountriesMapPage>
           elevation: 0,
           leading: BackButton(color: colorScheme.primary),
           title: Text(
-            l10n.mapGuessTitle,
+            l10n.continents[widget.setup.continent] ?? l10n.mapGuessTitle,
             style: TextStyle(
               color: colorScheme.primary,
               fontWeight: FontWeight.bold,
