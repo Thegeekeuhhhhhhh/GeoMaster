@@ -36,6 +36,11 @@ class _QuizSetupSheetState extends State<QuizSetupSheet> {
     GameMode.choose => widget.l10n.modeChoose,
     GameMode.type => widget.l10n.modeType,
     GameMode.map => widget.l10n.modeMap,
+    GameMode.random => widget.l10n.modeRandom,
+    GameMode.daily => widget.l10n.modeDaily,
+    GameMode.flagCards => widget.l10n.flagsTitle,
+    GameMode.capitalCards => widget.l10n.capitalsTitle,
+    GameMode.mapCards => widget.l10n.deckMap,
   };
 
   Widget _choices(String label, List<(String, bool, VoidCallback)> choices) =>
@@ -71,11 +76,15 @@ class _QuizSetupSheetState extends State<QuizSetupSheet> {
     final l10n = widget.l10n;
     final game = widget.game;
     final total = game.total(_choice);
-    final counts = [...QuizSetup.questionCounts.where((n) => n < total), null];
+    final isDaily = _choice.mode == GameMode.daily;
+    final List<int?> counts = isDaily
+        ? const [1]
+        : game.counts ??
+              [...QuizSetup.questionCounts.where((n) => n < total), null];
     // South America has fewer than 20 countries: they are all asked instead.
     final count = counts.contains(_choice.questionCount)
         ? _choice.questionCount
-        : null;
+        : counts.last;
     final mode = _choice.mode;
     final continent = _choice.continent;
     final setup = _setup(mode, continent: continent, count: (count,));
@@ -106,10 +115,15 @@ class _QuizSetupSheetState extends State<QuizSetupSheet> {
                   (
                     _modeName(other),
                     other == mode,
-                    () => _choose(_setup(other, continent: continent)),
+                    () => _choose(
+                      _setup(
+                        other,
+                        continent: other == GameMode.daily ? null : continent,
+                      ),
+                    ),
                   ),
               ]),
-            if (game.hasContinents)
+            if (game.hasContinents && !isDaily)
               _choices(l10n.continent, [
                 for (final other in [
                   null,
@@ -140,12 +154,13 @@ class _QuizSetupSheetState extends State<QuizSetupSheet> {
                       _choose(_setup(mode, continent: continent, count: (n,))),
                 ),
             ]),
-            Semantics(
-              liveRegion: true,
-              child: Text(
-                setup.isStandard ? l10n.standardGame : l10n.practiceGame,
+            if (game.hasScore)
+              Semantics(
+                liveRegion: true,
+                child: Text(
+                  setup.isStandard ? l10n.standardGame : l10n.practiceGame,
+                ),
               ),
-            ),
             const SizedBox(height: 16),
             FilledButton(
               autofocus: true,

@@ -4,8 +4,13 @@ import 'package:geo_master/l10n/app_strings.dart';
 import 'package:geo_master/models/game.dart';
 import 'package:geo_master/models/quiz_setup.dart';
 import 'package:geo_master/pages/auth_page.dart';
+import 'package:geo_master/pages/border_journey_page.dart';
 import 'package:geo_master/pages/capitals_quiz_page.dart';
 import 'package:geo_master/pages/countries_map_page.dart';
+import 'package:geo_master/pages/country_tries_page.dart';
+import 'package:geo_master/pages/flashcards_page.dart';
+import 'package:geo_master/pages/higher_lower_page.dart';
+import 'package:geo_master/pages/mystery_country_page.dart';
 import 'package:geo_master/pages/flags_quiz_page.dart';
 import 'package:geo_master/pages/leaderboard_page.dart';
 import 'package:geo_master/pages/locate_countries_page.dart';
@@ -144,6 +149,65 @@ class _HomePageState extends State<HomePage> {
         color: const Color(0xFF9A3412),
         total: (_) => PhoneCodesQuizPage.askedCodes().length,
         page: (setup) => PhoneCodesQuizPage(language: language, setup: setup),
+      ),
+      Game(
+        icon: 'tries',
+        title: l10n.triesTitle,
+        description: l10n.triesDesc,
+        color: const Color(0xFF15803D),
+        hasContinents: true,
+        standardCount: 5,
+        counts: const [1, 5, 10],
+        total: countriesIn,
+        page: (setup) => CountryTriesPage(language: language, setup: setup),
+      ),
+      Game(
+        icon: 'mystery',
+        title: l10n.mysteryTitle,
+        description: l10n.mysteryDesc,
+        color: const Color(0xFF4C1D95),
+        modes: const [GameMode.random, GameMode.daily],
+        hasContinents: true,
+        standardCount: 5,
+        counts: const [1, 5, 10],
+        total: countriesIn,
+        page: (setup) => MysteryCountryPage(language: language, setup: setup),
+      ),
+      Game(
+        icon: 'journey',
+        title: l10n.journeyTitle,
+        description: l10n.journeyDesc,
+        color: const Color(0xFFB45309),
+        standardCount: 5,
+        counts: const [1, 5, 10],
+        total: countriesIn,
+        page: (setup) => BorderJourneyPage(language: language, setup: setup),
+      ),
+      Game(
+        icon: 'higher_lower',
+        title: l10n.higherTitle,
+        description: l10n.higherDesc,
+        color: const Color(0xFFBE185D),
+        hasContinents: true,
+        standardCount: 50,
+        counts: const [10, 20, 50],
+        total: countriesIn,
+        page: (setup) => HigherLowerPage(language: language, setup: setup),
+      ),
+      Game(
+        icon: 'cards',
+        title: l10n.cardsTitle,
+        description: l10n.cardsDesc,
+        color: const Color(0xFF0369A1),
+        modes: const [
+          GameMode.flagCards,
+          GameMode.capitalCards,
+          GameMode.mapCards,
+        ],
+        hasContinents: true,
+        hasScore: false,
+        total: countriesIn,
+        page: (setup) => FlashcardsPage(language: language, setup: setup),
       ),
     ];
   }

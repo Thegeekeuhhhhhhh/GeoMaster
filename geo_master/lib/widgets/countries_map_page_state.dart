@@ -401,6 +401,8 @@ class CountriesMapPageState extends State<CountriesMapPage>
                       ),
                     ),
                     onChanged: _onTextChanged,
+                    // The default action makes the browser lose the next letters.
+                    textInputAction: TextInputAction.unspecified,
                     onSubmitted: (value) {
                       _onTextChanged(value, submitted: true);
                       _focusNode.requestFocus();

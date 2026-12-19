@@ -180,7 +180,10 @@ void main() {
     for (final card in cards) {
       await tap(tester, find.text(card.game.title));
       await tap(tester, find.widgetWithText(ChoiceChip, '10'));
-      expect(find.textContaining('Practice game'), findsOneWidget);
+      expect(
+        find.textContaining('Practice game'),
+        card.game.hasScore ? findsOneWidget : findsNothing,
+      );
       await tap(tester, find.text('Play'));
       expect(
         find.textContaining(RegExp(r'/ 10$')),

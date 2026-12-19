@@ -27,6 +27,10 @@ String quizLabel(String quizType) {
     'neighbours' => l10n.neighboursTitle,
     'us_capitals' => l10n.usCapitalsTitle,
     'phone_codes' => l10n.phoneCodesTitle,
+    'tries' => l10n.triesTitle,
+    'mystery' => l10n.mysteryTitle,
+    'journey' => l10n.journeyTitle,
+    'higher_lower' => l10n.higherTitle,
     _ => quizType,
   };
 }

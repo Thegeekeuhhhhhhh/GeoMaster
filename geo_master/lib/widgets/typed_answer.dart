@@ -73,6 +73,8 @@ class _TypedAnswerState extends State<TypedAnswer> {
             onPressed: _submit,
           ),
         ),
+        // The default action makes the browser lose the next letters.
+        textInputAction: TextInputAction.unspecified,
         onSubmitted: (_) => _submit(),
       ),
       const SizedBox(height: 8),

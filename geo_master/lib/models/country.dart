@@ -18,6 +18,11 @@ class Country {
   final String shortName;
   final Map<String, List<String>> capitalTranslations;
   final List<String> aliases;
+  final int population;
+
+  /// ISO 639-3 and ISO 4217 codes.
+  final List<String> languages;
+  final List<String> currencies;
 
   /// Null if the server doesn't send it yet.
   final Continent? continent;
@@ -39,6 +44,9 @@ class Country {
     required this.shortName,
     required this.capitalTranslations,
     required this.aliases,
+    required this.population,
+    required this.languages,
+    required this.currencies,
     required this.continent,
   });
 
@@ -112,6 +120,9 @@ class Country {
       capitalTranslations: (json['capitalTranslations'] as Map<String, dynamic>)
           .map((key, value) => MapEntry(key, List<String>.from(value))),
       aliases: List<String>.from(json['aliases']),
+      population: (json['population'] as num).toInt(),
+      languages: List<String>.from(json['languages']),
+      currencies: List<String>.from(json['currencies']),
       continent: Continent.values
           .where((c) => c.key == json['continent'])
           .firstOrNull,
@@ -134,6 +145,9 @@ class Country {
     'shortName': shortName,
     'capitalTranslations': capitalTranslations,
     'aliases': aliases,
+    'population': population,
+    'languages': languages,
+    'currencies': currencies,
     'continent': continent?.key,
   };
 
